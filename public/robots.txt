@@ -3,5 +3,5 @@ Allow: /
 Disallow: /404
 Disallow: /404.html
 
-Sitemap: https://jichangssr.vip/sitemap-index.xml
 Sitemap: https://jichangssr.vip/sitemap.xml
+Sitemap: https://jichangssr.vip/sitemap-index.xml
