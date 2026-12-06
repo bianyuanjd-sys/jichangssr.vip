@@ -6,6 +6,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404') && !page.endsWith('.xml'),
+      xslURL: '/sitemap.xsl',
     }),
   ],
   build: {
