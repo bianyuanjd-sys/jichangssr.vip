@@ -7,125 +7,116 @@ export interface Props {
 const { categories, protocols } = Astro.props;
 ---
 
-<aside class="brand-filter" aria-label="机场品牌筛选器">
-  <div class="brand-filter__head">
-    <span class="font-mono">FILTER // 档案检索与分类</span>
-    <button type="button" class="brand-filter__reset" id="brand-filter-reset">RESET</button>
+<aside class="scenic-card scenic-filter" aria-label="机场品牌筛选器">
+  <div class="scenic-filter__head">
+    <strong>品牌检索与筛选</strong>
+    <button type="button" class="scenic-filter__reset" id="brand-filter-reset">重置</button>
   </div>
 
-  <div class="brand-filter__group">
-    <label for="brand-quick-search" class="brand-filter__label">快速检索 / KEYWORD</label>
+  <div class="scenic-filter__group">
+    <label for="brand-quick-search" class="scenic-filter__label">中文名 / 英文名 / 别名</label>
     <input
       type="search"
       id="brand-quick-search"
-      class="brand-filter__input"
-      placeholder="品牌名、协议或区域..."
+      class="scenic-input"
+      placeholder="例如：边缘节点、速界、快狸、大佬云..."
     />
   </div>
 
-  <div class="brand-filter__group">
-    <span class="brand-filter__label">线路架构 / ARCHITECTURE</span>
-    <div class="brand-filter__chips" data-filter-group="category">
-      <button type="button" class="filter-chip is-active" data-filter-val="ALL">全部档案</button>
+  <div class="scenic-filter__group">
+    <span class="scenic-filter__label">线路架构</span>
+    <div class="scenic-filter__chips" data-filter-group="category">
+      <button type="button" class="scenic-chip is-active" data-filter-val="ALL">全部</button>
       {categories.map((cat) => (
-        <button type="button" class="filter-chip" data-filter-val={cat}>{cat}</button>
+        <button type="button" class="scenic-chip" data-filter-val={cat}>{cat}</button>
       ))}
     </div>
   </div>
 
-  <div class="brand-filter__group">
-    <span class="brand-filter__label">支持协议 / PROTOCOL</span>
-    <div class="brand-filter__chips" data-filter-group="protocol">
-      <button type="button" class="filter-chip is-active" data-filter-val="ALL">不限协议</button>
+  <div class="scenic-filter__group">
+    <span class="scenic-filter__label">支持协议</span>
+    <div class="scenic-filter__chips" data-filter-group="protocol">
+      <button type="button" class="scenic-chip is-active" data-filter-val="ALL">不限</button>
       {protocols.map((proto) => (
-        <button type="button" class="filter-chip" data-filter-val={proto}>{proto}</button>
+        <button type="button" class="scenic-chip" data-filter-val={proto}>{proto}</button>
       ))}
     </div>
   </div>
 
-  <div class="brand-filter__status font-mono" id="brand-filter-count">
-    MATCHED: ALL RECORDS
+  <div class="scenic-filter__status" id="brand-filter-count">
+    当前显示全部已核验品牌
   </div>
 </aside>
 
 <style>
-  .brand-filter {
-    border: var(--border-heavy) solid var(--border-strong);
-    background-color: var(--bg-surface);
+  .scenic-filter {
+    overflow: hidden;
   }
 
-  .brand-filter__head {
+  .scenic-filter__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1rem;
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
-    font-size: 0.75rem;
-    font-weight: 700;
+    padding: 0.9rem 1.15rem;
+    background: var(--color-surface-soft);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9rem;
   }
 
-  .brand-filter__reset {
-    background: transparent;
-    border: 1px solid var(--border-on-dark);
-    color: var(--accent-yellow);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    padding: 0.15rem 0.45rem;
+  .scenic-filter__reset {
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-secondary);
+    font-size: 0.76rem;
+    padding: 0.2rem 0.65rem;
   }
 
-  .brand-filter__group {
-    padding: 1rem;
-    border-bottom: 1px solid var(--border-subtle);
+  .scenic-filter__reset:hover {
+    color: var(--color-primary-dark);
+    border-color: var(--color-primary);
   }
 
-  .brand-filter__label {
+  .scenic-filter__group {
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .scenic-filter__label {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    margin-bottom: 0.6rem;
-    letter-spacing: 0.05em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.55rem;
   }
 
-  .brand-filter__input {
-    width: 100%;
-    padding: 0.55rem 0.7rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-control);
-    background-color: var(--bg-primary);
-    font-size: 0.88rem;
-  }
-
-  .brand-filter__chips {
+  .scenic-filter__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
   }
 
-  .filter-chip {
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-primary);
+  .scenic-chip {
+    padding: 0.32rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-solid);
     font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    transition: all var(--duration-fast) var(--ease-scenic);
+  }
+
+  .scenic-chip.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-surface-solid);
     font-weight: 600;
-    transition: background-color var(--duration-fast) var(--ease-crisp);
   }
 
-  .filter-chip:hover {
-    background-color: var(--bg-surface);
-  }
-
-  .filter-chip.is-active {
-    background-color: var(--accent-yellow);
-    box-shadow: 2px 2px 0 var(--border-strong);
-  }
-
-  .brand-filter__status {
-    padding: 0.75rem 1rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    background-color: var(--bg-primary);
+  .scenic-filter__status {
+    padding: 0.8rem 1.15rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-soft);
   }
 </style>

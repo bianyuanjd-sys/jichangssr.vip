@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialVisual from '../../components/EditorialVisual.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { articles, protocols, clientGuides, diagnostics } from '../../data/archiveData';
+---
+
+<BaseLayout
+  title="技术知识库｜协议、网络线路、客户端与故障诊断"
+  description="机场SSR 知识库目录：汇总跨境网络线路研究、VLESS REALITY 与 Hysteria2 协议原理、全平台客户端指南及故障排查手册。"
+  bodyClass="bg-knowledge"
+>
+  <header class="scenic-kb-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel scenic-kb-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <span aria-current="page">知识库</span>
+        </nav>
+        <span class="badge-scenic badge-category">网络技术知识库</span>
+        <h1 class="scenic-kb-head__title font-serif">网络技术、协议百科与工程指南</h1>
+        <p class="scenic-kb-head__desc">
+          系统整理代理协议原理、跨境专线路由分析、客户端工程配置及常见连接故障诊断方案。如需按六大分类检索 60 篇完整知识库长文或 80 条独立问答，请直接前往知识库首页或 FAQ 中心。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.15rem;">
+          <a href="/knowledge/" class="btn-scenic btn-primary">进入新版机场知识库（60 篇）→</a>
+          <a href="/faq/" class="btn-scenic btn-outline">进入 FAQ 常见问题中心（80 问）→</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="scenic-container scenic-page-grid">
+    <div class="scenic-main-col scenic-kb-body">
+      <section class="scenic-kb-sec">
+        <h2 class="font-serif">深度技术专题</h2>
+        <div class="scenic-kb-grid">
+          {articles.map((art, i) => (
+            <a href={`/articles/${art.slug}/`} class="scenic-card scenic-kb-card">
+              <div class="scenic-card__media">
+                <EditorialVisual kind={i === 0 ? 'routing' : 'protocol'} alt={art.title} />
+              </div>
+              <div class="scenic-kb-card__body">
+                <div class="scenic-kb-card__meta">
+                  <span class="badge-scenic badge-category">{art.category}</span>
+                  <span class="text-muted">{art.updatedAt}</span>
+                </div>
+                <h3 class="font-serif">{art.title}</h3>
+                <p>{art.subtitle}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="scenic-kb-sec">
+        <h2 class="font-serif">协议百科档案</h2>
+        <div class="scenic-kb-list">
+          {protocols.map((p) => (
+            <a href={`/protocols/${p.slug}/`} class="scenic-card scenic-kb-row">
+              <div>
+                <span class="badge-scenic badge-recommended">{p.status}</span>
+                <h3>{p.name} — {p.category}</h3>
+                <p>{p.summary}</p>
+              </div>
+              <span class="btn-scenic btn-text">查看档案 →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="scenic-kb-sec">
+        <h2 class="font-serif">客户端配置与故障诊断</h2>
+        <div class="scenic-kb-list">
+          {clientGuides.map((c) => (
+            <a href={`/clients/${c.slug}/`} class="scenic-card scenic-kb-row">
+              <div>
+                <span class="badge-scenic badge-category">客户端手册 · {c.platform}</span>
+                <h3>{c.name} ({c.version})</h3>
+                <p>{c.summary}</p>
+              </div>
+              <span class="btn-scenic btn-text">阅读手册 →</span>
+            </a>
+          ))}
+          {diagnostics.map((d) => (
+            <a href={`/diagnostics/${d.slug}/`} class="scenic-card scenic-kb-row">
+              <div>
+                <span class="badge-scenic badge-hot">故障诊断 · {d.severity}</span>
+                <h3>{d.title}</h3>
+                <p>{d.symptom}</p>
+              </div>
+              <span class="btn-scenic btn-text">进入排障 →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <div class="scenic-sidebar-col">
+      <Sidebar mode="knowledge" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .scenic-kb-head {
+    padding-top: 1.75rem;
+  }
+
+  .scenic-kb-head__panel {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .scenic-kb-head__title {
+    margin: 0.75rem 0 0.65rem;
+    font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  }
+
+  .scenic-kb-head__desc {
+    margin: 0;
+    color: var(--color-text-secondary);
+    max-width: 60ch;
+  }
+
+  .scenic-kb-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .scenic-kb-sec h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .scenic-kb-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 720px) {
+    .scenic-kb-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .scenic-kb-card {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .scenic-kb-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .scenic-kb-card__body h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+  }
+
+  .scenic-kb-card__body p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+  }
+
+  .scenic-kb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .scenic-kb-row {
+    padding: 1.2rem 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .scenic-kb-row h3 {
+    margin: 0.45rem 0 0.25rem;
+    font-size: 1.08rem;
+  }
+
+  .scenic-kb-row p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    max-width: 60ch;
+  }
+</style>

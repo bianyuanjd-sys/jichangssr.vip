@@ -1,0 +1,61 @@
+---
+import TrustPageLayout from '../components/TrustPageLayout.astro';
+
+const tocItems = [
+  { id: 'affiliate-mechanism', label: '一、推广链接与收益说明' },
+  { id: 'link-labeling', label: '二、推广链接的识别与标注' },
+  { id: 'editorial-independence', label: '三、推广合作与内容独立性' },
+  { id: 'reader-choice', label: '四、读者自主选择提示' },
+];
+---
+
+<TrustPageLayout
+  title="商业合作披露 - 推广链接说明与内容独立性声明"
+  h1="机场SSR 商业合作与推广链接披露说明"
+  description="透明说明机场SSR 站内推广链接机制、商业合作标识方式，以及商业推广与品牌客观资料整理之间的独立边界。"
+  badge="商业合作说明"
+  lead="为了保持信息透明并尊重读者知情权，本页面详细说明机场SSR 的推广合作机制、链接属性标识以及商业合作与客观内容之间的区隔原则。"
+  pathname="/disclosure/"
+  tocItems={tocItems}
+>
+  <section id="affiliate-mechanism">
+    <h2>一、推广链接与收益说明</h2>
+    <p>
+      机场SSR（<code>jichangssr.vip</code>）的部分品牌档案、机场推荐与套餐对比页面包含指向第三方服务商网站的推广链接（Affiliate Links）。
+    </p>
+    <p>
+      当读者通过本站的推广链接访问第三方服务商并完成注册或订购时，本站可能会按服务商的推广政策获得一定比例的推广佣金，该过程不会增加读者的额外购买费用。相关收益用于维持站点域名、静态托管及知识库内容的长期更新维护。
+    </p>
+  </section>
+
+  <section id="link-labeling">
+    <h2>二、推广链接的识别与标注</h2>
+    <ul>
+      <li><strong>HTML 链接属性</strong>：本站所有商业推广外链均规范添加 <code>rel="noopener noreferrer nofollow sponsored"</code> 属性，向浏览器与搜索引擎明确标示商业推广性质。</li>
+      <li><strong>页面可见披露</strong>：在首页推荐区、机场推荐页、机场排行榜、品牌详情页及全站页脚底部，均提供清晰可见的商业推广披露文字。</li>
+      <li><strong>入口与文档分离</strong>：关于我们、知识库技术词条与法律合规页面不堆砌商业注册链接，保持资料阅读体验的纯净。</li>
+    </ul>
+  </section>
+
+  <section id="editorial-independence">
+    <h2>三、推广合作与内容独立性</h2>
+    <p>
+      商业推广合作关系与客观资料整理实行严格区隔：
+    </p>
+    <ul>
+      <li>存在推广合作关系<strong>不代表</strong>该品牌一定优于未合作或其他品牌，也不代表其在所有地区与宽带环境下都具有相同表现。</li>
+      <li>本站不会因为推广合作而编造不存在的节点数量、虚假测速结果或无依据的“满分评价”。</li>
+      <li>对尚未完成独立复核的公开参数，无论是否存在合作关系，均统一标注资料来源性质与待核验状态。</li>
+    </ul>
+  </section>
+
+  <section id="reader-choice">
+    <h2>四、读者自主选择提示</h2>
+    <p>
+      读者完全可以自主决定是否点击本站的推广链接，或自行通过其他渠道访问服务商官方网站。购买任何第三方网络服务前，请务必核对服务商官网公布的最新价格、流量倍率、服务条款与退款政策。
+    </p>
+    <p>
+      如需了解我们的资料整理口径与编辑标准，请阅读<a href="/review-methodology/">机场评测方法</a>与<a href="/editorial-policy/">内容编辑原则</a>；如需商务合作咨询，请前往<a href="/contact/">联系我们</a>。
+    </p>
+  </section>
+</TrustPageLayout>

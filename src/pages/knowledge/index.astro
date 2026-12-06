@@ -1,0 +1,797 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { knowledgeCategories } from '../../data/knowledge/types';
+import {
+  allKnowledgeArticles,
+  getArticlesByCategory,
+  getFeaturedKnowledgeArticles,
+  getPopularKnowledgeArticles,
+  getLatestKnowledgeArticles,
+} from '../../data/knowledge/index';
+import { allFaqs } from '../../data/faq/index';
+import { brands } from '../../data/archiveData';
+
+const site = 'https://jichangssr.vip';
+const url = `${site}/knowledge/`;
+
+const seoTitle = '机场知识库 - 机场基础知识、SSR协议、Clash教程与网络技术百科 | 机场SSR';
+const metaDescription =
+  '机场SSR知识库整理机场基础知识、SSR与代理协议、Clash及Shadowrocket客户端教程、机场订阅配置、线路技术和常见故障排查，帮助用户系统了解机场服务与客户端使用方法。';
+
+const featuredArticles = getFeaturedKnowledgeArticles().slice(0, 6);
+const popularArticles = getPopularKnowledgeArticles().slice(0, 8);
+const latestArticles = getLatestKnowledgeArticles().slice(0, 8);
+const hotFaqs = allFaqs.filter((f) => f.popular).slice(0, 6);
+
+const kbSearchData = allKnowledgeArticles.map((a) => ({
+  title: a.title,
+  url: a.url,
+  categoryName: a.categoryName,
+  categorySlug: a.categorySlug,
+  subtitle: a.subtitle,
+  primaryKeyword: a.primaryKeyword,
+  keywords: [a.primaryKeyword, ...a.secondaryKeywords].join(' '),
+  updatedAt: a.updatedAt,
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '机场知识库', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '机场知识库',
+    description: metaDescription,
+    url,
+    numberOfItems: allKnowledgeArticles.length,
+  },
+];
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={metaDescription}
+  canonical={url}
+  bodyClass="bg-knowledge"
+  jsonLd={jsonLd}
+>
+  <header class="kb-hero">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel kb-hero__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <span aria-current="page">机场知识库</span>
+        </nav>
+
+        <div class="kb-hero__badges">
+          <span class="badge-scenic badge-category">系统知识中心</span>
+          <span class="badge-scenic badge-updated">收录 {allKnowledgeArticles.length} 篇深度长文 · 6 大分类</span>
+        </div>
+
+        <h1 class="kb-hero__title font-serif">
+          机场知识库：机场基础知识、代理协议、客户端教程与线路百科
+        </h1>
+
+        <p class="kb-hero__desc">
+          系统梳理机场基础概念、SSR 与现代代理协议、Clash Verge Rev / Mihomo / Shadowrocket / sing-box 客户端实操、订阅配置规则、IEPL/IPLC 线路架构与高频故障排查，帮助新手与进阶用户建立可落地的跨境网络知识体系。
+        </p>
+
+        <!-- 知识库搜索框 -->
+        <div class="kb-search-box" role="search" aria-label="知识库站内搜索">
+          <div class="kb-search-box__row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="kb-hub-search"
+              class="kb-search-box__input"
+              placeholder="搜索知识库文章：如 订阅、Clash Verge Rev、IEPL、REALITY、DNS异常、流量倍率..."
+              autocomplete="off"
+            />
+            <button type="button" id="kb-hub-clear" class="kb-search-box__clear" hidden>清空</button>
+          </div>
+          <div class="kb-search-hints">
+            <span>热门检索：</span>
+            <button type="button" class="kb-hint-chip" data-kb-hint="订阅">订阅</button>
+            <button type="button" class="kb-hint-chip" data-kb-hint="Clash">Clash</button>
+            <button type="button" class="kb-hint-chip" data-kb-hint="IEPL">IEPL</button>
+            <button type="button" class="kb-hint-chip" data-kb-hint="REALITY">REALITY</button>
+            <button type="button" class="kb-hint-chip" data-kb-hint="DNS">DNS</button>
+            <button type="button" class="kb-hint-chip" data-kb-hint="Shadowrocket">Shadowrocket</button>
+          </div>
+          <div id="kb-hub-results" class="kb-search-results" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="scenic-container kb-hub-main">
+    <!-- 六大知识分类 -->
+    <section class="kb-hub-sec" aria-labelledby="sec-categories">
+      <div class="kb-hub-sec__head">
+        <div>
+          <span class="badge-scenic badge-category">六大知识分类</span>
+          <h2 id="sec-categories" class="font-serif">按主题系统浏览机场知识库</h2>
+        </div>
+        <a href="/faq/" class="btn-scenic btn-outline">进入 FAQ 常见问题中心（{allFaqs.length} 问）→</a>
+      </div>
+
+      <div class="kb-cat-grid">
+        {knowledgeCategories.map((cat) => {
+          const count = getArticlesByCategory(cat.slug).length;
+          return (
+            <a href={cat.url} class="scenic-card kb-cat-card">
+              <div class="kb-cat-card__top">
+                <span class="badge-scenic badge-category font-mono">{cat.code}</span>
+                <span class="kb-cat-card__count">{count} 篇文章</span>
+              </div>
+              <h3 class="font-serif">{cat.name}</h3>
+              <p class="kb-cat-card__desc">{cat.description}</p>
+              <ul class="kb-cat-card__tags">
+                {cat.highlights.map((hl) => (
+                  <li>{hl}</li>
+                ))}
+              </ul>
+              <span class="kb-cat-card__link">进入「{cat.name}」专栏 →</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 精选知识文章 -->
+    <section class="kb-hub-sec" aria-labelledby="sec-featured">
+      <div class="kb-hub-sec__head">
+        <div>
+          <span class="badge-scenic badge-recommended">精选必读</span>
+          <h2 id="sec-featured" class="font-serif">精选核心知识文章</h2>
+        </div>
+      </div>
+
+      <div class="kb-article-grid">
+        {featuredArticles.map((art) => (
+          <a href={art.url} class="scenic-card kb-art-card">
+            <div class="kb-art-card__meta">
+              <span class="badge-scenic badge-category">{art.categoryName}</span>
+              <span class="text-muted font-mono">{art.readTime}</span>
+            </div>
+            <h3 class="font-serif">{art.title}</h3>
+            <p>{art.subtitle}</p>
+            <div class="kb-art-card__foot">
+              <span>更新：{art.updatedAt}</span>
+              <span class="kb-art-card__more">阅读全文 →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 热门文章 + 最新更新 双栏 -->
+    <section class="kb-hub-sec kb-dual-sec">
+      <div class="scenic-glass-panel kb-list-panel">
+        <div class="kb-list-panel__head">
+          <span class="badge-scenic badge-hot">高频阅读</span>
+          <h2 class="font-serif">热门知识文章</h2>
+        </div>
+        <ol class="kb-rank-list">
+          {popularArticles.map((art, idx) => (
+            <li>
+              <a href={art.url}>
+                <span class="kb-rank-num font-mono">{String(idx + 1).padStart(2, '0')}</span>
+                <span class="kb-rank-body">
+                  <strong>{art.title}</strong>
+                  <small>{art.categoryName} · {art.primaryKeyword}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="scenic-glass-panel kb-list-panel">
+        <div class="kb-list-panel__head">
+          <span class="badge-scenic badge-updated">持续核验</span>
+          <h2 class="font-serif">最新更新文章</h2>
+        </div>
+        <ul class="kb-rank-list">
+          {latestArticles.map((art) => (
+            <li>
+              <a href={art.url}>
+                <span class="kb-date-pill font-mono">{art.updatedAt.slice(5)}</span>
+                <span class="kb-rank-body">
+                  <strong>{art.title}</strong>
+                  <small>{art.categoryName} · {art.readTime}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 常见问题入口 -->
+    <section class="kb-hub-sec" aria-labelledby="sec-faq-entry">
+      <div class="scenic-glass-panel kb-faq-banner">
+        <div class="kb-hub-sec__head" style="margin-bottom: 1.25rem;">
+          <div>
+            <span class="badge-scenic badge-category">独立 FAQ 中心</span>
+            <h2 id="sec-faq-entry" class="font-serif">机场常见问题快速直达</h2>
+          </div>
+          <a href="/faq/" class="btn-scenic btn-primary">打开全部 {allFaqs.length} 条 FAQ →</a>
+        </div>
+
+        <div class="kb-faq-preview-grid">
+          {hotFaqs.map((faq) => (
+            <a href={`/faq/#${faq.id}`} class="scenic-card kb-faq-preview-card">
+              <span class="badge-scenic badge-category">{faq.categoryName}</span>
+              <h3>{faq.question}</h3>
+              <p>{faq.shortAnswer}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 相关机场品牌入口 -->
+    <section class="kb-hub-sec" aria-labelledby="sec-brands-entry">
+      <div class="kb-hub-sec__head">
+        <div>
+          <span class="badge-scenic badge-category">品牌档案关联</span>
+          <h2 id="sec-brands-entry" class="font-serif">已收录机场品牌资料入口</h2>
+        </div>
+        <a href="/airports/" class="btn-scenic btn-text">查看全部 12 家品牌数据库 →</a>
+      </div>
+      <p class="kb-brand-note">
+        注：以下品牌档案均基于第三方公开资料整理，商业推广顺序与客观评测分离，适合在阅读线路与选购教程后按需对照核验。
+      </p>
+      <div class="kb-brand-strip">
+        {brands.slice(0, 6).map((b) => (
+          <a href={`/airports/${b.slug}/`} class="scenic-card kb-brand-mini">
+            <strong>{b.name}</strong>
+            <span>{b.category} · {b.monthlyPrice}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 延伸阅读 -->
+    <section class="kb-hub-sec" aria-labelledby="sec-more-reading">
+      <div class="scenic-glass-panel kb-more-panel">
+        <h2 id="sec-more-reading" class="font-serif">延伸阅读与站内工具</h2>
+        <div class="kb-more-links">
+          <a href="/recommend/" class="scenic-card kb-more-link"><span>2026 机场推荐指南</span><span>→</span></a>
+          <a href="/ranking/" class="scenic-card kb-more-link"><span>机场综合排行榜（12 家）</span><span>→</span></a>
+          <a href="/plans/" class="scenic-card kb-more-link"><span>统一套餐价格中心</span><span>→</span></a>
+          <a href="/compare/" class="scenic-card kb-more-link"><span>机场品牌横向对比工具</span><span>→</span></a>
+          <a href="/articles/" class="scenic-card kb-more-link"><span>技术专题与客户端诊断档案</span><span>→</span></a>
+          <a href="/faq/" class="scenic-card kb-more-link"><span>独立 FAQ 常见问题中心</span><span>→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ kbSearchData }}>
+  const input = document.getElementById('kb-hub-search');
+  const clearBtn = document.getElementById('kb-hub-clear');
+  const resultsEl = document.getElementById('kb-hub-results');
+
+  function renderKbSearch(query) {
+    if (!resultsEl || !clearBtn) return;
+    const q = (query || '').trim().toLowerCase();
+    if (!q) {
+      resultsEl.hidden = true;
+      clearBtn.hidden = true;
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    clearBtn.hidden = false;
+    const matches = kbSearchData.filter((item) =>
+      `${item.title} ${item.categoryName} ${item.subtitle} ${item.keywords}`.toLowerCase().includes(q)
+    );
+
+    resultsEl.hidden = false;
+    if (matches.length === 0) {
+      resultsEl.innerHTML = `<div class="kb-search-empty">未在知识库中找到与“${q}”直接匹配的文章，建议前往 <a href="/faq/">FAQ 常见问题中心</a> 检索或更换关键词。</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML =
+      `<div class="kb-search-count">共找到 ${matches.length} 篇相关知识库文章：</div>` +
+      matches
+        .slice(0, 12)
+        .map(
+          (item) => `
+          <a href="${item.url}" class="kb-search-row">
+            <span class="kb-search-row__cat">${item.categoryName}</span>
+            <span class="kb-search-row__main">
+              <strong>${item.title}</strong>
+              <small>${item.subtitle}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
+        `
+        )
+        .join('');
+  }
+
+  input?.addEventListener('input', (e) => renderKbSearch(e.target.value));
+  clearBtn?.addEventListener('click', () => {
+    if (input) input.value = '';
+    renderKbSearch('');
+    input?.focus();
+  });
+
+  document.querySelectorAll('[data-kb-hint]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kw = btn.getAttribute('data-kb-hint') || '';
+      if (input) input.value = kw;
+      renderKbSearch(kw);
+    });
+  });
+</script>
+
+<style>
+  .kb-hero {
+    padding-top: 1.75rem;
+  }
+
+  .kb-hero__panel {
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  }
+
+  .kb-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .kb-hero__title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+    line-height: 1.25;
+  }
+
+  .kb-hero__desc {
+    margin: 0 0 1.5rem;
+    max-width: 72ch;
+    font-size: 1rem;
+    line-height: 1.78;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-search-box {
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-medium);
+    padding: 0.9rem 1.05rem;
+  }
+
+  .kb-search-box__row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .kb-search-box__input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 0.96rem;
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  .kb-search-box__clear {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .kb-search-hints {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-hint-chip {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-soft);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-pill);
+    padding: 0.18rem 0.62rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .kb-hint-chip:hover {
+    background: var(--color-primary-light);
+  }
+
+  .kb-search-results {
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  :global(.kb-search-count) {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  :global(.kb-search-row) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-soft);
+  }
+
+  :global(.kb-search-row:hover) {
+    background: var(--color-primary-light);
+  }
+
+  :global(.kb-search-row__cat) {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-solid);
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+  }
+
+  :global(.kb-search-row__main) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+
+  :global(.kb-search-row__main strong) {
+    font-size: 0.92rem;
+    color: var(--color-text);
+  }
+
+  :global(.kb-search-row__main small) {
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.kb-search-empty) {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    padding: 0.6rem 0.2rem;
+  }
+
+  .kb-hub-main {
+    padding-block: 2.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .kb-hub-sec__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .kb-hub-sec__head h2 {
+    margin: 0.45rem 0 0;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  }
+
+  .kb-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .kb-cat-card {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .kb-cat-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kb-cat-card__count {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .kb-cat-card h3 {
+    margin: 0;
+    font-size: 1.22rem;
+  }
+
+  .kb-cat-card__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.68;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-cat-card__tags {
+    margin: 0.2rem 0 0.4rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .kb-cat-card__tags li {
+    font-size: 0.76rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-soft);
+    color: var(--color-text-secondary);
+  }
+
+  .kb-cat-card__link {
+    margin-top: auto;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .kb-article-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .kb-art-card {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .kb-art-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  .kb-art-card h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.42;
+  }
+
+  .kb-art-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.66;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-art-card__foot {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-art-card__more {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .kb-dual-sec {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 960px) {
+    .kb-dual-sec {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .kb-list-panel {
+    padding: 1.4rem;
+  }
+
+  .kb-list-panel__head {
+    margin-bottom: 1rem;
+  }
+
+  .kb-list-panel__head h2 {
+    margin: 0.45rem 0 0;
+    font-size: 1.28rem;
+  }
+
+  .kb-rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .kb-rank-list li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .kb-rank-list a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.78rem 0.45rem;
+    border-radius: var(--radius-small);
+    transition: background-color var(--duration-fast) var(--ease-scenic);
+  }
+
+  .kb-rank-list a:hover {
+    background: var(--color-surface-soft);
+  }
+
+  .kb-rank-num,
+  .kb-date-pill {
+    flex-shrink: 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    margin-top: 0.12rem;
+  }
+
+  .kb-rank-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .kb-rank-body strong {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--color-text);
+  }
+
+  .kb-rank-body small {
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-faq-banner {
+    padding: clamp(1.35rem, 3vw, 2rem);
+  }
+
+  .kb-faq-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .kb-faq-preview-card {
+    padding: 1.05rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .kb-faq-preview-card h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .kb-faq-preview-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+    line-height: 1.62;
+  }
+
+  .kb-brand-note {
+    margin: -0.6rem 0 1rem;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-brand-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .kb-brand-mini {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .kb-brand-mini strong {
+    font-size: 0.98rem;
+  }
+
+  .kb-brand-mini span {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-more-panel {
+    padding: 1.5rem;
+  }
+
+  .kb-more-panel h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+  }
+
+  .kb-more-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .kb-more-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    :global(.kb-search-row) {
+      grid-template-columns: 1fr auto;
+    }
+    :global(.kb-search-row__cat) {
+      display: none;
+    }
+  }
+</style>

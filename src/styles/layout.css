@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Layout Architecture — 1240px Container & 820px / 300px Dual-Column Grid
+   ========================================================================== */
+
+.scenic-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.2vw, 2rem);
+}
+
+.scenic-section {
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.scenic-glass-panel {
+  background: var(--color-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+/* Dual-Column Page Architecture (Fluid Wide Main Content + Sticky Sidebar) */
+.scenic-page-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--col-gap);
+  padding-block: 1.75rem 4rem;
+}
+
+@media (min-width: 1080px) {
+  .scenic-page-grid {
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+    align-items: start;
+  }
+
+  .scenic-sidebar-col {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+  }
+}
+
+.scenic-main-col {
+  min-width: 0;
+}
+
+.scenic-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.scenic-breadcrumb a:hover {
+  color: var(--color-primary-dark);
+}

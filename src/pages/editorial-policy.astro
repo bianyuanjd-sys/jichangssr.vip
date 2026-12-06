@@ -1,0 +1,81 @@
+---
+import TrustPageLayout from '../components/TrustPageLayout.astro';
+
+const tocItems = [
+  { id: 'mission', label: '一、内容定位与编辑目标' },
+  { id: 'accuracy', label: '二、资料来源与准确性标准' },
+  { id: 'independence', label: '三、品牌内容独立性原则' },
+  { id: 'fact-opinion', label: '四、事实、分析与待核验分离' },
+  { id: 'updates', label: '五、内容更新与纠错机制' },
+  { id: 'prohibited', label: '六、我们拒绝的做法' },
+];
+---
+
+<TrustPageLayout
+  title="内容编辑原则 - 资料准确性、独立性与更新规范"
+  h1="机场SSR 内容编辑与资料整理原则"
+  description="了解机场SSR 在品牌资料整理、评测撰写、技术教程审核、事实与观点区分以及内容纠错更新方面遵循的编辑规范。"
+  badge="内容编辑原则"
+  lead="机场SSR 坚持以清晰、克制、可核验的编辑标准整理机场品牌档案、套餐价格与网络技术知识。本页面说明我们在内容生产与维护中遵循的核心原则。"
+  pathname="/editorial-policy/"
+  tocItems={tocItems}
+>
+  <section id="mission">
+    <h2>一、内容定位与编辑目标</h2>
+    <p>
+      机场SSR（<code>jichangssr.vip</code>）致力于为中文读者整理机场品牌资料、套餐价格结构、代理协议技术原理、第三方客户端配置教程与常见故障排查指南。
+    </p>
+    <p>
+      我们不追求制造焦虑式营销或夸张排行，而是通过结构化呈现公开信息与技术背景，降低读者理解门槛，帮助读者根据自身预算、设备平台与网络环境做出自主判断。
+    </p>
+  </section>
+
+  <section id="accuracy">
+    <h2>二、资料来源与准确性标准</h2>
+    <ul>
+      <li><strong>优先采信公开可核验来源</strong>：机场套餐价格、流量额度、节点倍率、支持协议、设备数限制等核心参数，优先参考服务商官方页面或可溯源的第三方公开资料，并在品牌档案中标注来源性质。</li>
+      <li><strong>技术教程强调可执行性</strong>：涉及 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 等客户端的配置教程与排障步骤，基于软件公开文档与常见版本界面编写，避免堆砌无上下文的配置片段。</li>
+      <li><strong>如实标注信息局限</strong>：机场服务的套餐、价格、线路与节点可用性可能随时调整。任何公开资料仅代表整理或核验时点的状态，读者在购买前仍需以服务商官方页面最新公布为准。</li>
+    </ul>
+  </section>
+
+  <section id="independence">
+    <h2>三、品牌内容独立性原则</h2>
+    <p>
+      本站为每家收录的机场品牌建立独立资料页面，针对其套餐结构、线路声明、协议兼容、适用人群与潜在风险分别整理说明，不使用单纯替换品牌名称的模板化重复文章。
+    </p>
+    <p>
+      商业推广合作与编辑资料整理分开管理。详情请参阅<a href="/disclosure/">商业合作披露说明</a>。
+    </p>
+  </section>
+
+  <section id="fact-opinion">
+    <h2>四、事实、分析与待核验分离</h2>
+    <p>在机场档案与专题文章中，我们要求清晰区分以下四类信息：</p>
+    <ol>
+      <li><strong>官方公布或可核验事实</strong>：如公开标价、周期类型、协议名称与基础功能说明。</li>
+      <li><strong>第三方公开资料</strong>：引自外部公开整理信息且尚未完成独立复核的字段，明确标注“第三方公开资料（待官方核验）”。</li>
+      <li><strong>编辑分析与场景建议</strong>：基于公开参数与常见使用场景给出的选购参考，不作为服务质量承诺。</li>
+      <li><strong>待核实或缺失信息</strong>：未找到可靠公开依据的退款细则、实测速率或节点总数，如实标注待核验，不以猜测填补空白。</li>
+    </ol>
+  </section>
+
+  <section id="updates">
+    <h2>五、内容更新与纠错机制</h2>
+    <p>
+      网站重点页面均标注最后更新日期。当客户端出现重要版本变更、代理协议生态演进或品牌套餐发生显著变化时，编辑部会对相应页面进行修订。
+    </p>
+    <p>
+      如果读者发现页面存在过时价格、错误参数或技术表述偏差，欢迎通过<a href="/contact/">联系我们</a>页面中的官方邮箱 <code>editorial@jichangssr.vip</code> 反馈，核实后我们将尽快更正。
+    </p>
+  </section>
+
+  <section id="prohibited">
+    <h2>六、我们拒绝的做法</h2>
+    <ul>
+      <li>不编造虚假的晚高峰测速截图、下载带宽数据或“实测满分”评分。</li>
+      <li>不伪造用户评论、虚构团队资质、虚拟测试实验室或不存在的行业认证。</li>
+      <li>不在缺乏依据的情况下对未核验品牌做绝对化承诺（如“永不跑路”“绝对最快”）。</li>
+    </ul>
+  </section>
+</TrustPageLayout>

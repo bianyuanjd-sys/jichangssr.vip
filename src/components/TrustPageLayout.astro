@@ -1,0 +1,293 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents, { type TocItem } from './TableOfContents.astro';
+
+export interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  badge: string;
+  lead: string;
+  pathname: string;
+  updatedAt?: string;
+  tocItems?: TocItem[];
+  extraSchemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  h1,
+  description,
+  badge,
+  lead,
+  pathname,
+  updatedAt = '2026-12-06',
+  tocItems = [],
+  extraSchemas = [],
+} = Astro.props;
+
+const siteUrl = 'https://jichangssr.vip';
+const pageUrl = `${siteUrl}${pathname}`;
+
+const trustNav = [
+  { label: '关于我们', href: '/about/' },
+  { label: '联系我们', href: '/contact/' },
+  { label: '内容编辑原则', href: '/editorial-policy/' },
+  { label: '机场评测方法', href: '/review-methodology/' },
+  { label: '商业合作说明', href: '/disclosure/' },
+  { label: '隐私政策', href: '/privacy/' },
+  { label: '使用条款', href: '/terms/' },
+  { label: '免责声明', href: '/disclaimer/' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '关于我们', item: `${siteUrl}/about/` },
+      ...(pathname !== '/about/'
+        ? [{ '@type': 'ListItem', position: 3, name: badge, item: pageUrl }]
+        : []),
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: h1,
+    description,
+    url: pageUrl,
+    inLanguage: 'zh-CN',
+    dateModified: updatedAt,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: '机场SSR',
+      url: siteUrl,
+    },
+  },
+  ...extraSchemas,
+];
+---
+
+<BaseLayout title={title} description={description} bodyClass="bg-sky" jsonLd={jsonLd}>
+  <header class="trust-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel trust-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href="/about/">关于我们</a>
+          {pathname !== '/about/' && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{badge}</span>
+            </>
+          )}
+        </nav>
+
+        <div class="trust-head__meta">
+          <span class="badge-scenic badge-category">{badge}</span>
+          <span class="badge-scenic badge-updated font-mono">最后更新：{updatedAt}</span>
+        </div>
+
+        <h1 class="trust-head__title font-serif">{h1}</h1>
+        <p class="trust-head__lead">{lead}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="scenic-container scenic-page-grid">
+    <article class="scenic-main-col scenic-glass-panel trust-body">
+      <slot />
+    </article>
+
+    <aside class="scenic-sidebar-col trust-sidebar" aria-label="站点信息导航">
+      {tocItems.length > 0 && (
+        <TableOfContents items={tocItems} title="本页目录" />
+      )}
+
+      <div class="trust-side-card">
+        <h2 class="trust-side-card__head">站点信息与合规文档</h2>
+        <nav aria-label="站点合规页面">
+          <ul class="trust-side-list">
+            {trustNav.map((item) => {
+              const isCurrent = pathname === item.href;
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={['trust-side-link', { 'is-active': isCurrent }]}
+                    aria-current={isCurrent ? 'page' : undefined}
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="trust-side-card">
+        <h2 class="trust-side-card__head">核心内容入口</h2>
+        <ul class="trust-side-list">
+          <li><a href="/recommend/" class="trust-side-link"><span>机场推荐</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="/ranking/" class="trust-side-link"><span>机场排行榜</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="/airports/" class="trust-side-link"><span>品牌评测目录</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="/knowledge/" class="trust-side-link"><span>机场知识库</span><span aria-hidden="true">→</span></a></li>
+          <li><a href="/faq/" class="trust-side-link"><span>FAQ常见问题</span><span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .trust-head {
+    padding-top: 1.75rem;
+  }
+
+  .trust-head__panel {
+    padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  }
+
+  .trust-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .trust-head__title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .trust-head__lead {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    max-width: 68ch;
+    line-height: 1.8;
+  }
+
+  .trust-body {
+    padding: clamp(1.6rem, 3vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .trust-body :global(section) {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .trust-body :global(h2) {
+    margin: 0 0 0.9rem;
+    padding-bottom: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .trust-body :global(h3) {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .trust-body :global(p) {
+    margin: 0 0 0.85rem;
+    color: var(--color-text);
+    line-height: 1.85;
+  }
+
+  .trust-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .trust-body :global(ul),
+  .trust-body :global(ol) {
+    margin: 0.5rem 0 1rem;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+
+  .trust-body :global(a:not(.btn-scenic)) {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .trust-body :global(a:not(.btn-scenic):hover) {
+    color: var(--color-primary);
+  }
+
+  .trust-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .trust-side-card {
+    background: var(--color-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 1.15rem 1.2rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .trust-side-card__head {
+    margin: 0 0 0.8rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .trust-side-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .trust-side-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-small);
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+    transition: background-color var(--duration-fast) var(--ease-scenic),
+                color var(--duration-fast) var(--ease-scenic);
+  }
+
+  .trust-side-link:hover {
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+  }
+
+  .trust-side-link.is-active {
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    font-weight: 600;
+  }
+</style>

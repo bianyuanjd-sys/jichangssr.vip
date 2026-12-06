@@ -1,0 +1,29 @@
+keyword,primary_keyword,secondary_keywords,search_intent,topic_cluster,target_url,page_type,priority,competition_level,research_status,content_status,last_verified
+机场推荐,机场推荐,"机场推荐2026;2026机场推荐;机场代理推荐;SSR机场推荐;机场服务推荐",Commercial Investigation,01-机场推荐中心,/,Homepage,P0,待核实,待真实搜索数据校验,已完成（首页精简为前三主推）,2026-12-06
+2026机场推荐,2026机场推荐,"稳定机场推荐;靠谱机场推荐;性价比机场推荐;便宜机场推荐;专线机场推荐",Commercial Investigation,01-机场推荐中心,/recommend/,Pillar Page,P0,待核实,待真实搜索数据校验,已完成H1与内容对齐,2026-12-06
+机场排行榜,机场排行榜,"机场排行;机场排名;稳定机场排行;性价比机场排行;专线机场排行",Commercial Investigation,02-机场排行榜,/ranking/,Ranking Pillar,P0,待核实,待真实搜索数据校验,已完成H1与12品牌对齐,2026-12-06
+机场品牌大全,机场品牌大全,"机场大全;机场品牌;机场导航;机场测评;机场评测",Navigational / Commercial,03-机场品牌数据库,/airports/,Directory Page,P0,待核实,待真实搜索数据校验,已完成12品牌数据库,2026-12-06
+机场套餐价格对比,机场套餐价格对比,"机场套餐;机场价格;月付机场推荐;年付机场推荐;不限时机场;每GB价格",Commercial Investigation,04-套餐与价格中心,/plans/,Pricing Hub,P0,待核实,待真实搜索数据校验,已完成33条公开档位,2026-12-06
+机场品牌对比,机场品牌对比,"机场横向对比;专线机场对比;边缘节点对比极连云",Commercial Investigation,04-品牌横向对比,/compare/,Compare Tool,P0,待核实,待真实搜索数据校验,已完成18维度同屏对比,2026-12-06
+稳定机场推荐,稳定机场推荐,"靠谱机场推荐;晚高峰不卡机场;怎么判断机场稳不稳定;IPLC专线机场",Commercial Investigation,01-机场推荐专题,/articles/stable-airport-guide/,Flagship Article,P0,待核实,待真实搜索数据校验,已新建（2712有效汉字）,2026-12-06
+SSR订阅教程,SSR订阅教程,"SSR订阅怎么用;机场订阅链接怎么导入;Clash订阅教程;Shadowrocket订阅教程",Informational,05-客户端与SSR教程,/articles/ssr-subscription-guide/,Flagship Article,P0,待核实,待真实搜索数据校验,已新建（2634有效汉字）,2026-12-06
+机场套餐怎么选,机场套餐怎么选,"机场月付年付区别;机场流量倍率是什么意思;每GB流量成本计算",Commercial Investigation,04-套餐与价格专题,/articles/airport-pricing-multiplier-guide/,Flagship Article,P0,待核实,待真实搜索数据校验,已新建（2577有效汉字）,2026-12-06
+边缘节点怎么样,边缘节点怎么样,"边缘节点评测;EdgeNova机场;边缘节点优惠码;边缘节点IPLC专线",Commercial Investigation,03-机场品牌深度评测,/articles/edgenova-deep-review/,Flagship Review,P0,待核实,待真实搜索数据校验,已新建（2539有效汉字）,2026-12-06
+边缘节点评测,边缘节点评测,"EdgeNova套餐;边缘节点官网入口;边缘节点价格",Commercial Investigation,03-机场品牌档案,/airports/bianyuan-jiedian/,Brand Archive,P0,待核实,待真实搜索数据校验,已完成（全站主推#01）,2026-12-06
+极连云评测,极连云评测,"极连云怎么样;JilianCloud套餐;极连云价格;极连云不限时套餐",Commercial Investigation,03-机场品牌档案,/airports/jilianyun/,Brand Archive,P0,待核实,待真实搜索数据校验,已完成（重点次推#02）,2026-12-06
+光年梯评测,光年梯评测,"光年梯怎么样;Lightyear套餐;光年梯Hysteria2;光年梯优惠码",Commercial Investigation,03-机场品牌档案,/airports/guangnianti/,Brand Archive,P0,待核实,待真实搜索数据校验,已完成（重点次推#03）,2026-12-06
+速界评测,速界评测,"速界怎么样;SpeedWorld IEPL专线;速界游戏机场",Commercial Investigation,03-机场品牌档案,/airports/sujie/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#04）,2026-12-06
+快狸评测,快狸评测,"快狸怎么样;KuaiLi机场;15元高性价比机场",Commercial Investigation,03-机场品牌档案,/airports/kuaili/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#05）,2026-12-06
+可信云评测,可信云评测,"可信云怎么样;Kosing机场;可信云VLESS",Commercial Investigation,03-机场品牌档案,/airports/kexinyun/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#06）,2026-12-06
+云界线评测,云界线评测,"云界线怎么样;云界线7折优惠码",Commercial Investigation,03-机场品牌档案,/airports/yunjiexian/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#07）,2026-12-06
+大佬云评测,大佬云评测,"大佬云怎么样;大佬云套餐;大佬云7折优惠码",Commercial Investigation,03-机场品牌档案,/airports/dalaoyun/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#08）,2026-12-06
+环球梯评测,环球梯评测,"环球梯怎么样;环球梯7折优惠码",Commercial Investigation,03-机场品牌档案,/airports/huanqiuti/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#09）,2026-12-06
+闪电鼠评测,闪电鼠评测,"闪电鼠怎么样;闪电鼠7折优惠码",Commercial Investigation,03-机场品牌档案,/airports/shandianshu/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#10）,2026-12-06
+榴莲云评测,榴莲云评测,"榴莲云怎么样;榴莲云7折优惠码",Commercial Investigation,03-机场品牌档案,/airports/liulianyun/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#11）,2026-12-06
+神行加速评测,神行加速评测,"神行加速怎么样;神行加速官网入口",Commercial Investigation,03-机场品牌档案,/airports/shenxing-jiasu/,Brand Archive,P1,待核实,待真实搜索数据校验,已完成（收录品牌#12）,2026-12-06
+机场怎么选,机场怎么选,"机场购买教程;机场购买注意事项;新手选机场指南",Informational / Commercial,06-机场选购指南,/articles/airport-buying-guide/,Buying Guide,P1,待核实,待真实搜索数据校验,已保留并纳入内链闭环,2026-12-06
+IEPL和IPLC区别,IEPL和IPLC区别,"IEPL机场;IPLC机场;CN2 GIA机场;BGP机场;机场线路分析",Informational,04-线路与协议专题,/articles/iepl-iplc-routing-analysis/,Technical Article,P1,待核实,待真实搜索数据校验,已保留并纳入GEO/内链闭环,2026-12-06
+Clash Verge Rev教程,Clash Verge Rev教程,"Clash订阅;Clash机场订阅;Mihomo订阅;TUN模式",Informational,05-客户端与SSR教程,/clients/clash-verge-rev/,Client Guide,P1,待核实,待真实搜索数据校验,已完成H1对齐与内链闭环,2026-12-06
+sing-box订阅教程,sing-box订阅教程,"sing-box配置;V2Ray订阅;代理规则",Informational,05-客户端与SSR教程,/clients/sing-box-core/,Client Guide,P1,待核实,待真实搜索数据校验,已完成H1对齐与内链闭环,2026-12-06
+机场延迟高怎么办,机场延迟高怎么办,"机场DNS异常;DNS泄漏排查;机场测速快但打不开网页",Informational,06-机场故障排查,/diagnostics/dns-leak-and-latency/,Troubleshooting,P1,待核实,待真实搜索数据校验,已保留并纳入内链闭环,2026-12-06
+机场节点超时怎么办,机场节点超时怎么办,"TLS握手超时;机场无法更新订阅;客户端无法连接",Informational,06-机场故障排查,/diagnostics/tls-handshake-timeout/,Troubleshooting,P1,待核实,待真实搜索数据校验,已保留并纳入内链闭环,2026-12-06

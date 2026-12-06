@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import { unifiedBrands } from '../../data/brands/index';
+import { COMMERCIAL_DISCLOSURE } from '../../config/affiliates';
+
+const brands = unifiedBrands;
+
+const site = 'https://jichangssr.vip';
+const pageUrl = `${site}/ranking/`;
+
+const tocItems = [
+  { id: 'methodology', label: '排行依据与透明声明' },
+  { id: 'comprehensive', label: '机场综合横向对比表' },
+  { id: 'stability', label: '稳定与专线机场排行' },
+  { id: 'value', label: '便宜与性价比机场排行' },
+  { id: 'beginners', label: '新手与月付机场推荐榜' },
+];
+
+const dedicatedBrands = brands.filter((b) => b.category === '全线 IPLC 专线' || b.category === 'IEPL 专线').slice(0, 6);
+const valueBrands = brands.filter((b) => b.monthlyPrice.includes('15') || b.monthlyPrice.includes('16') || b.monthlyPrice.includes('18')).slice(0, 6);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '机场排行榜', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026 机场品牌横向对比清单',
+    itemListElement: brands.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.name,
+      url: `${site}/airports/${b.slug}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2026 机场排行榜 - 稳定机场、性价比机场、专线与月付机场横向对比"
+  description="机场SSR 独立机场排行榜：清晰区分商业推荐顺序与客观核验状态，对比各机场品牌的线路类型、套餐基准、协议支持与晚高峰实测状态。"
+  bodyClass="bg-lake"
+  jsonLd={jsonLd}
+>
+  <header class="rank-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel rank-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <span aria-current="page">机场排行榜</span>
+        </nav>
+        <span class="badge-scenic badge-recommended">独立专题 · 机场排行榜</span>
+        <h1 class="font-serif">机场排行榜：主流机场品牌资料与综合对比</h1>
+        <p class="rank-head__desc">
+          所有榜单均明确说明排序依据与数据来源；缺少实测证据的评分字段统一标注为「待核实」，绝不编造综合分数或虚假测速。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section id="comprehensive" class="rank-full-table">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel rank-table-panel">
+        <div class="rank-table-head">
+          <div>
+            <span class="badge-scenic badge-category">12 家收录品牌 · 全宽横向对比</span>
+            <h2 class="font-serif" style="margin: 0.45rem 0 0;">机场品牌综合横向对比表</h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+            <a href="/plans/" class="btn-scenic btn-outline" style="height: 36px; font-size: 0.82rem;">查看全部 33 条套餐价格 →</a>
+            <a href="/compare/" class="btn-scenic btn-primary" style="height: 36px; font-size: 0.82rem;">多品牌同屏对比 →</a>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="scenic-table rank-matrix-table">
+            <thead>
+              <tr>
+                <th>位次</th>
+                <th>品牌名称</th>
+                <th>线路分类</th>
+                <th>月付参考</th>
+                <th>参考优惠码</th>
+                <th>参考延迟</th>
+                <th>核验状态</th>
+                <th>操作入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brands.map((b, i) => (
+                <tr>
+                  <td class="font-mono table-nowrap"><strong>#{String(i + 1).padStart(2, '0')}</strong></td>
+                  <td class="table-nowrap">
+                    <a href={`/airports/${b.slug}/`} class="table-brand-link">
+                      <BrandLogo src={b.logo} name={b.name} size="sm" />
+                      <span class="rank-brand-name">
+                        <strong>{b.name}</strong>
+                        <small>{b.englishName}</small>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="table-nowrap"><span class="badge-scenic badge-category">{b.category}</span></td>
+                  <td class="font-mono table-nowrap"><strong>{b.monthlyPrice}</strong></td>
+                  <td class="font-mono table-nowrap">
+                    {b.couponCode ? (
+                      <span class="badge-scenic badge-hot">{b.couponCode}</span>
+                    ) : (
+                      <span class="text-muted">—</span>
+                    )}
+                  </td>
+                  <td class="font-mono table-nowrap">{b.latencyRef}</td>
+                  <td class="table-nowrap"><span class="badge-scenic badge-updated">{b.verificationStatus}</span></td>
+                  <td class="table-nowrap">
+                    <div class="rank-row-actions">
+                      <a href={b.promotionUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-scenic btn-primary rank-row-btn">
+                        官网 ↗
+                      </a>
+                      <a href={`/airports/${b.slug}/`} class="btn-scenic btn-outline rank-row-btn">评测 →</a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scenic-container scenic-page-grid">
+    <div class="scenic-main-col">
+      <div class="scenic-glass-panel rank-body">
+        <section id="methodology" class="rank-sec">
+          <h2 class="font-serif">排行依据与商业披露</h2>
+          <div class="scenic-callout scenic-callout--warm">
+            <p style="margin: 0;">{COMMERCIAL_DISCLOSURE}</p>
+          </div>
+          <p style="margin-top: 0.9rem;">
+            本站横向对比主要基于五项可验证维度：<strong>线路架构透明度</strong>（IEPL / IPLC / CN2 GIA / BGP）、<strong>套餐价格与倍率清晰度</strong>、<strong>主流客户端协议兼容性</strong>、<strong>实测核验状态</strong>以及<strong>资料完整度</strong>。
+          </p>
+        </section>
+
+        <section id="stability" class="rank-sec">
+          <h2 class="font-serif">稳定与专线机场（IEPL / IPLC）对比</h2>
+          <p>适合对晚高峰丢包与延迟抖动要求较高的远程开发、跨国会议与高频流媒体用户：</p>
+          <div class="rank-card-grid">
+            {dedicatedBrands.map((b) => (
+              <a href={`/airports/${b.slug}/`} class="scenic-card scenic-card--solid rank-mini-card">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <BrandLogo src={b.logo} name={b.name} size="sm" />
+                  <h3 class="font-serif" style="margin: 0;">{b.name}</h3>
+                </div>
+                <span class="badge-scenic badge-category">{b.category} · {b.monthlyPrice}</span>
+                <p>{b.brandPositioning}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section id="value" class="rank-sec">
+          <h2 class="font-serif">重点跟踪与高性价比机场对比</h2>
+          <p>包含主推待补录品牌与高性价比中转/直连方案，建议先按月付测试本地宽带适配度：</p>
+          <div class="rank-card-grid">
+            {valueBrands.map((b) => (
+              <a href={`/airports/${b.slug}/`} class="scenic-card scenic-card--solid rank-mini-card">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <BrandLogo src={b.logo} name={b.name} size="sm" />
+                  <h3 class="font-serif" style="margin: 0;">{b.name}</h3>
+                </div>
+                <span class="badge-scenic badge-hot font-mono">{b.monthlyPrice}</span>
+                <p>{b.traffic} · {b.couponCode ? `优惠码 ${b.couponCode}` : b.routeTypes}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section id="beginners" class="rank-sec">
+          <h2 class="font-serif">新手与月付机场选购建议</h2>
+          <p>
+            新手首次选购机场时，建议先阅读 <a href="/articles/airport-buying-guide/" style="color: var(--color-primary-dark); font-weight: 600;">《机场怎么选：稳定机场判断标准与避坑指南》</a>，并结合 <a href="/clients/clash-verge-rev/" style="color: var(--color-primary-dark); font-weight: 600;">Clash Verge Rev 订阅导入教程</a> 完成配置。
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scenic-sidebar-col">
+      <Sidebar mode="brand" tocItems={tocItems} tocTitle="排行榜目录" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .rank-head { padding-top: 1.5rem; }
+  .rank-head__panel { padding: clamp(1.4rem, 2.5vw, 2.15rem); }
+  .rank-head__panel h1 { margin: 0.65rem 0 0.65rem; font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.25; }
+  .rank-head__desc { margin: 0; color: var(--color-text-secondary); max-width: 78ch; }
+
+  .rank-full-table { padding-top: 1.5rem; }
+  .rank-table-panel { padding: clamp(1.25rem, 2.2vw, 2rem); }
+  .rank-table-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .rank-matrix-table { min-width: 1020px; }
+  .rank-brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .rank-brand-name small {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+  .rank-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .rank-row-btn {
+    height: 30px;
+    padding: 0 0.72rem;
+    font-size: 0.78rem;
+  }
+
+  .rank-body { padding: clamp(1.4rem, 2.5vw, 2.25rem); display: flex; flex-direction: column; gap: 2.25rem; }
+  .rank-sec h2 { margin: 0 0 1rem; font-size: 1.4rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-border); }
+  .rank-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .rank-mini-card { padding: 1.2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .rank-mini-card h3 { margin: 0; font-size: 1.12rem; }
+  .rank-mini-card p { margin: 0; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.6; }
+</style>

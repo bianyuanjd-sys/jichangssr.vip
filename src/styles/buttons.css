@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Button System — Primary, Secondary, Ghost, Outline, Text
+   ========================================================================== */
+
+.btn-scenic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 42px;
+  padding: 0 1.35rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color var(--duration-fast) var(--ease-scenic),
+              border-color var(--duration-fast) var(--ease-scenic),
+              color var(--duration-fast) var(--ease-scenic),
+              transform var(--duration-fast) var(--ease-scenic),
+              box-shadow var(--duration-fast) var(--ease-scenic);
+}
+
+.btn-scenic:hover {
+  transform: translateY(-1px);
+}
+
+.btn-scenic:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-surface-solid);
+  box-shadow: 0 6px 18px rgba(56, 89, 78, 0.22);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 10px 24px rgba(56, 89, 78, 0.28);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-soft);
+  color: var(--color-primary-dark);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary-light);
+}
+
+.btn-outline {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-surface-solid);
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-surface-soft);
+  color: var(--color-text);
+}
+
+.btn-text {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--color-primary-dark);
+  border-radius: 0;
+}
+
+.btn-text:hover {
+  color: var(--color-primary);
+  transform: none;
+}

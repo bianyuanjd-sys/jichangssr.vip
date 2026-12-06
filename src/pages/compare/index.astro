@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { unifiedBrands } from '../../data/brands/index';
+
+const site = 'https://jichangssr.vip';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '机场品牌横向对比', item: `${site}/compare/` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="机场品牌横向对比中心 - 价格、流量、线路、协议与 AI 解锁对比"
+  description="自由选择两家或多家机场进行横向对比：涵盖品牌 Logo、起步价、年付价、流量、倍率、线路类型、协议、客户端、AI/流媒体支持与优缺点。"
+  bodyClass="bg-mountain"
+  jsonLd={jsonLd}
+>
+  <header class="cmp-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel cmp-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <span aria-current="page">品牌横向对比</span>
+        </nav>
+        <span class="badge-scenic badge-category">16 维度客观对比工具 · 无虚构评分</span>
+        <h1 class="font-serif">机场品牌横向对比中心</h1>
+        <p class="cmp-head__desc">
+          选择任意 2 至 4 家已收录机场品牌，同步对比官方 Logo、套餐价格、月流量、倍率、线路、协议、AI 与流媒体支持、退款政策及优缺点。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="scenic-section">
+    <div class="scenic-container">
+      <div class="scenic-card cmp-selector">
+        <div class="cmp-slot">
+          <label for="cmp-a">对比品牌 01</label>
+          <select id="cmp-a" class="scenic-input">
+            {unifiedBrands.map((b, i) => (
+              <option value={b.slug} selected={i === 0}>{b.name} ({b.englishName})</option>
+            ))}
+          </select>
+        </div>
+        <div class="cmp-slot">
+          <label for="cmp-b">对比品牌 02</label>
+          <select id="cmp-b" class="scenic-input">
+            {unifiedBrands.map((b, i) => (
+              <option value={b.slug} selected={i === 1}>{b.name} ({b.englishName})</option>
+            ))}
+          </select>
+        </div>
+        <div class="cmp-slot">
+          <label for="cmp-c">对比品牌 03（可选）</label>
+          <select id="cmp-c" class="scenic-input">
+            <option value="">不选第 3 家</option>
+            {unifiedBrands.map((b, i) => (
+              <option value={b.slug} selected={i === 2}>{b.name} ({b.englishName})</option>
+            ))}
+          </select>
+        </div>
+        <div class="cmp-slot">
+          <label for="cmp-d">对比品牌 04（可选）</label>
+          <select id="cmp-d" class="scenic-input">
+            <option value="">不选第 4 家</option>
+            {unifiedBrands.map((b) => (
+              <option value={b.slug}>{b.name} ({b.englishName})</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll" id="compare-table-wrap"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ unifiedBrands }}>
+  const selA = document.getElementById('cmp-a');
+  const selB = document.getElementById('cmp-b');
+  const selC = document.getElementById('cmp-c');
+  const selD = document.getElementById('cmp-d');
+  const wrap = document.getElementById('compare-table-wrap');
+
+  const params = new URLSearchParams(window.location.search);
+  const initA = params.get('a');
+  if (initA && selA && unifiedBrands.some((b) => b.slug === initA)) {
+    selA.value = initA;
+    if (selB && selB.value === initA) {
+      const alt = unifiedBrands.find((b) => b.slug !== initA);
+      if (alt) selB.value = alt.slug;
+    }
+  }
+
+  function renderCompare() {
+    if (!wrap) return;
+    const slugs = [selA?.value, selB?.value, selC?.value, selD?.value].filter(Boolean);
+    const chosen = slugs
+      .map((s) => unifiedBrands.find((b) => b.slug === s))
+      .filter(Boolean);
+
+    const dims = [
+      { label: '品牌定位与简介', fn: (b) => `<strong>${b.brandPositioning}</strong><div style="margin-top:4px;font-size:0.82rem;color:#66736C;">${b.brandDescription}</div>` },
+      { label: '起步月付价格', fn: (b) => `<strong class="font-mono">${b.monthlyPrice}</strong>` },
+      { label: '年付参考价格', fn: (b) => `<span class="font-mono">${b.yearlyPrice}</span>` },
+      { label: '一次性套餐', fn: (b) => `<span class="font-mono">${b.lifetimePrice}</span>` },
+      { label: '月度流量', fn: (b) => b.traffic },
+      { label: '流量倍率', fn: (b) => b.trafficMultiplier },
+      { label: '参考节点与地区', fn: (b) => `${b.nodeCount} · ${b.nodeRegions}` },
+      { label: '线路类型', fn: (b) => `<strong>${b.routeTypes}</strong>` },
+      { label: '协议支持', fn: (b) => b.protocolSupport.join(' / ') },
+      { label: '客户端兼容', fn: (b) => b.clientSupport.join('、') },
+      { label: 'AI 应用支持', fn: (b) => b.aiCompatibility },
+      { label: '流媒体解锁', fn: (b) => b.streamingCompatibility },
+      { label: '设备数量限制', fn: (b) => b.deviceLimit },
+      { label: '参考优惠码', fn: (b) => (b.couponCode ? `<strong class="font-mono">${b.couponCode}</strong>（${b.couponDiscount}）` : '暂无公开优惠码') },
+      { label: '退款政策', fn: (b) => b.refundPolicy },
+      { label: '主要优点', fn: (b) => `<ul style="margin:0;padding-left:1.1rem;">${b.advantages.map((a) => `<li>${a}</li>`).join('')}</ul>` },
+      { label: '局限与注意', fn: (b) => `<ul style="margin:0;padding-left:1.1rem;">${b.disadvantages.map((d) => `<li>${d}</li>`).join('')}</ul>` },
+      { label: '官方入口与评测', fn: (b) => `<div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a href="${b.promotionUrl}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-scenic btn-primary" style="height:34px;font-size:0.8rem;">前往官网 ↗</a><a href="/airports/${b.slug}/" class="btn-scenic btn-outline" style="height:34px;font-size:0.8rem;">深度评测</a></div>` },
+    ];
+
+    wrap.innerHTML = `
+      <table class="scenic-table" style="min-width: 720px;">
+        <thead>
+          <tr>
+            <th style="width: 150px;">对比维度</th>
+            ${chosen
+              .map(
+                (b) => `
+              <th>
+                <div style="display:flex;align-items:center;gap:0.65rem;">
+                  <img src="${b.logo}" alt="${b.name} Logo" width="40" height="40" style="width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;border:1px solid rgba(74,98,84,.14);" />
+                  <div>
+                    <div style="font-size:1rem;color:#28332F;">${b.name}</div>
+                    <div style="font-size:0.74rem;color:#66736C;">${b.englishName}</div>
+                  </div>
+                </div>
+              </th>
+            `
+              )
+              .join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${dims
+            .map(
+              (d) => `
+            <tr>
+              <td><strong>${d.label}</strong></td>
+              ${chosen.map((b) => `<td>${d.fn(b)}</td>`).join('')}
+            </tr>
+          `
+            )
+            .join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  [selA, selB, selC, selD].forEach((s) => s?.addEventListener('change', renderCompare));
+  renderCompare();
+</script>
+
+<style>
+  .cmp-head { padding-top: 1.75rem; }
+  .cmp-head__panel { padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .cmp-head__panel h1 { margin: 0.75rem 0 0.65rem; font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+  .cmp-head__desc { margin: 0; color: var(--color-text-secondary); max-width: 68ch; }
+  .cmp-selector {
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .cmp-slot label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.4rem; }
+</style>

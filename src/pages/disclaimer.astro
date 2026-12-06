@@ -1,0 +1,67 @@
+---
+import TrustPageLayout from '../components/TrustPageLayout.astro';
+
+const tocItems = [
+  { id: 'info-reference', label: '一、信息参考性质声明' },
+  { id: 'pricing-terms', label: '二、套餐、价格与服务变动说明' },
+  { id: 'affiliate-notice', label: '三、商业推广链接提示' },
+  { id: 'technical-guides', label: '四、技术教程与配置风险提示' },
+  { id: 'legal-compliance', label: '五、合法合规使用提醒' },
+];
+---
+
+<TrustPageLayout
+  title="免责声明 - 信息参考范围与责任边界说明"
+  h1="机场SSR 免责声明"
+  description="机场SSR (jichangssr.vip) 免责声明：说明本站内容的信息参考属性、第三方服务商条款优先原则、推广合作提示及合法合规使用提醒。"
+  badge="免责声明"
+  lead="请在使用机场SSR 提供的品牌资料、价格信息、协议百科与客户端教程前，仔细了解本站的内容边界与免责说明。"
+  pathname="/disclaimer/"
+  tocItems={tocItems}
+>
+  <section id="info-reference">
+    <h2>一、信息参考性质声明</h2>
+    <p>
+      机场SSR（<code>jichangssr.vip</code>）所发布的机场品牌档案、推荐说明、排行榜对比、知识库文章与 FAQ 问答，均以信息整理、技术科普与选型参考为目的。
+    </p>
+    <p>
+      尽管我们在整理过程中尽可能核对资料来源并标注更新日期（详见<a href="/editorial-policy/">内容编辑原则</a>），但鉴于网络基础设施与第三方服务状态处于动态变化中，本站不对任何信息的绝对完整性、实时性或特定场景下的适用性作出明示或默示担保。
+    </p>
+  </section>
+
+  <section id="pricing-terms">
+    <h2>二、套餐、价格与服务变动说明</h2>
+    <p>
+      各机场服务商的套餐定价、流量额度、节点倍率、支持协议、设备数量限制、优惠活动及退款政策均可能随时调整，甚至出现线路维护或服务终止等不可控情形。
+    </p>
+    <div class="scenic-callout scenic-callout--warm">
+      <p>
+        <strong>重要提示：</strong>具体套餐、价格、服务条款及产品功能，请一律以对应服务商官方页面最新公布的信息为准。本站强烈建议读者审慎评估风险，优先通过小周期方案验证后再做长期决策。
+      </p>
+    </div>
+  </section>
+
+  <section id="affiliate-notice">
+    <h2>三、商业推广链接提示</h2>
+    <p>
+      本站部分页面包含商业推广链接。推广合作关系仅用于支持网站维护，并不构成对任何第三方服务商服务稳定性、长期运营能力或售后履约的背书或担保。详细说明请查阅<a href="/disclosure/">商业合作说明</a>。
+    </p>
+  </section>
+
+  <section id="technical-guides">
+    <h2>四、技术教程与配置风险提示</h2>
+    <p>
+      本站提供的代理协议解析、第三方客户端（如 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 等）配置步骤及故障排查方法仅作为通用技术参考。不同操作系统版本、客户端内核版本或本地防火墙/杀毒软件环境可能导致操作结果存在差异，请在修改系统代理、DNS 或网络路由配置前做好必要备份。
+    </p>
+  </section>
+
+  <section id="legal-compliance">
+    <h2>五、合法合规使用提醒</h2>
+    <p>
+      本站所有网络技术知识与客户端配置文档仅面向网络工程学习、技术研究及合法合规的跨境办公与信息检索场景。读者在使用任何网络工具或第三方服务时，应当自觉遵守所在国家及地区的法律法规，并自行承担相关使用行为的法律与财务责任。
+    </p>
+    <p>
+      如发现本站存在过时信息或需要更正的内容，请通过<a href="/contact/">联系我们</a>页面告知编辑部，我们将尽快核对修订。
+    </p>
+  </section>
+</TrustPageLayout>

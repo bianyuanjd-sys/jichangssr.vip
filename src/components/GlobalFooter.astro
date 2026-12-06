@@ -1,204 +1,282 @@
-<footer class="g-footer archive-band--dark">
-  <div class="archive-container g-footer__grid">
-    <div class="g-footer__identity">
-      <div class="g-footer__mark">
-        <span class="g-footer__badge">ARCHIVE // 2.0</span>
-        <span class="g-footer__domain">HTTPS://JICHANGSSR.VIP</span>
-      </div>
-      <h2 class="g-footer__title">机场SSR · 数字网络技术档案馆</h2>
-      <p class="g-footer__desc">
-        独立中文网络技术与代理服务研究档案库。记录机场品牌基础设施、代理协议演进、客户端工程配置与跨境链路实测数据。
+---
+const currentYear = new Date().getFullYear();
+
+const brandDirections = [
+  '机场推荐与排行',
+  '机场品牌深度评测',
+  '机场套餐价格对比',
+  'SSR与代理协议知识',
+  'Clash及第三方客户端教程',
+  '网络线路与技术百科',
+  'FAQ常见问题',
+];
+
+const coreLinks = [
+  { label: '首页', href: '/' },
+  { label: '机场推荐', href: '/recommend/' },
+  { label: '机场排行榜', href: '/ranking/' },
+  { label: '机场品牌大全', href: '/airports/' },
+  { label: '品牌深度评测', href: '/articles/' },
+  { label: '套餐价格对比', href: '/plans/' },
+  { label: '机场知识库', href: '/knowledge/' },
+  { label: 'SSR与协议教程', href: '/knowledge/protocol/' },
+  { label: 'Clash客户端教程', href: '/knowledge/clients/' },
+  { label: '网络线路知识', href: '/knowledge/network/' },
+  { label: '故障排查', href: '/knowledge/troubleshooting/' },
+  { label: 'FAQ常见问题', href: '/faq/' },
+];
+
+const siteInfoLinks = [
+  { label: '关于我们', href: '/about/' },
+  { label: '联系我们', href: '/contact/' },
+  { label: '内容编辑原则', href: '/editorial-policy/' },
+  { label: '机场评测方法', href: '/review-methodology/' },
+  { label: '商业合作说明', href: '/disclosure/' },
+  { label: '隐私政策', href: '/privacy/' },
+  { label: '使用条款', href: '/terms/' },
+  { label: '免责声明', href: '/disclaimer/' },
+  { label: 'Sitemap', href: '/sitemap-index.xml' },
+  { label: 'RSS订阅', href: '/rss.xml' },
+];
+---
+
+<footer class="site-footer">
+  <div class="scenic-container site-footer__grid">
+    <!-- 第一栏：品牌介绍 -->
+    <div class="site-footer__brand">
+      <a href="/" class="site-footer__brand-head" aria-label="机场SSR 首页">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#38594E" />
+          <path d="M12 44C21 30 33 24 52 20" stroke="#DCE9E0" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M14 48C26 38 38 35 52 38" stroke="#C4A77D" stroke-width="3" stroke-linecap="round" />
+          <circle cx="34" cy="28" r="5" fill="#FFFFFF" />
+        </svg>
+        <span class="site-footer__brand-title">
+          <strong class="font-serif site-footer__name">机场SSR</strong>
+          <span class="site-footer__domain font-mono">jichangssr.vip</span>
+        </span>
+      </a>
+
+      <p class="site-footer__desc">
+        机场SSR是一个专注于机场推荐、机场品牌评测、套餐资料整理与网络技术知识的中文内容平台。
       </p>
-      <div class="g-footer__specs">
-        <span>DESIGN: NEO-BRUTALIST ARCHIVE</span>
-        <span>ENGINE: ASTRO STATIC</span>
+      <p class="site-footer__desc">
+        网站围绕机场选择、品牌资料、套餐价格、代理协议、第三方客户端和常见网络问题，持续整理实用信息与知识内容，帮助读者了解不同机场服务的特点，并根据自身需求进行判断。
+      </p>
+
+      <div class="site-footer__directions" aria-label="主要内容方向">
+        {brandDirections.map((item) => (
+          <span class="site-footer__tag">{item}</span>
+        ))}
       </div>
+
+      <p class="site-footer__contact">
+        编辑部联系：<a href="mailto:editorial@jichangssr.vip">editorial@jichangssr.vip</a>
+      </p>
     </div>
 
-    <div class="g-footer__columns">
-      <div class="g-footer__col">
-        <h3 class="g-footer__col-title">01 / 品牌与价格档案</h3>
-        <ul>
-          <li><a href="/airports/">机场品牌总目录</a></li>
-          <li><a href="/airports/xunlei-cloud-node/">品牌详情：云帆高速档案</a></li>
-          <li><a href="/airports/aurora-iepl-lab/">品牌详情：极光专线实验室</a></li>
-          <li><a href="/pricing/2026-airport-tier-index/">2026 四档套餐价格基准研究</a></li>
-        </ul>
-      </div>
+    <!-- 第二栏：核心栏目 -->
+    <nav class="site-footer__col" aria-label="核心栏目导航">
+      <h2 class="site-footer__heading">核心栏目</h2>
+      <ul class="site-footer__list site-footer__list--two">
+        {coreLinks.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
 
-      <div class="g-footer__col">
-        <h3 class="g-footer__col-title">02 / 协议与线路研究</h3>
-        <ul>
-          <li><a href="/protocols/reality/">VLESS + REALITY 协议档案</a></li>
-          <li><a href="/protocols/hysteria2/">Hysteria2 (QUIC) 协议档案</a></li>
-          <li><a href="/articles/iepl-iplc-routing-analysis/">IEPL / IPLC / BGP 线路结构解析</a></li>
-          <li><a href="/articles/proxy-protocol-evolution/">代理协议加密与抗审查演进史</a></li>
-        </ul>
-      </div>
-
-      <div class="g-footer__col">
-        <h3 class="g-footer__col-title">03 / 客户端与故障诊断</h3>
-        <ul>
-          <li><a href="/clients/clash-verge-rev/">Clash Verge Rev 操作手册</a></li>
-          <li><a href="/clients/sing-box-core/">sing-box 核心配置指南</a></li>
-          <li><a href="/diagnostics/dns-leak-and-latency/">DNS 泄漏与高延迟诊断流程</a></li>
-          <li><a href="/diagnostics/tls-handshake-timeout/">TLS 握手超时排查树</a></li>
-        </ul>
-      </div>
-    </div>
+    <!-- 第三栏：站点信息 -->
+    <nav class="site-footer__col" aria-label="站点信息导航">
+      <h2 class="site-footer__heading">站点信息</h2>
+      <ul class="site-footer__list site-footer__list--two">
+        {siteInfoLinks.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
   </div>
 
-  <div class="g-footer__bottom">
-    <div class="archive-container g-footer__bottom-inner">
-      <span class="font-mono">© 2026 JICHANGSSR.VIP — 机场SSR ARCHIVE. ALL TECHNICAL RECORDS VERIFIED.</span>
-      <button type="button" class="g-footer__top-btn" data-scroll-top>
-        TOP ↑ 返回顶部
+  <!-- 底部独立版权与声明区域 -->
+  <div class="site-footer__bottom">
+    <div class="scenic-container site-footer__bottom-inner">
+      <div class="site-footer__legal">
+        <p class="site-footer__copyright">
+          Copyright © {currentYear} 机场SSR. All Rights Reserved.
+        </p>
+        <p class="site-footer__notice">
+          本站提供机场品牌资料、产品信息整理、网络技术知识与相关使用教程。部分页面可能包含商业推广链接，推广合作关系与客观评测结论应当明确区分。本站内容仅供信息参考，具体套餐、价格、服务条款及产品功能请以服务商官方公布的信息为准。
+        </p>
+      </div>
+      <button type="button" class="btn-scenic btn-outline site-footer__top" data-scroll-top>
+        返回顶部 ↑
       </button>
     </div>
   </div>
 </footer>
 
 <style>
-  .g-footer {
-    border-top: var(--border-heavy) solid var(--border-strong);
+  .site-footer {
+    margin-top: 3.5rem;
+    background: var(--color-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--color-border);
   }
 
-  .g-footer__grid {
+  .site-footer__grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-block: 3.5rem;
+    gap: 2.25rem;
+    padding-block: 3.25rem 2.75rem;
   }
 
-  @media (min-width: 960px) {
-    .g-footer__grid {
-      grid-template-columns: 1.1fr 1.9fr;
-      gap: 4rem;
+  @media (min-width: 920px) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1.05fr 0.95fr;
+      gap: 3rem;
     }
   }
 
-  .g-footer__mark {
-    display: flex;
-    flex-wrap: wrap;
+  .site-footer__brand-head {
+    display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
     margin-bottom: 1rem;
   }
 
-  .g-footer__badge {
-    font-family: var(--font-mono);
+  .site-footer__brand-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .site-footer__name {
+    font-size: 1.2rem;
+    color: var(--color-text);
+  }
+
+  .site-footer__domain {
     font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.2rem 0.5rem;
-    background-color: var(--accent-yellow);
-    color: var(--text-primary);
+    color: var(--color-text-secondary);
   }
 
-  .g-footer__domain {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
+  .site-footer__desc {
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    max-width: 50ch;
+    line-height: 1.75;
   }
 
-  .g-footer__title {
-    margin: 0 0 0.85rem;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-  }
-
-  .g-footer__desc {
-    margin: 0 0 1.5rem;
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    max-width: 44ch;
-  }
-
-  .g-footer__specs {
+  .site-footer__directions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.4rem;
+    margin: 1rem 0 0.95rem;
+  }
+
+  .site-footer__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.62rem;
+    font-size: 0.75rem;
+    color: var(--color-primary-dark);
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+
+  .site-footer__contact {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+  }
+
+  .site-footer__contact a {
+    color: var(--color-primary-dark);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-on-dark);
+    font-size: 0.8rem;
   }
 
-  .g-footer__columns {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  .site-footer__contact a:hover {
+    text-decoration: underline;
   }
 
-  @media (min-width: 640px) {
-    .g-footer__columns {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .g-footer__col-title {
+  .site-footer__heading {
     margin: 0 0 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    padding-bottom: 0.55rem;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: var(--accent-yellow);
-    letter-spacing: 0.06em;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border-on-dark);
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .g-footer__col ul {
+  .site-footer__list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1.25rem;
   }
 
-  .g-footer__col a {
-    font-size: 0.9rem;
-    color: var(--text-on-dark);
-    transition: color var(--duration-fast) var(--ease-crisp);
+  @media (max-width: 400px) {
+    .site-footer__list {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .g-footer__col a:hover {
-    color: var(--accent-yellow);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .site-footer__list a {
+    display: inline-block;
+    font-size: 0.87rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    transition: color var(--duration-fast) var(--ease-scenic);
   }
 
-  .g-footer__bottom {
-    border-top: 1px solid var(--border-on-dark);
-    padding-block: 1.15rem;
+  .site-footer__list a:hover {
+    color: var(--color-primary-dark);
   }
 
-  .g-footer__bottom-inner {
+  .site-footer__bottom {
+    background: rgba(235, 239, 232, 0.72);
+    border-top: 1px solid var(--color-border);
+    padding-block: 1.25rem;
+  }
+
+  .site-footer__bottom-inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    gap: 1rem 2rem;
   }
 
-  .g-footer__top-btn {
-    padding: 0.4rem 0.85rem;
-    background-color: transparent;
-    border: 1px solid var(--border-on-dark);
-    color: var(--accent-yellow);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+  .site-footer__legal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 82ch;
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+    font-size: 0.82rem;
     font-weight: 600;
-    transition: background-color var(--duration-fast) var(--ease-crisp),
-                color var(--duration-fast) var(--ease-crisp);
+    color: var(--color-text);
   }
 
-  .g-footer__top-btn:hover {
-    background-color: var(--accent-yellow);
-    color: var(--text-primary);
+  .site-footer__notice {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+  .site-footer__top {
+    height: 36px;
+    padding: 0 1rem;
+    font-size: 0.82rem;
+    flex-shrink: 0;
   }
 </style>

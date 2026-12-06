@@ -1,0 +1,62 @@
+---
+export interface Props {
+  src: string;
+  name: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { src, name, size = 'md' } = Astro.props;
+const px = size === 'sm' ? 36 : size === 'lg' ? 60 : 48;
+---
+
+<span class:list={['brand-logo-box', `brand-logo-box--${size}`]}>
+  <img
+    src={src}
+    alt={`${name} 官方品牌 Logo`}
+    width={px}
+    height={px}
+    loading="lazy"
+    decoding="async"
+  />
+</span>
+
+<style>
+  .brand-logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(47, 65, 53, 0.05);
+  }
+
+  .brand-logo-box--sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .brand-logo-box--md {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brand-logo-box--lg {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    padding: 6px;
+  }
+
+  .brand-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+</style>

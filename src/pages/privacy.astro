@@ -1,0 +1,65 @@
+---
+import TrustPageLayout from '../components/TrustPageLayout.astro';
+
+const tocItems = [
+  { id: 'overview', label: '一、隐私保护基本立场' },
+  { id: 'info-collection', label: '二、本站信息收集实际情况' },
+  { id: 'local-search', label: '三、站内搜索与筛选说明' },
+  { id: 'third-party-links', label: '四、第三方外部链接' },
+  { id: 'email-contact', label: '五、邮件沟通信息处理' },
+  { id: 'policy-updates', label: '六、本政策的更新与联系' },
+];
+---
+
+<TrustPageLayout
+  title="隐私政策 - 静态站点数据处理与隐私保护说明"
+  h1="机场SSR 隐私政策"
+  description="了解机场SSR (jichangssr.vip) 作为静态内容平台的信息处理实际情况、本地搜索机制以及访问第三方链接时的隐私提示。"
+  badge="隐私政策"
+  lead="机场SSR 尊重访问者的隐私。本政策依据本站实际技术架构如实说明我们如何处理（以及不收集）访问信息，不虚构未部署的数据处理功能。"
+  pathname="/privacy/"
+  tocItems={tocItems}
+>
+  <section id="overview">
+    <h2>一、隐私保护基本立场</h2>
+    <p>
+      机场SSR（<code>https://jichangssr.vip</code>）是由静态网页构建而成的信息与知识内容平台。我们秉持最小化原则，不要求访问者注册账号，不提供用户登录系统，也不以追踪个人身份为目的运营网站。
+    </p>
+  </section>
+
+  <section id="info-collection">
+    <h2>二、本站信息收集实际情况</h2>
+    <ul>
+      <li><strong>无账号与在线表单收集</strong>：本站目前未部署用户注册、评论系统或后台表单数据库，不会主动收集您的姓名、手机号、支付信息或证件资料。</li>
+      <li><strong>基础访问日志</strong>：与常规互联网网站一致，站点托管或 CDN 基础设施在响应 HTTP/HTTPS 请求时，可能会按其标准运行机制记录基础网络访问日志（如请求时间、访问路径、浏览器 User-Agent 或 IP 地址），用于防攻击与保障站点可用性。</li>
+    </ul>
+  </section>
+
+  <section id="local-search">
+    <h2>三、站内搜索与筛选说明</h2>
+    <p>
+      本站提供的全站搜索（快捷键 <code>⌘K</code> / <code>Ctrl+K</code>）、机场品牌筛选、知识库关键词检索与 FAQ 筛选功能，均在您本地浏览器的客户端内存中完成匹配计算，不会将您输入的搜索关键词上传至本站后端服务器。
+    </p>
+  </section>
+
+  <section id="third-party-links">
+    <h2>四、第三方外部链接</h2>
+    <p>
+      本站部分页面包含指向机场服务商官网、开源客户端项目页面或第三方参考资料的外部链接（含商业推广链接）。当您点击并离开 <code>jichangssr.vip</code> 后，目标网站的隐私政策、Cookie 使用方式及数据收集行为不受本站控制。建议您在第三方网站注册或提交信息前，先阅读其自身的隐私说明。
+    </p>
+  </section>
+
+  <section id="email-contact">
+    <h2>五、邮件沟通信息处理</h2>
+    <p>
+      如果您主动向本站官方邮箱 <code>editorial@jichangssr.vip</code> 发送内容纠错、品牌资料更新或合作咨询邮件，我们仅会在处理您的反馈、核验内容及回复沟通所需范围内使用您提供的邮件地址与来信内容，不会将其出售或无故共享给无关第三方。
+    </p>
+  </section>
+
+  <section id="policy-updates">
+    <h2>六、本政策的更新与联系</h2>
+    <p>
+      如本站后续因功能变更而调整隐私处理方式，我们将同步修订本页面并更新页面顶部的“最后更新”日期。如对本隐私政策有疑问，请通过<a href="/contact/">联系我们</a>页面中的官方邮箱与我们联系。
+    </p>
+  </section>
+</TrustPageLayout>

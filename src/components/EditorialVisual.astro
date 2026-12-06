@@ -1,0 +1,185 @@
+---
+export interface Props {
+  kind: 'hero' | 'routing' | 'protocol' | 'ai' | 'client' | 'dns' | 'brand';
+  alt?: string;
+  caption?: string;
+}
+
+const { kind, alt = '技术示意图', caption } = Astro.props;
+---
+
+<figure class="scenic-visual">
+  <div class="scenic-visual__frame scenic-card__media" role="img" aria-label={alt}>
+    {kind === 'hero' && (
+      <svg viewBox="0 0 640 440" class="scenic-svg" fill="none">
+        <defs>
+          <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EBEFE8"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="440" rx="20" fill="url(#sc-sky)"/>
+        <path d="M0 320 Q160 220 340 270 T640 230 V440 H0 Z" fill="#DCE9E0" opacity="0.7"/>
+        <path d="M0 360 Q200 280 420 320 T640 290 V440 H0 Z" fill="#9AAB9A" opacity="0.35"/>
+
+        <path id="sc-path-1" d="M 90 290 C 190 175, 310 150, 440 190 S 520 195, 550 135" stroke="#557568" stroke-width="2.5" stroke-linecap="round"/>
+        <path id="sc-path-2" d="M 90 290 C 215 315, 355 290, 460 265 S 520 275, 550 305" stroke="#C4A77D" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+        <circle r="5" fill="#38594E" class="sc-pulse">
+          <animateMotion dur="4.4s" repeatCount="indefinite"><mpath href="#sc-path-1"/></animateMotion>
+        </circle>
+        <circle r="4.5" fill="#C4A77D" class="sc-pulse">
+          <animateMotion dur="5.2s" repeatCount="indefinite"><mpath href="#sc-path-2"/></animateMotion>
+        </circle>
+
+        <g transform="translate(48, 254)">
+          <rect width="124" height="66" rx="14" fill="#FFFFFF" stroke="#DCE9E0" stroke-width="1.5"/>
+          <circle cx="20" cy="24" r="5" fill="#557568"/>
+          <text x="34" y="28" fill="#28332F" font-size="12" font-weight="700">本地终端</text>
+          <text x="16" y="48" fill="#66736C" font-size="10">TUN 分流引擎</text>
+        </g>
+
+        <g transform="translate(256, 178)">
+          <rect width="136" height="72" rx="16" fill="#38594E"/>
+          <circle cx="22" cy="24" r="5" fill="#C4A77D"/>
+          <text x="36" y="28" fill="#FFFFFF" font-size="12" font-weight="700">核心传输层</text>
+          <text x="18" y="49" fill="#DCE9E0" font-size="10">IEPL / REALITY</text>
+        </g>
+
+        <g transform="translate(476, 102)">
+          <rect width="120" height="62" rx="14" fill="#FFFFFF" stroke="#557568" stroke-width="1.4"/>
+          <text x="14" y="26" fill="#38594E" font-size="12" font-weight="700">亚太骨干节点</text>
+          <text x="14" y="46" fill="#66736C" font-size="10">HKG · TYO · SGP</text>
+        </g>
+
+        <g transform="translate(476, 272)">
+          <rect width="120" height="62" rx="14" fill="#FFFFFF" stroke="#C4A77D" stroke-width="1.4"/>
+          <text x="14" y="26" fill="#7E5E35" font-size="12" font-weight="700">AI 与流媒体</text>
+          <text x="14" y="46" fill="#66736C" font-size="10">TLS 1.3 原生解锁</text>
+        </g>
+      </svg>
+    )}
+
+    {kind === 'routing' && (
+      <svg viewBox="0 0 480 280" class="scenic-svg" fill="none">
+        <rect width="480" height="280" rx="16" fill="#EBEFE8"/>
+        <path d="M40 210 Q160 70 280 140 T440 70" stroke="#38594E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M40 210 Q190 190 290 210 T440 185" stroke="#C4A77D" stroke-width="2.2" stroke-dasharray="5 5"/>
+        <circle cx="40" cy="210" r="7" fill="#28332F"/>
+        <circle cx="240" cy="128" r="8" fill="#557568"/>
+        <circle cx="440" cy="70" r="8" fill="#C4A77D"/>
+        <rect x="58" y="34" width="152" height="32" rx="16" fill="#FFFFFF"/>
+        <text x="76" y="54" fill="#28332F" font-size="11.5" font-weight="600">二层内网跨境专线</text>
+        <rect x="272" y="216" width="170" height="32" rx="16" fill="#FFFFFF"/>
+        <text x="290" y="236" fill="#66736C" font-size="11.5" font-weight="600">公网 BGP / CN2 GIA</text>
+      </svg>
+    )}
+
+    {kind === 'protocol' && (
+      <svg viewBox="0 0 480 280" class="scenic-svg" fill="none">
+        <rect width="480" height="280" rx="16" fill="#F4F5F0"/>
+        <rect x="44" y="48" width="392" height="52" rx="12" fill="#FFFFFF" stroke="#DCE9E0"/>
+        <rect x="60" y="64" width="84" height="20" rx="10" fill="#557568"/>
+        <text x="76" y="78" fill="#FFFFFF" font-size="10.5" font-weight="600">TLS 1.3</text>
+        <text x="158" y="79" fill="#28332F" font-size="13" font-weight="600">外层握手伪装与证书回落</text>
+
+        <rect x="44" y="114" width="392" height="52" rx="12" fill="#FFFFFF" stroke="#DCE9E0"/>
+        <rect x="60" y="130" width="84" height="20" rx="10" fill="#C4A77D"/>
+        <text x="70" y="144" fill="#FFFFFF" font-size="10.5" font-weight="600">XTLS / QUIC</text>
+        <text x="158" y="145" fill="#28332F" font-size="13" font-weight="600">流控剥离与拥塞调度</text>
+
+        <rect x="44" y="180" width="392" height="52" rx="12" fill="#38594E"/>
+        <text x="64" y="211" fill="#FFFFFF" font-size="13" font-weight="600">应用层加密隧道 · VLESS / Trojan / SS2022</text>
+      </svg>
+    )}
+
+    {kind === 'ai' && (
+      <svg viewBox="0 0 480 280" class="scenic-svg" fill="none">
+        <rect width="480" height="280" rx="16" fill="#EBEFE8"/>
+        <circle cx="240" cy="140" r="88" stroke="#9AAB9A" stroke-width="1.5"/>
+        <circle cx="240" cy="140" r="54" stroke="#557568" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="240" cy="140" r="18" fill="#C4A77D"/>
+        <circle cx="152" cy="140" r="8" fill="#38594E"/>
+        <circle cx="328" cy="140" r="8" fill="#557568"/>
+        <text x="184" y="252" fill="#66736C" font-size="12" font-weight="600">纯净原生 IP · 分流隔离示意</text>
+      </svg>
+    )}
+
+    {kind === 'client' && (
+      <svg viewBox="0 0 480 280" class="scenic-svg" fill="none">
+        <rect width="480" height="280" rx="16" fill="#EBEFE8"/>
+        <rect x="52" y="38" width="376" height="204" rx="14" fill="#FFFFFF" stroke="#DCE9E0"/>
+        <rect x="52" y="38" width="376" height="36" rx="14" fill="#F4F5F0"/>
+        <circle cx="74" cy="56" r="5" fill="#C4A77D"/>
+        <circle cx="92" cy="56" r="5" fill="#9AAB9A"/>
+        <circle cx="110" cy="56" r="5" fill="#557568"/>
+        <rect x="74" y="92" width="110" height="126" rx="10" fill="#F4F5F0"/>
+        <rect x="202" y="92" width="204" height="36" rx="10" fill="#DCE9E0"/>
+        <text x="218" y="114" fill="#38594E" font-size="12" font-weight="600">TUN 虚拟网卡模式 · 已接管</text>
+        <rect x="202" y="138" width="204" height="36" rx="10" fill="#F4F5F0"/>
+        <text x="218" y="160" fill="#28332F" font-size="12">GEOSITE-CN → 境内直连</text>
+        <rect x="202" y="184" width="204" height="34" rx="10" fill="rgba(196,167,125,0.2)"/>
+        <text x="218" y="205" fill="#7E5E35" font-size="12" font-weight="600">AI / STREAM → 专线节点</text>
+      </svg>
+    )}
+
+    {kind === 'dns' && (
+      <svg viewBox="0 0 480 280" class="scenic-svg" fill="none">
+        <rect width="480" height="280" rx="16" fill="#F4F5F0"/>
+        <rect x="36" y="108" width="108" height="64" rx="12" fill="#FFFFFF" stroke="#DCE9E0"/>
+        <text x="58" y="145" fill="#28332F" font-size="12.5" font-weight="600">域名请求</text>
+        <path d="M144 140 H192" stroke="#557568" stroke-width="2.5"/>
+        <rect x="192" y="108" width="112" height="64" rx="12" fill="#557568"/>
+        <text x="212" y="145" fill="#FFFFFF" font-size="12.5" font-weight="600">Fake-IP 引擎</text>
+        <path d="M304 140 H348" stroke="#C4A77D" stroke-width="2.5"/>
+        <rect x="348" y="108" width="96" height="64" rx="12" fill="#FFFFFF" stroke="#C4A77D"/>
+        <text x="366" y="145" fill="#7E5E35" font-size="12.5" font-weight="600">远端解析</text>
+      </svg>
+    )}
+
+    {kind === 'brand' && (
+      <svg viewBox="0 0 480 280" class="scenic-svg" fill="none">
+        <rect width="480" height="280" rx="16" fill="#FFFFFF"/>
+        <rect x="44" y="44" width="392" height="192" rx="14" fill="#F4F5F0" stroke="#DCE9E0"/>
+        <rect x="72" y="160" width="44" height="50" rx="8" fill="#9AAB9A"/>
+        <rect x="136" y="128" width="44" height="82" rx="8" fill="#557568"/>
+        <rect x="200" y="96" width="44" height="114" rx="8" fill="#38594E"/>
+        <rect x="264" y="114" width="44" height="96" rx="8" fill="#C4A77D"/>
+        <text x="72" y="78" fill="#28332F" font-size="13" font-weight="700">基础设施实测与架构评估模型（示意图）</text>
+      </svg>
+    )}
+  </div>
+  {caption && <figcaption class="scenic-visual__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .scenic-visual {
+    margin: 0;
+  }
+
+  .scenic-visual__frame {
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-solid);
+  }
+
+  .scenic-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .scenic-visual__caption {
+    margin-top: 0.55rem;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc-pulse {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+source_url,target_url,anchor_text,topic_relation,status
+/,/recommend/,查看 2026 机场推荐专题,首页 → 机场推荐中心,active
+/,/ranking/,查看机场综合排行榜,首页 → 机场排行榜,active
+/,/airports/,浏览完整机场品牌数据库,首页 → 品牌目录,active
+/,/airports/muguang-jiasu/,暮光加速深度评测,首页 → 主推品牌评测,active
+/,/pricing/2026-airport-tier-index/,机场四档套餐价格对比,首页 → 套餐对比,active
+/,/articles/airport-buying-guide/,机场怎么选：稳定机场判断标准,首页 → 选购知识,active
+/recommend/,/ranking/,对比各维度机场排行榜,推荐中心 → 排行榜,active
+/recommend/,/airports/muguang-jiasu/,查看暮光加速完整评测档案,推荐中心 → 主推品牌,active
+/recommend/,/pricing/2026-airport-tier-index/,查看四档套餐价格与每GB成本基准,推荐中心 → 价格对比,active
+/ranking/,/airports/,进入机场品牌数据库筛选全部品牌,排行榜 → 品牌目录,active
+/ranking/,/airports/muguang-jiasu/,暮光加速深度评测,排行榜 → 品牌评测,active
+/ranking/,/articles/iepl-iplc-routing-analysis/,了解 IEPL 与 IPLC 专线区别,排行榜 → 线路知识,active
+/airports/muguang-jiasu/,/recommend/,返回 2026 机场推荐中心,品牌评测 → 推荐中心,active
+/airports/muguang-jiasu/,/ranking/,查看机场综合排行榜横向对比,品牌评测 → 排行榜,active
+/airports/muguang-jiasu/,/clients/clash-verge-rev/,Clash Verge Rev 订阅导入教程,品牌评测 → 客户端教程,active
+/articles/airport-buying-guide/,/recommend/,进入 2026 机场推荐专题,选购指南 → 推荐中心,active
+/articles/airport-buying-guide/,/pricing/2026-airport-tier-index/,查看四档机场套餐价格基准,选购指南 → 价格对比,active
+/articles/airport-buying-guide/,/diagnostics/dns-leak-and-latency/,机场延迟高与 DNS 泄漏排查,选购指南 → 故障排查,active
+/clients/clash-verge-rev/,/recommend/,查看支持 Clash 订阅的稳定机场推荐,客户端教程 → 推荐中心,active
+/diagnostics/dns-leak-and-latency/,/recommend/,更换高稳定专线机场参考,故障排查 → 推荐中心,active

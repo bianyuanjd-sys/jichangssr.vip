@@ -1,174 +1,276 @@
 ---
-import TechnicalDiagram from './TechnicalDiagram.astro';
+import { COMMERCIAL_DISCLOSURE } from '../config/affiliates';
+import { unifiedBrands } from '../data/brands/index';
+import BrandLogo from './BrandLogo.astro';
+
+const topBrand = unifiedBrands[0];
+
+const hotKeywords = [
+  { label: '主推：边缘节点', href: '/airports/bianyuan-jiedian/' },
+  { label: '次推：极连云', href: '/airports/jilianyun/' },
+  { label: '次推：光年梯', href: '/airports/guangnianti/' },
+  { label: '套餐价格大全', href: '/plans/' },
+  { label: '品牌横向对比', href: '/compare/' },
+  { label: '机场怎么选', href: '/articles/airport-buying-guide/' },
+];
 ---
 
-<section class="home-hero archive-band">
-  <div class="archive-container home-hero__grid">
-    <div class="home-hero__left">
-      <div class="home-hero__eyebrow">
-        <span class="tag tag--dark">ARCHIVE VOL. 02</span>
-        <span class="font-mono home-hero__coords">INDEX // JICHANGSSR.VIP</span>
-      </div>
+<section class="scenic-hero">
+  <div class="scenic-container">
+    <div class="scenic-hero__panel">
+      <div class="scenic-hero__grid">
+        <div class="scenic-hero__left">
+          <div class="scenic-hero__brand-pill">
+            <span class="badge-scenic badge-recommended">2026 机场推荐中心</span>
+            <span class="badge-scenic badge-category">机场SSR · jichangssr.vip</span>
+          </div>
 
-      <h1 class="home-hero__display" aria-label="AIRPORT SSR ARCHIVE">
-        <span>AIRPORT</span>
-        <span class="home-hero__display-accent">SSR</span>
-        <span>ARCHIVE</span>
-      </h1>
+          <h1 class="scenic-hero__title font-serif">
+            机场推荐与机场排行榜：稳定、靠谱、高性价比机场深度评测
+          </h1>
 
-      <div class="home-hero__zh-block">
-        <h2 class="home-hero__zh-title">机场SSR · 网络技术档案</h2>
-        <p class="home-hero__subtitle">
-          从机场服务到代理协议，从客户端配置到网络线路，探索每一个网络连接背后的技术与选择。
-        </p>
-      </div>
+          <p class="scenic-hero__desc">
+            机场SSR 专注机场推荐、机场排行榜、独立品牌评测与套餐价格对比。系统整理线路架构（IEPL / IPLC / CN2 GIA / BGP）、流量倍率、节点资料与客户端订阅教程，商业推荐与客观核验清晰分离。
+          </p>
 
-      <div class="home-hero__actions">
-        <a href="/airports/" class="btn btn--primary">
-          <span>探索机场品牌</span>
-          <span class="font-mono">→</span>
-        </a>
-        <a href="/articles/iepl-iplc-routing-analysis/" class="btn btn--dark">
-          <span>浏览技术知识</span>
-          <span class="font-mono">↗</span>
-        </a>
-      </div>
+          <!-- 2. 机场搜索与品牌查找 -->
+          <div class="scenic-hero__search-box">
+            <button type="button" class="scenic-hero__search-trigger" data-open-search>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <span>搜索 12 家收录机场（主推边缘节点、次推极连云、光年梯...）或教程</span>
+              <span class="scenic-hero__search-btn">搜索</span>
+            </button>
+          </div>
 
-      <div class="home-hero__telemetry">
-        <div>
-          <span class="telemetry__label">ARCHIVED BRANDS</span>
-          <strong class="telemetry__val">04+ VERIFIED</strong>
+          <div class="scenic-hero__keywords">
+            <span class="scenic-hero__kw-label">热门检索：</span>
+            {hotKeywords.map((kw) => (
+              <a href={kw.href} class="scenic-hero__kw-pill">{kw.label}</a>
+            ))}
+          </div>
+
+          <div class="scenic-hero__actions">
+            <a href="/recommend/" class="btn-scenic btn-primary">进入 2026 机场推荐 →</a>
+            <a href="/ranking/" class="btn-scenic btn-outline">查看 12 家机场排行</a>
+            <a href="/airports/bianyuan-jiedian/" class="btn-scenic btn-secondary">主推：边缘节点</a>
+          </div>
         </div>
-        <div>
-          <span class="telemetry__label">PROTOCOL SPECS</span>
-          <strong class="telemetry__val">08 CORE STACKS</strong>
-        </div>
-        <div>
-          <span class="telemetry__label">TEMPLATES</span>
-          <strong class="telemetry__val">08 DEDICATED</strong>
-        </div>
-      </div>
-    </div>
 
-    <div class="home-hero__right">
-      <TechnicalDiagram variant="hero-topology" />
+        <!-- 右侧：主推机场快速入口卡片（带官方 Logo 与价格摘要） -->
+        <aside class="scenic-hero__featured">
+          <div class="scenic-hero__featured-head">
+            <span class="badge-scenic badge-hot">全站主推 #01 · 官方合作</span>
+            {topBrand.couponCode && (
+              <span class="badge-scenic badge-category font-mono">码: {topBrand.couponCode}</span>
+            )}
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.85rem;">
+            <BrandLogo src={topBrand.logo} name={topBrand.name} size="md" />
+            <div>
+              <h2 class="font-serif" style="margin: 0;">{topBrand.name}（{topBrand.englishName}）</h2>
+              <span style="font-size: 0.78rem; color: var(--color-text-secondary);">{topBrand.brandPositioning}</span>
+            </div>
+          </div>
+          <p>{topBrand.brandDescription}</p>
+          <ul class="scenic-hero__featured-list">
+            <li>月付参考：{topBrand.monthlyPrice} · 年付：{topBrand.yearlyPrice}</li>
+            <li>流量倍率：{topBrand.trafficMultiplier} · {topBrand.deviceLimit}</li>
+            <li>线路：{topBrand.routeTypes}（{topBrand.nodeCount}）</li>
+          </ul>
+          <div class="scenic-hero__featured-actions" style="display: flex; flex-direction: column; gap: 0.55rem;">
+            <a href={topBrand.promotionUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-scenic btn-primary" style="width: 100%;">
+              前往边缘节点官网注册 ↗
+            </a>
+            <a href={`/airports/${topBrand.slug}/`} class="btn-scenic btn-outline" style="width: 100%;">
+              查看完整深度评测 →
+            </a>
+          </div>
+          <p class="scenic-hero__disclosure">{COMMERCIAL_DISCLOSURE}</p>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .home-hero {
-    padding-block: clamp(1.75rem, 4vw, 3.25rem);
-    background-image:
-      linear-gradient(to right, rgba(40, 40, 40, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(40, 40, 40, 0.05) 1px, transparent 1px);
-    background-size: 40px 40px;
+  .scenic-hero {
+    padding-block: clamp(1.5rem, 3vw, 2.75rem) 2rem;
   }
 
-  .home-hero__grid {
+  .scenic-hero__panel {
+    position: relative;
+    padding: clamp(1.4rem, 3.2vw, 2.75rem);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    background:
+      linear-gradient(125deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 245, 240, 0.8) 100%),
+      url('/images/scenic/mountain-mist.webp') center / cover no-repeat;
+    box-shadow: var(--shadow-card);
+  }
+
+  .scenic-hero__grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    align-items: start;
+    align-items: center;
+  }
+
+  .scenic-hero__grid > * {
+    min-width: 0;
   }
 
   @media (min-width: 1024px) {
-    .home-hero__grid {
-      grid-template-columns: 1.05fr 0.95fr;
+    .scenic-hero__grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       gap: 2.75rem;
     }
   }
 
-  .home-hero__eyebrow {
+  .scenic-hero__brand-pill {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
   }
 
-  .home-hero__coords {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    letter-spacing: 0.08em;
-  }
-
-  .home-hero__display {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-display);
-    font-size: var(--text-hero);
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-  }
-
-  .home-hero__display-accent {
-    display: inline-block;
-    align-self: flex-start;
-    background-color: var(--accent-yellow);
-    border: 2px solid var(--border-strong);
-    padding: 0.05em 0.18em;
-    margin-block: 0.1em;
-    box-shadow: var(--shadow-hard);
-  }
-
-  .home-hero__zh-block {
-    margin-top: 1.75rem;
-    padding-left: 1rem;
-    border-left: 4px solid var(--border-strong);
-  }
-
-  .home-hero__zh-title {
-    margin: 0 0 0.5rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  .scenic-hero__title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.75rem, 3.1vw, 2.65rem);
     font-weight: 700;
+    line-height: 1.26;
+    color: var(--color-text);
   }
 
-  .home-hero__subtitle {
-    margin: 0;
-    font-size: 1rem;
-    color: var(--text-secondary);
-    max-width: 48ch;
+  .scenic-hero__desc {
+    margin: 0 0 1.35rem;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+    max-width: 56ch;
   }
 
-  .home-hero__actions {
+  .scenic-hero__search-box {
+    margin-bottom: 0.9rem;
+  }
+
+  .scenic-hero__search-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.42rem 0.42rem 0.42rem 1rem;
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card);
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    text-align: left;
+  }
+
+  .scenic-hero__search-trigger:hover {
+    border-color: var(--color-primary);
+  }
+
+  .scenic-hero__search-trigger span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scenic-hero__search-btn {
+    flex-shrink: 0;
+    padding: 0.44rem 1.05rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-surface-solid);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .scenic-hero__keywords {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-top: 1.75rem;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.4rem;
   }
 
-  .home-hero__telemetry {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border-strong);
+  .scenic-hero__kw-label {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
   }
 
-  @media (max-width: 520px) {
-    .home-hero__telemetry {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
+  .scenic-hero__kw-pill {
+    font-size: 0.76rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
   }
 
-  .telemetry__label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-secondary);
-    letter-spacing: 0.06em;
+  .scenic-hero__kw-pill:hover {
+    background: var(--color-surface-solid);
+    color: var(--color-primary-dark);
   }
 
-  .telemetry__val {
-    font-family: var(--font-mono);
+  .scenic-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .scenic-hero__featured {
+    padding: 1.5rem;
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .scenic-hero__featured-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scenic-hero__featured h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .scenic-hero__featured p {
+    margin: 0;
     font-size: 0.9rem;
-    font-weight: 700;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+  .scenic-hero__featured-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.84rem;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .scenic-hero__disclosure {
+    font-size: 0.74rem !important;
+    color: var(--color-text-muted) !important;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
   }
 </style>

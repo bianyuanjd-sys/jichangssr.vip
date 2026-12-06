@@ -3,7 +3,11 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://jichangssr.vip',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404') && !page.endsWith('.xml'),
+    }),
+  ],
   build: {
     format: 'directory',
   },

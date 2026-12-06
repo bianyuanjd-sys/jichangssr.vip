@@ -3,6 +3,7 @@ export interface TocItem {
   id: string;
   label: string;
   code?: string;
+  level?: 2 | 3;
 }
 
 export interface Props {
@@ -10,81 +11,117 @@ export interface Props {
   title?: string;
 }
 
-const { items, title = 'INDEX // 章节目录' } = Astro.props;
+const { items, title = '页面目录' } = Astro.props;
 ---
 
-<aside class="toc-panel" aria-label="文章章节目录">
-  <div class="toc-panel__head">
-    <span class="toc-panel__title">{title}</span>
-    <span class="toc-panel__count">{String(items.length).padStart(2, '0')}</span>
-  </div>
-  <nav class="toc-panel__nav">
-    {items.map((item, idx) => (
-      <a href={`#${item.id}`} class="toc-panel__link" data-toc-link={item.id}>
-        <span class="toc-panel__num">{item.code ?? String(idx + 1).padStart(2, '0')}</span>
-        <span class="toc-panel__label">{item.label}</span>
-      </a>
-    ))}
-  </nav>
-</aside>
+<div class="scenic-toc" aria-label="页面章节目录">
+  <details class="scenic-toc__mobile" open>
+    <summary class="scenic-toc__head" aria-expanded="true">
+      <span class="scenic-toc__title">{title}</span>
+      <span class="scenic-toc__toggle">展开 / 收起</span>
+    </summary>
+    <nav class="scenic-toc__nav">
+      {items.map((item, idx) => (
+        <a
+          href={`#${item.id}`}
+          class:list={['scenic-toc__link', { 'scenic-toc__link--sub': item.level === 3 }]}
+          data-toc-link={item.id}
+        >
+          <span class="scenic-toc__num font-mono">
+            {item.level === 3 ? '↳' : (item.code ?? String(idx + 1).padStart(2, '0'))}
+          </span>
+          <span class="scenic-toc__label">{item.label}</span>
+        </a>
+      ))}
+    </nav>
+  </details>
+</div>
 
 <style>
-  .toc-panel {
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
+  .scenic-toc {
+    background: var(--color-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
   }
 
-  .toc-panel__head {
+  .scenic-toc__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.65rem 0.9rem;
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    padding: 0.85rem 1.05rem;
+    background-color: var(--color-surface-soft);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.86rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    cursor: pointer;
+    list-style: none;
   }
 
-  .toc-panel__count {
-    color: var(--accent-yellow);
+  .scenic-toc__head::-webkit-details-marker {
+    display: none;
   }
 
-  .toc-panel__nav {
+  .scenic-toc__toggle {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 1024px) {
+    .scenic-toc__toggle {
+      display: none;
+    }
+  }
+
+  .scenic-toc__nav {
     display: flex;
     flex-direction: column;
+    padding: 0.4rem 0;
   }
 
-  .toc-panel__link {
-    display: grid;
-    grid-template-columns: 2.1rem 1fr;
-    gap: 0.45rem;
-    padding: 0.65rem 0.9rem;
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.85rem;
-    line-height: 1.35;
-    transition: background-color var(--duration-fast) var(--ease-crisp);
+  .scenic-toc__link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+    border-left: 3px solid transparent;
+    transition: color var(--duration-fast) var(--ease-scenic),
+                background-color var(--duration-fast) var(--ease-scenic),
+                border-color var(--duration-fast) var(--ease-scenic);
   }
 
-  .toc-panel__link:last-child {
-    border-bottom: none;
+  .scenic-toc__link:hover {
+    color: var(--color-text);
+    background-color: rgba(255, 255, 255, 0.7);
   }
 
-  .toc-panel__link:hover,
-  .toc-panel__link.is-active {
-    background-color: var(--accent-yellow);
+  .scenic-toc__link.is-active {
+    color: var(--color-primary-dark);
     font-weight: 600;
+    border-left-color: var(--color-primary);
+    background-color: var(--color-primary-light);
   }
 
-  .toc-panel__num {
-    font-family: var(--font-mono);
+  .scenic-toc__link--sub {
+    padding: 0.38rem 1.05rem 0.38rem 1.95rem;
+    font-size: 0.8rem;
+  }
+
+  .scenic-toc__num {
     font-size: 0.72rem;
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
+    flex-shrink: 0;
   }
 
-  .toc-panel__link.is-active .toc-panel__num {
-    color: var(--text-primary);
+  .scenic-toc__link.is-active .scenic-toc__num {
+    color: var(--color-primary-dark);
   }
 </style>
 
@@ -113,4 +150,15 @@ const { items, title = 'INDEX // 章节目录' } = Astro.props;
 
     sections.forEach((sec) => observer.observe(sec));
   }
+
+  document.querySelectorAll('.scenic-toc__mobile').forEach((d) => {
+    const summary = d.querySelector('.scenic-toc__head');
+    if (window.innerWidth < 1024) {
+      d.removeAttribute('open');
+      summary?.setAttribute('aria-expanded', 'false');
+    }
+    d.addEventListener('toggle', () => {
+      summary?.setAttribute('aria-expanded', d.hasAttribute('open') ? 'true' : 'false');
+    });
+  });
 </script>

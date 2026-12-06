@@ -1,0 +1,159 @@
+---
+import { articles, brands } from '../data/archiveData';
+import TableOfContents, { type TocItem } from './TableOfContents.astro';
+
+export interface Props {
+  mode: 'article' | 'knowledge' | 'brand';
+  tocItems?: TocItem[];
+  tocTitle?: string;
+}
+
+const { mode, tocItems = [], tocTitle = '页面目录' } = Astro.props;
+---
+
+<aside class="scenic-sidebar" aria-label="侧边栏">
+  {tocItems.length > 0 && (
+    <TableOfContents items={tocItems} title={tocTitle} />
+  )}
+
+  {mode === 'article' && (
+    <>
+      <div class="scenic-side-widget">
+        <div class="scenic-side-widget__head">知识库六大分类与 FAQ</div>
+        <ul class="scenic-side-list">
+          <li><a href="/knowledge/airport/"><strong>机场基础知识</strong><span>概念、节点、订阅与套餐</span></a></li>
+          <li><a href="/knowledge/protocol/"><strong>代理协议百科</strong><span>SSR / VLESS / REALITY / Hysteria2</span></a></li>
+          <li><a href="/knowledge/clients/"><strong>第三方客户端教程</strong><span>Clash Verge Rev / Shadowrocket</span></a></li>
+          <li><a href="/knowledge/subscribe/"><strong>订阅与配置知识</strong><span>分流规则、订阅转换与 TUN 模式</span></a></li>
+          <li><a href="/knowledge/network/"><strong>机场线路与网络技术</strong><span>IEPL / IPLC / CN2 GIA / BGP</span></a></li>
+          <li><a href="/knowledge/troubleshooting/"><strong>故障排查</strong><span>超时、DNS 异常与流量排查</span></a></li>
+          <li><a href="/faq/"><strong>常见问题 FAQ 中心</strong><span>80 条独立问答与关键词检索</span></a></li>
+        </ul>
+      </div>
+
+      <div class="scenic-side-widget">
+        <div class="scenic-side-widget__head">热门文章与专题</div>
+        <ul class="scenic-side-list">
+          {articles.slice(0, 5).map((a) => (
+            <li>
+              <a href={`/articles/${a.slug}/`}>
+                <strong>{a.title}</strong>
+                <span>{a.category} · {a.updatedAt}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="scenic-side-widget">
+        <div class="scenic-side-widget__head">已核验品牌推荐参考</div>
+        <ul class="scenic-side-list">
+          {brands.slice(0, 4).map((b) => (
+            <li>
+              <a href={`/airports/${b.slug}/`}>
+                <strong>{b.name} ({b.englishName})</strong>
+                <span>{b.monthlyPrice} · {b.category}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )}
+
+  {mode === 'knowledge' && (
+    <div class="scenic-side-widget">
+      <div class="scenic-side-widget__head">知识库分类与 FAQ 导航</div>
+      <ul class="scenic-side-list">
+        <li><a href="/knowledge/"><strong>机场知识库首页</strong><span>60 篇体系化长文检索</span></a></li>
+        <li><a href="/knowledge/airport/"><strong>机场基础知识</strong><span>10 篇入门与选购指南</span></a></li>
+        <li><a href="/knowledge/protocol/"><strong>代理协议百科</strong><span>10 篇加密与伪装协议详解</span></a></li>
+        <li><a href="/knowledge/clients/"><strong>第三方客户端教程</strong><span>12 篇全平台实战配置</span></a></li>
+        <li><a href="/knowledge/subscribe/"><strong>订阅与配置知识</strong><span>8 篇订阅与分流核心</span></a></li>
+        <li><a href="/knowledge/network/"><strong>机场线路与网络技术</strong><span>10 篇专线与拥塞解析</span></a></li>
+        <li><a href="/knowledge/troubleshooting/"><strong>故障排查</strong><span>10 篇高频故障定位手册</span></a></li>
+        <li><a href="/faq/"><strong>常见问题 FAQ 中心</strong><span>80 条独立问答</span></a></li>
+      </ul>
+    </div>
+  )}
+
+  {mode === 'brand' && (
+    <div class="scenic-side-widget">
+      <div class="scenic-side-widget__head">其他品牌评测对比</div>
+      <ul class="scenic-side-list">
+        {brands.map((b) => (
+          <li>
+            <a href={`/airports/${b.slug}/`}>
+              <strong>{b.name}</strong>
+              <span>{b.monthlyPrice} · {b.category}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</aside>
+
+<style>
+  .scenic-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .scenic-side-widget {
+    background: var(--color-surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .scenic-side-widget__head {
+    padding: 0.85rem 1.05rem;
+    background: var(--color-surface-soft);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .scenic-side-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .scenic-side-list li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .scenic-side-list li:last-child {
+    border-bottom: none;
+  }
+
+  .scenic-side-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.78rem 1.05rem;
+    transition: background-color var(--duration-fast) var(--ease-scenic);
+  }
+
+  .scenic-side-list a:hover {
+    background-color: rgba(255, 255, 255, 0.75);
+  }
+
+  .scenic-side-list strong {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+
+  .scenic-side-list span {
+    font-size: 0.76rem;
+    color: var(--color-text-secondary);
+  }
+</style>

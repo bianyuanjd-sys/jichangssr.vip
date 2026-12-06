@@ -1,0 +1,767 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteUrl = 'https://jichangssr.vip';
+const pageUrl = `${siteUrl}/about/`;
+
+const focusAreas = [
+  {
+    num: '01',
+    title: '机场推荐与排行榜',
+    desc: '整理机场品牌信息、套餐特点及选择参考，帮助读者了解不同品牌。',
+    href: '/recommend/',
+    linkText: '进入机场推荐',
+  },
+  {
+    num: '02',
+    title: '品牌深度评测',
+    desc: '为不同机场建立独立资料页面，分析套餐、线路、协议和适用场景。',
+    href: '/airports/',
+    linkText: '浏览品牌评测目录',
+  },
+  {
+    num: '03',
+    title: '套餐与价格信息',
+    desc: '整理月付、年付、流量、倍率及相关套餐条件，便于横向对照。',
+    href: '/plans/',
+    linkText: '查看套餐价格对比',
+  },
+  {
+    num: '04',
+    title: '网络技术知识',
+    desc: '介绍 SSR、Shadowsocks、VLESS、REALITY、Hysteria2、IEPL、IPLC、BGP 等技术知识。',
+    href: '/knowledge/protocol/',
+    linkText: '阅读协议与线路百科',
+  },
+  {
+    num: '05',
+    title: '第三方客户端教程',
+    desc: '提供 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 等客户端使用教程。',
+    href: '/knowledge/clients/',
+    linkText: '查看客户端教程',
+  },
+  {
+    num: '06',
+    title: 'FAQ与故障排查',
+    desc: '整理用户常见问题、订阅问题、配置问题和客户端故障排查方法。',
+    href: '/faq/',
+    linkText: '进入 FAQ 中心',
+  },
+];
+
+const principles = [
+  {
+    title: '资料准确',
+    desc: '品牌套餐、价格、流量、协议和线路信息尽可能依据官方资料或可核验来源整理。',
+  },
+  {
+    title: '内容独立',
+    desc: '不同品牌拥有独立的资料和分析，不使用单纯替换品牌名称的重复文章。',
+  },
+  {
+    title: '明确区分事实与观点',
+    desc: '将官方公布信息、第三方资料、编辑分析及尚待核实的信息清晰区分开。',
+  },
+  {
+    title: '持续更新',
+    desc: '重要价格、套餐和客户端教程根据公开资料变化与版本演进持续核对更新。',
+  },
+  {
+    title: '尊重读者',
+    desc: '不使用虚假测速、不伪造用户评价、不编造品牌资质。资料不足时明确标记待核验。',
+  },
+];
+
+const evaluationDimensions = [
+  { idx: '01', name: '品牌基础资料', note: '品牌名称、英文标识、定位说明与公开来源标注' },
+  { idx: '02', name: '套餐与价格', note: '月付、季付、半年付、年付及一次性流量包价格结构' },
+  { idx: '03', name: '流量及倍率', note: '月度流量额度、节点倍率规则及折算后实际可用流量' },
+  { idx: '04', name: '节点地区', note: '常见亚太、欧美及其他地区节点覆盖说明' },
+  { idx: '05', name: '线路信息', note: 'IEPL / IPLC 专线、BGP 中转与跨境路由架构说明' },
+  { idx: '06', name: '协议支持', note: 'Shadowsocks、SSR、VLESS、REALITY、Trojan、Hysteria2 等兼容情况' },
+  { idx: '07', name: '客户端兼容', note: 'Clash Verge Rev、Mihomo、Shadowrocket、sing-box 等订阅适配' },
+  { idx: '08', name: '服务条款', note: '设备数限制、审计规则及公平使用政策说明' },
+  { idx: '09', name: '退款政策', note: '是否支持试用、退款条件或待官方核验状态' },
+  { idx: '10', name: '资料完整程度', note: '明确区分已核验信息、第三方公开资料与待核实字段' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '关于我们', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: '关于机场SSR：专注机场推荐、品牌评测与网络技术知识',
+    description:
+      '了解机场SSR的品牌定位、内容方向、机场评测方法与编辑原则。我们持续整理机场品牌资料、套餐信息、客户端教程和网络技术知识，为读者提供清晰的参考信息。',
+    url: pageUrl,
+    inLanguage: 'zh-CN',
+    dateModified: '2026-12-06',
+    mainEntity: {
+      '@type': 'Organization',
+      name: '机场SSR',
+      alternateName: 'JichangSSR',
+      url: siteUrl,
+      logo: `${siteUrl}/favicon.svg`,
+      email: 'editorial@jichangssr.vip',
+      description:
+        '机场SSR是一个专注于机场推荐、机场品牌评测、套餐资料整理与网络技术知识的中文内容平台。',
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="关于机场SSR - 机场推荐、品牌评测与网络技术知识平台"
+  description="了解机场SSR的品牌定位、内容方向、机场评测方法与编辑原则。我们持续整理机场品牌资料、套餐信息、客户端教程和网络技术知识，为读者提供清晰的参考信息。"
+  bodyClass="bg-sky"
+  jsonLd={jsonLd}
+>
+  <div class="about-page">
+    <!-- 第一屏：品牌介绍 -->
+    <section class="about-hero">
+      <div class="scenic-container">
+        <div class="scenic-glass-panel about-hero__panel">
+          <div class="about-hero__content">
+            <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+              <a href="/">首页</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">关于我们</span>
+            </nav>
+
+            <span class="badge-scenic badge-category">关于机场SSR · jichangssr.vip</span>
+            <h1 class="about-hero__h1 font-serif">关于机场SSR：专注机场推荐、品牌评测与网络技术知识</h1>
+            <p class="about-hero__slogan font-serif">让机场选择与网络知识更加清晰。</p>
+            <p class="about-hero__sub">
+              机场SSR专注机场推荐、品牌评测、套餐资料整理与网络技术知识，为不同需求的用户提供清晰、实用、持续更新的参考内容。
+            </p>
+
+            <div class="about-hero__actions">
+              <a href="/recommend/" class="btn-scenic btn-primary">浏览机场推荐</a>
+              <a href="/knowledge/" class="btn-scenic btn-outline">进入知识库</a>
+              <a href="/faq/" class="btn-scenic btn-secondary">查看常见问题</a>
+            </div>
+          </div>
+
+          <div class="about-hero__visual" aria-label="机场SSR 内容结构示意图">
+            <svg viewBox="0 0 420 300" fill="none" role="img" aria-label="机场SSR 品牌资料、评测与知识库架构示意图">
+              <rect x="1" y="1" width="418" height="298" rx="20" fill="#F8FAF7" stroke="rgba(74,98,84,0.18)" stroke-width="1.5" />
+              <!-- Decorative network paths -->
+              <path d="M56 218 C128 158, 178 136, 210 150 C242 164, 292 142, 364 88" stroke="#DCE9E0" stroke-width="3" stroke-linecap="round" />
+              <path d="M56 108 C126 122, 166 150, 210 150 C254 150, 300 184, 364 212" stroke="rgba(196,167,125,0.45)" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <line x1="210" y1="62" x2="210" y2="238" stroke="rgba(85,117,104,0.22)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+              <!-- Center brand hub -->
+              <rect x="150" y="118" width="120" height="64" rx="14" fill="#38594E" />
+              <text x="210" y="147" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700" font-family="serif">机场SSR</text>
+              <text x="210" y="166" text-anchor="middle" fill="#DCE9E0" font-size="10.5" font-family="monospace">jichangssr.vip</text>
+
+              <!-- Top node -->
+              <rect x="136" y="32" width="148" height="36" rx="18" fill="#FFFFFF" stroke="rgba(74,98,84,0.25)" />
+              <text x="210" y="54" text-anchor="middle" fill="#28332F" font-size="11.5" font-weight="600">品牌资料与套餐核验</text>
+
+              <!-- Left nodes -->
+              <rect x="24" y="88" width="104" height="36" rx="12" fill="#FFFFFF" stroke="rgba(74,98,84,0.22)" />
+              <text x="76" y="110" text-anchor="middle" fill="#38594E" font-size="11" font-weight="600">协议与线路</text>
+
+              <rect x="24" y="198" width="104" height="36" rx="12" fill="#FFFFFF" stroke="rgba(74,98,84,0.22)" />
+              <text x="76" y="220" text-anchor="middle" fill="#38594E" font-size="11" font-weight="600">客户端教程</text>
+
+              <!-- Right nodes -->
+              <rect x="292" y="70" width="104" height="36" rx="12" fill="#FFFFFF" stroke="rgba(74,98,84,0.22)" />
+              <text x="344" y="92" text-anchor="middle" fill="#38594E" font-size="11" font-weight="600">推荐与排行</text>
+
+              <rect x="292" y="194" width="104" height="36" rx="12" fill="#FFFFFF" stroke="rgba(74,98,84,0.22)" />
+              <text x="344" y="216" text-anchor="middle" fill="#38594E" font-size="11" font-weight="600">FAQ 与排障</text>
+
+              <!-- Bottom node -->
+              <rect x="128" y="236" width="164" height="36" rx="18" fill="#EBEFE8" stroke="rgba(74,98,84,0.2)" />
+              <text x="210" y="258" text-anchor="middle" fill="#38594E" font-size="11" font-weight="600">事实、评测与推广明确分离</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二部分：我们是谁 -->
+    <section class="about-sec" id="who-we-are">
+      <div class="scenic-container">
+        <div class="scenic-glass-panel about-panel">
+          <span class="about-kicker">WHO WE ARE</span>
+          <h2 class="font-serif about-heading">我们是谁</h2>
+          <div class="about-prose">
+            <p>
+              机场SSR（<code>jichangssr.vip</code>）是一个围绕机场服务与网络技术知识建立的中文内容平台。
+            </p>
+            <p>
+              我们关注机场品牌信息、套餐价格、流量规则、代理协议、客户端配置及线路技术等内容。网站通过专题文章、品牌档案、深度评测、知识库和常见问题，将零散且容易过期的信息系统化整理。
+            </p>
+            <p>
+              我们的目标不是简单罗列机场名称，而是尽可能帮助读者理解不同品牌的公开资料、服务特点、费用结构与适用条件，从而结合自身网络环境与预算做出独立判断。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三部分：我们关注什么 -->
+    <section class="about-sec" id="what-we-cover">
+      <div class="scenic-container">
+        <div class="about-sec-head">
+          <span class="about-kicker">CONTENT SCOPE</span>
+          <h2 class="font-serif about-heading">我们关注什么</h2>
+          <p class="about-sec-desc">围绕机场选择全流程与跨境网络基础技术，机场SSR 构建了六个长期维护的核心内容方向：</p>
+        </div>
+
+        <div class="about-focus-grid">
+          {focusAreas.map((item) => (
+            <article class="scenic-card about-focus-card">
+              <span class="about-focus-num font-mono">{item.num}</span>
+              <h3 class="font-serif">{item.title}</h3>
+              <p>{item.desc}</p>
+              <a href={item.href} class="about-focus-link">{item.linkText} →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四部分：我们的内容原则 -->
+    <section class="about-sec" id="editorial-principles">
+      <div class="scenic-container">
+        <div class="scenic-glass-panel about-panel">
+          <div class="about-panel__head-row">
+            <div>
+              <span class="about-kicker">EDITORIAL PRINCIPLES</span>
+              <h2 class="font-serif about-heading">内容编辑与资料整理原则</h2>
+            </div>
+            <a href="/editorial-policy/" class="btn-scenic btn-outline">阅读完整编辑原则 →</a>
+          </div>
+
+          <div class="about-principles-grid">
+            {principles.map((p) => (
+              <div class="about-principle-item">
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五部分：机场评测方法 -->
+    <section class="about-sec" id="review-methodology">
+      <div class="scenic-container">
+        <div class="scenic-glass-panel about-panel">
+          <div class="about-panel__head-row">
+            <div>
+              <span class="about-kicker">REVIEW METHODOLOGY</span>
+              <h2 class="font-serif about-heading">我们如何整理机场品牌资料？</h2>
+            </div>
+            <a href="/review-methodology/" class="btn-scenic btn-outline">查看详细评测方法 →</a>
+          </div>
+
+          <p class="about-intro">
+            针对收录的机场品牌档案，我们围绕以下十项维度进行资料整理与结构化记录，便于读者按统一口径查阅与对比：
+          </p>
+
+          <ol class="about-dim-grid">
+            {evaluationDimensions.map((dim) => (
+              <li class="about-dim-card">
+                <span class="about-dim-idx font-mono">{dim.idx}</span>
+                <div>
+                  <strong>{dim.name}</strong>
+                  <p>{dim.note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="scenic-callout about-method-note">
+            <h3>关于公开资料与实际测试的透明说明</h3>
+            <p>
+              并非所有品牌都具备完整的公开资料。在缺少实际测试数据时，本站不会将公开资料整理包装为“真实测速”或“亲身长期体验”，缺失字段均明确标记为“待核验”。
+            </p>
+            <p>
+              当站点开展或记录实际测试时，会如实注明测试时间、本地网络环境、测试设备、测试方法及其局限性。品牌商业合作关系不代表客观性能排名。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第六部分：商业合作与推广说明 -->
+    <section class="about-sec" id="commercial-disclosure">
+      <div class="scenic-container">
+        <div class="scenic-glass-panel about-panel">
+          <span class="about-kicker">DISCLOSURE</span>
+          <h2 class="font-serif about-heading">商业合作与内容独立性</h2>
+          <div class="about-prose">
+            <p>
+              机场SSR部分品牌页面可能包含推广链接。当用户通过相关链接访问或注册服务商网站时，本站可能获得推广收益，用于支持网站域名、静态托管及内容维护成本。
+            </p>
+            <p>
+              推广合作关系会与普通信息内容明确区分：推广链接在页面中清晰标注商业披露说明，且推广合作不代表某个品牌一定优于其他品牌，也不代表所有品牌在任何网络环境下都具有相同的服务表现。
+            </p>
+            <p>
+              本站对品牌资料档案、客观信息整理、横向对比与推广入口实行分别管理，不在关于我们页面堆砌注册链接。
+            </p>
+          </div>
+          <div class="about-inline-actions">
+            <a href="/airports/" class="btn-scenic btn-outline">查看机场品牌</a>
+            <a href="/ranking/" class="btn-scenic btn-outline">查看品牌评测排行</a>
+            <a href="/disclosure/" class="btn-scenic btn-secondary">查看商业合作说明</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第七部分：联系我们 -->
+    <section class="about-sec" id="contact">
+      <div class="scenic-container">
+        <div class="scenic-glass-panel about-panel">
+          <span class="about-kicker">CONTACT & FEEDBACK</span>
+          <h2 class="font-serif about-heading">联系我们</h2>
+          <p class="about-intro">
+            如果你发现品牌资料有误、套餐价格或规则发生变化、教程内容需要修正，或有内容合作与建议，可以通过本站已确认的官方联系邮箱与编辑部取得联系：
+          </p>
+
+          <div class="about-contact-box">
+            <div>
+              <span class="about-contact-label">官方编辑部联系邮箱</span>
+              <a href="mailto:editorial@jichangssr.vip" class="about-contact-email font-mono">editorial@jichangssr.vip</a>
+            </div>
+            <a href="/contact/" class="btn-scenic btn-primary">进入联系我们与反馈指南 →</a>
+          </div>
+
+          <div class="about-feedback-grid">
+            <div class="about-feedback-item">
+              <strong>内容纠错入口</strong>
+              <span>文章参数、客户端步骤或链接存在偏差时，欢迎附页面 URL 与说明来信指正。</span>
+            </div>
+            <div class="about-feedback-item">
+              <strong>品牌资料更新反馈</strong>
+              <span>机场套餐价格、流量倍率或协议支持发生变动时，可附官方公告或截图提交核对。</span>
+            </div>
+            <div class="about-feedback-item">
+              <strong>商业合作咨询</strong>
+              <span>商务推广与展示合作咨询请在邮件标题注明“商业合作”，并明确披露合作方式。</span>
+            </div>
+            <div class="about-feedback-item">
+              <strong>用户建议</strong>
+              <span>欢迎提出希望补充的协议词条、客户端平台教程或常见问题主题。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第八部分：页面底部核心入口 -->
+    <section class="about-sec" id="explore">
+      <div class="scenic-container">
+        <div class="scenic-glass-panel about-bottom-nav">
+          <div>
+            <h2 class="font-serif">继续浏览机场SSR核心栏目</h2>
+            <p>快速前往机场推荐、排行榜、品牌评测、知识库与常见问题中心。</p>
+          </div>
+          <div class="about-bottom-links">
+            <a href="/recommend/" class="btn-scenic btn-primary">机场推荐</a>
+            <a href="/ranking/" class="btn-scenic btn-outline">机场排行榜</a>
+            <a href="/airports/" class="btn-scenic btn-outline">品牌评测</a>
+            <a href="/knowledge/" class="btn-scenic btn-outline">机场知识库</a>
+            <a href="/faq/" class="btn-scenic btn-outline">FAQ常见问题</a>
+            <a href="/contact/" class="btn-scenic btn-secondary">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding-bottom: 2rem;
+  }
+
+  .about-hero {
+    padding-top: 1.75rem;
+  }
+
+  .about-hero__panel {
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .about-hero__panel {
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2.75rem;
+    }
+  }
+
+  .about-hero__h1 {
+    margin: 0.9rem 0 0.65rem;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .about-hero__slogan {
+    margin: 0 0 0.8rem;
+    font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+    color: var(--color-primary-dark);
+    font-weight: 600;
+  }
+
+  .about-hero__sub {
+    margin: 0 0 1.4rem;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    max-width: 58ch;
+  }
+
+  .about-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .about-hero__visual {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .about-sec {
+    padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .about-panel {
+    padding: clamp(1.65rem, 3vw, 2.65rem);
+  }
+
+  .about-panel__head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .about-heading {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.38rem, 2.3vw, 1.75rem);
+    color: var(--color-text);
+  }
+
+  .about-panel__head-row .about-heading {
+    margin-bottom: 0;
+  }
+
+  .about-sec-head {
+    margin-bottom: 1.25rem;
+  }
+
+  .about-sec-desc,
+  .about-intro {
+    margin: 0 0 1.25rem;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    max-width: 72ch;
+  }
+
+  .about-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 76ch;
+  }
+
+  .about-prose p {
+    margin: 0;
+    line-height: 1.85;
+    color: var(--color-text);
+  }
+
+  .about-focus-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  @media (min-width: 680px) {
+    .about-focus-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .about-focus-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .about-focus-card {
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .about-focus-num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .about-focus-card h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--color-text);
+  }
+
+  .about-focus-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .about-focus-link {
+    margin-top: 0.45rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .about-focus-link:hover {
+    color: var(--color-primary);
+  }
+
+  .about-principles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .about-principles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .about-principles-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .about-principle-item {
+    padding: 1.15rem 1.25rem;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+  }
+
+  .about-principle-item h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+    color: var(--color-primary-dark);
+  }
+
+  .about-principle-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  .about-dim-grid {
+    list-style: none;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 720px) {
+    .about-dim-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .about-dim-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+  }
+
+  .about-dim-idx {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .about-dim-card strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--color-text);
+    margin-bottom: 0.15rem;
+  }
+
+  .about-dim-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .about-method-note h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.98rem;
+    color: var(--color-primary-dark);
+  }
+
+  .about-method-note p {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  .about-method-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-inline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+  }
+
+  .about-contact-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.35rem;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    margin-bottom: 1.25rem;
+  }
+
+  .about-contact-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.2rem;
+  }
+
+  .about-contact-email {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .about-contact-email:hover {
+    text-decoration: underline;
+  }
+
+  .about-feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 680px) {
+    .about-feedback-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .about-feedback-item {
+    padding: 1rem 1.15rem;
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .about-feedback-item strong {
+    font-size: 0.92rem;
+    color: var(--color-text);
+  }
+
+  .about-feedback-item span {
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+  .about-bottom-nav {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .about-bottom-nav h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.28rem;
+    color: var(--color-text);
+  }
+
+  .about-bottom-nav p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+  }
+
+  .about-bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+</style>

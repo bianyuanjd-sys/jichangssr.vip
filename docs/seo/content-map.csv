@@ -1,0 +1,26 @@
+url,page_type,primary_keyword,h1,cluster_id,schema_types,status
+/,Homepage,机场推荐,机场推荐与机场排行：稳定、靠谱、高性价比机场深度评测,C01,"Organization;WebSite;FAQPage",已重构
+/recommend/,Pillar Page,2026机场推荐,2026 机场推荐指南：稳定、靠谱、高性价比与专线机场选择全攻略,C01,"BreadcrumbList;Article;ItemList;FAQPage",已新建
+/ranking/,Ranking Pillar,机场排行榜,2026 机场排行榜：稳定性、性价比、专线与月付机场横向对比,C02,"BreadcrumbList;ItemList;FAQPage",已新建
+/airports/,Directory Page,机场大全,机场品牌数据库与目录索引：线路、套餐与协议横向查询,C03,"BreadcrumbList;ItemList",已优化
+/airports/muguang-jiasu/,Brand Review,暮光加速评测,暮光加速深度评测：套餐、线路、协议支持与选购分析,C03,"BreadcrumbList;Article;FAQPage",已新建-待补真实数据
+/airports/feimaoyun/,Brand Review,飞猫云评测,飞猫云深度评测：套餐、线路、协议支持与选购分析,C03,"BreadcrumbList;Article;FAQPage",已新建-待补真实数据
+/airports/weifeng-wangluo/,Brand Review,微风网络评测,微风网络深度评测：套餐、线路、协议支持与选购分析,C03,"BreadcrumbList;Article;FAQPage",已新建-待补真实数据
+/airports/dalaoyun/,Brand Review,大佬云评测,大佬云深度评测：套餐、线路、协议支持与选购分析,C03,"BreadcrumbList;Article;FAQPage",已新建-待补真实数据
+/airports/xunlei-cloud-node/,Brand Review,云帆高速评测,云帆高速档案深度评测,C03,"BreadcrumbList;Article;FAQPage",保留并升级
+/airports/aurora-iepl-lab/,Brand Review,极光专线实验室评测,极光专线实验室深度评测,C03,"BreadcrumbList;Article;FAQPage",保留并升级
+/airports/matrix-bgp-transit/,Brand Review,矩阵BGP中转网评测,矩阵 BGP 中转网深度评测,C03,"BreadcrumbList;Article;FAQPage",保留并升级
+/airports/kestrel-reality-direct/,Brand Review,红隼REALITY评测,红隼 REALITY 档案深度评测,C03,"BreadcrumbList;Article;FAQPage",保留并升级
+/pricing/2026-airport-tier-index/,Pricing Report,机场套餐对比,2026 机场四档套餐价格与倍率基准研究报告,C04,"BreadcrumbList;Article",已优化
+/articles/,Knowledge Hub,机场知识库,机场选购指南、客户端教程与网络技术知识库,C06,"BreadcrumbList",已优化
+/articles/airport-buying-guide/,Buying Guide,机场怎么选,机场怎么选？2026 稳定机场判断标准、倍率规则与避坑指南,C06,"BreadcrumbList;Article;FAQPage",已新建
+/articles/iepl-iplc-routing-analysis/,Technical Article,IEPL和IPLC区别,IEPL、IPLC 与 CN2 GIA 跨境路由架构深度解析,C04,"BreadcrumbList;Article",保留并优化内链
+/articles/proxy-protocol-evolution/,Technical Article,代理协议演进,从 Shadowsocks 到 REALITY：代理协议抗识别演进十年,C06,"BreadcrumbList;Article",降为辅助知识
+/clients/clash-verge-rev/,Client Guide,Clash Verge Rev教程,Clash Verge Rev 配置与机场订阅导入指南,C05,"BreadcrumbList;Article",保留并优化内链
+/clients/sing-box-core/,Client Guide,sing-box订阅,sing-box 核心引擎配置与订阅规则指南,C05,"BreadcrumbList;Article",保留并优化内链
+/protocols/reality/,Protocol Guide,VLESS REALITY,VLESS + REALITY 协议技术档案,C06,"BreadcrumbList;FAQPage",降为辅助知识
+/protocols/hysteria2/,Protocol Guide,Hysteria2,Hysteria2 协议技术档案,C06,"BreadcrumbList;FAQPage",降为辅助知识
+/diagnostics/dns-leak-and-latency/,Troubleshooting,机场延迟高怎么办,DNS 泄漏与网页首包延迟异常诊断流程,C06,"BreadcrumbList;Article",保留并优化内链
+/diagnostics/tls-handshake-timeout/,Troubleshooting,机场节点超时,TLS / REALITY 握手超时排查树,C06,"BreadcrumbList;Article",保留并优化内链
+/about/,About Page,关于机场SSR,关于 机场SSR (jichangssr.vip),C01,"BreadcrumbList",保留
+/404,Error Page,404,页面未找到 (404),C01,"None",已新建

@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Scenic Background System — Layered Natural Light Photography
+   ========================================================================== */
+
+body {
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(rgba(244, 245, 240, 0.76), rgba(244, 245, 240, 0.93)),
+    url('/images/scenic/main-landscape.webp');
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+body.bg-mountain {
+  background-image:
+    linear-gradient(rgba(244, 245, 240, 0.8), rgba(244, 245, 240, 0.95)),
+    url('/images/scenic/mountain-mist.webp');
+}
+
+body.bg-lake {
+  background-image:
+    linear-gradient(rgba(244, 245, 240, 0.8), rgba(244, 245, 240, 0.95)),
+    url('/images/scenic/forest-lake.webp');
+}
+
+body.bg-coast {
+  background-image:
+    linear-gradient(rgba(244, 245, 240, 0.82), rgba(244, 245, 240, 0.95)),
+    url('/images/scenic/coastal-view.webp');
+}
+
+body.bg-sky {
+  background-image:
+    linear-gradient(rgba(244, 245, 240, 0.82), rgba(244, 245, 240, 0.96)),
+    url('/images/scenic/cloudy-sky.webp');
+}
+
+body.bg-article {
+  background-image:
+    linear-gradient(rgba(248, 250, 246, 0.88), rgba(244, 245, 240, 0.97)),
+    url('/images/scenic/article-background.webp');
+}
+
+body.bg-knowledge {
+  background-image:
+    linear-gradient(rgba(244, 245, 240, 0.84), rgba(244, 245, 240, 0.96)),
+    url('/images/scenic/knowledge-background.webp');
+}
+
+/* Disable background-attachment: fixed on mobile for smooth scrolling */
+@media (max-width: 1024px) {
+  body {
+    background-attachment: scroll;
+  }
+}

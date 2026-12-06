@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Unified Card System — Soft Translucent Editorial Surfaces (14-22px)
+   ========================================================================== */
+
+.scenic-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--duration-base) var(--ease-scenic),
+              box-shadow var(--duration-base) var(--ease-scenic),
+              border-color var(--duration-fast) var(--ease-scenic);
+}
+
+.scenic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-border-strong);
+}
+
+.scenic-card--solid {
+  background: var(--color-surface-solid);
+}
+
+.scenic-card--lg {
+  border-radius: var(--radius-large);
+}
+
+.scenic-card__media {
+  overflow: hidden;
+  border-radius: var(--radius-small);
+}
+
+.scenic-card__media img,
+.scenic-card__media svg {
+  transition: transform var(--duration-slow) var(--ease-scenic);
+}
+
+.scenic-card:hover .scenic-card__media img,
+.scenic-card:hover .scenic-card__media svg {
+  transform: scale(1.025);
+}
+
+.scenic-callout {
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+}
+
+.scenic-callout--warm {
+  background: var(--color-accent-soft);
+  border-left-color: var(--color-accent);
+}

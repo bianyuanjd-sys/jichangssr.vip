@@ -1,0 +1,7 @@
+cluster_id,cluster_name,pillar_url,core_keywords,role_in_funnel,supporting_pages
+C01,机场推荐中心,/recommend/,"机场推荐;2026机场推荐;稳定机场推荐;靠谱机场推荐;性价比机场推荐",核心流量入口与转化枢纽,"/;/ranking/;/articles/airport-buying-guide/"
+C02,机场排行榜,/ranking/,"机场排行;机场排名;机场排行榜;稳定机场排行;专线机场排行",核心对比与信任决策页,"/airports/;/pricing/2026-airport-tier-index/"
+C03,机场品牌数据库与深度评测,/airports/,"机场大全;机场品牌;暮光加速评测;飞猫云评测;微风网络评测;大佬云评测",核心评测与商业转化页,"/airports/muguang-jiasu/;/airports/feimaoyun/;/airports/weifeng-wangluo/;/airports/dalaoyun/"
+C04,机场套餐与线路对比,/pricing/2026-airport-tier-index/,"机场套餐对比;机场价格;IEPL机场;IPLC机场;CN2 GIA机场",价格决策与线路科普页,"/articles/iepl-iplc-routing-analysis/"
+C05,SSR与第三方客户端教程,/clients/clash-verge-rev/,"Clash Verge Rev教程;SSR订阅;Shadowrocket订阅;sing-box订阅",辅助自然搜索流量入口,"/clients/sing-box-core/;/articles/"
+C06,机场选购知识与故障排查,/articles/airport-buying-guide/,"机场怎么选;机场延迟高怎么办;机场节点超时;什么是机场",新手科普与问题解决入口,"/diagnostics/dns-leak-and-latency/;/diagnostics/tls-handshake-timeout/;/protocols/reality/"

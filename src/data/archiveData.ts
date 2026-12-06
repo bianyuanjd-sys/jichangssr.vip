@@ -1,3 +1,9 @@
+import { unifiedBrands, type UnifiedBrand } from './brands/index';
+import { longformArticles } from './articles/longformArticles';
+import { expandedLegacyArticles } from './articles/expandedLegacyArticles';
+
+export { unifiedBrands, type UnifiedBrand };
+
 export interface BrandPlan {
   name: string;
   priceMonthly: string;
@@ -7,194 +13,9 @@ export interface BrandPlan {
   notes: string;
 }
 
-export interface BrandRecordData {
-  slug: string;
-  code: string;
-  name: string;
-  englishName: string;
-  category: 'IEPL专线' | 'IPLC内网' | 'BGP中转' | '直连实验';
-  tier: '企业级' | '主力主力' | '高性价比' | '极客轻量';
-  lineStatus: '全专线已核验' | '多线混合' | '直连优化中';
-  reviewStatus: '已实测归档' | '持续监测中' | '待复测';
-  updatedAt: string;
-  planSummary: string;
-  protocols: string[];
-  clients: string[];
-  regions: string[];
-  latencyAvg: string;
-  peakSpeed: string;
-  summary: string;
-  overview: string[];
-  plans: BrandPlan[];
-  nodes: { region: string; route: string; multiplier: string; unlock: string; status: string }[];
-  benchmarks: { time: string; isp: string; node: string; speed: string; rtt: string; loss: string }[];
-  pros: string[];
-  cons: string[];
-  audience: string[];
-  faqs: { q: string; a: string }[];
-}
+export type BrandRecordData = UnifiedBrand;
 
-export const brands: BrandRecordData[] = [
-  {
-    slug: 'xunlei-cloud-node',
-    code: 'ARC-01',
-    name: '云帆高速档案',
-    englishName: 'YUNFAN EXPRESS',
-    category: 'IEPL专线',
-    tier: '主力主力',
-    lineStatus: '全专线已核验',
-    reviewStatus: '已实测归档',
-    updatedAt: '2026-12-01',
-    planSummary: '¥24/月起 · 150GB–1200GB · 1x 全节点倍率',
-    protocols: ['Shadowsocks-2022', 'Trojan', 'Hysteria2'],
-    clients: ['Clash Verge Rev', 'Mihomo Party', 'Shadowrocket', 'sing-box'],
-    regions: ['香港', '日本', '新加坡', '台湾', '美国', '英国'],
-    latencyAvg: '21 ms',
-    peakSpeed: '920 Mbps',
-    summary: '采用深圳/上海双入口 IEPL 跨境专线，晚高峰 4K 流媒体与低延迟 SSH 连接表现稳定。',
-    overview: [
-      '云帆高速自 2022 年起运营，核心架构采用国内 BGP 多线接入深圳与上海入口，通过二层以太网专线（IEPL）直达香港与新加坡机房。',
-      '所有常规节点保持 1.0x 流量倍率，支持 Shadowsocks-2022 与 Trojan 双协议栈，并提供独立 Hysteria2 备用分组以应对极端 UDP 丢包环境。',
-    ],
-    plans: [
-      { name: 'STD-150 标准版', priceMonthly: '¥24 / 月', traffic: '150 GB', multiplier: '1.0x', devices: '5 台', notes: '全节点解锁流媒体' },
-      { name: 'PRO-400 进阶版', priceMonthly: '¥48 / 月', traffic: '400 GB', multiplier: '1.0x', devices: '8 台', notes: '含 AI 专属原生 IP 分组' },
-      { name: 'MAX-1200 团队版', priceMonthly: '¥118 / 月', traffic: '1200 GB', multiplier: '1.0x', devices: '不限设备', notes: '提供独立工单与 SLA 监测' },
-    ],
-    nodes: [
-      { region: '香港 HKG', route: '深圳 IEPL → HK BGP', multiplier: '1.0x', unlock: 'Netflix / YouTube / AI', status: 'ONLINE' },
-      { region: '日本 TYO', route: '上海 IEPL → TYO IIJ', multiplier: '1.0x', unlock: 'Abema / DMM / AI', status: 'ONLINE' },
-      { region: '新加坡 SGP', route: '深圳 IEPL → SG Equinix', multiplier: '1.0x', unlock: 'ChatGPT / Claude / TikTok', status: 'ONLINE' },
-      { region: '美国 SJC', route: '上海中继 → 美西 CN2', multiplier: '1.0x', unlock: 'Hulu / HBO / Gemini', status: 'ONLINE' },
-    ],
-    benchmarks: [
-      { time: '2026-11-28 21:30', isp: '上海电信 1000M', node: 'HKG-IEPL-02', speed: '864 Mbps', rtt: '19 ms', loss: '0.0%' },
-      { time: '2026-11-28 21:45', isp: '广州联通 500M', node: 'SGP-IEPL-01', speed: '472 Mbps', rtt: '34 ms', loss: '0.0%' },
-      { time: '2026-11-29 22:10', isp: '北京移动 1000M', node: 'TYO-IEPL-03', speed: '710 Mbps', rtt: '42 ms', loss: '0.2%' },
-    ],
-    pros: ['深圳/上海双 IEPL 入口冗余，单线故障自动切换', '全节点统一 1.0x 倍率，流量消耗可预测', '原生 IP 分组对 AI 与流媒体兼容性良好'],
-    cons: ['不提供 10 元以下超低价入门套餐', '部分冷门欧洲节点仅支持 Trojan 协议'],
-    audience: ['需要全天候低延迟开发与远程 SSH 的工程师', '晚高峰高频使用 4K 流媒体与 AI 工具的用户'],
-    faqs: [
-      { q: '是否支持 Mihomo (Clash Meta) 内核订阅？', a: '支持。后台提供标准 Clash Meta / sing-box / Shadowrocket 原生配置下发，无需第三方转换。' },
-      { q: '如何验证其确实使用了专线而非公网中转？', a: '实测深圳至香港节点全程 RTT 稳定在 19ms 以内且无公网国际出口跳数，晚高峰无明显抖动。' },
-    ],
-  },
-  {
-    slug: 'aurora-iepl-lab',
-    code: 'ARC-02',
-    name: '极光专线实验室',
-    englishName: 'AURORA IEPL LAB',
-    category: 'IPLC内网',
-    tier: '企业级',
-    lineStatus: '全专线已核验',
-    reviewStatus: '已实测归档',
-    updatedAt: '2026-12-03',
-    planSummary: '¥58/月起 · 250GB–2000GB · 沪日/深港 IPLC',
-    protocols: ['Shadowsocks-2022', 'VLESS + REALITY', 'TUIC v5'],
-    clients: ['sing-box', 'Clash Verge Rev', 'Surge 5', 'Stash'],
-    regions: ['香港', '日本', '新加坡', '韩国', '德国'],
-    latencyAvg: '16 ms',
-    peakSpeed: '1.4 Gbps',
-    summary: '面向高频跨境科研与高并发终端的 IPLC 物理专线档案，支持 Surge 5 与 sing-box 规则集。',
-    overview: [
-      '极光专线实验室主打深港与沪日点对点 IPLC 物理专线，核心面向对丢包率要求严苛的远程桌面、跨国会议与高频 API 调用场景。',
-      '基础设施采用 Anycast 入口调度，结合 Shadowsocks-2022 AEAD 加密与 VLESS REALITY 双重容灾。',
-    ],
-    plans: [
-      { name: 'LAB-250 专业版', priceMonthly: '¥58 / 月', traffic: '250 GB', multiplier: '1.0x', devices: '6 台', notes: '含沪日/深港 IPLC 集群' },
-      { name: 'LAB-800 工作室版', priceMonthly: '¥148 / 月', traffic: '800 GB', multiplier: '1.0x', devices: '15 台', notes: '支持定制静态出口 IP' },
-    ],
-    nodes: [
-      { region: '香港 HKG-IPLC', route: '深圳物理口 → 香港将军澳', multiplier: '1.0x', unlock: '全流媒体 + AI', status: 'ONLINE' },
-      { region: '日本 TYO-IPLC', route: '上海物理口 → 东京 TY2', multiplier: '1.0x', unlock: '日区全解锁', status: 'ONLINE' },
-    ],
-    benchmarks: [
-      { time: '2026-12-01 21:00', isp: '苏州电信 1000M', node: 'TYO-IPLC-01', speed: '940 Mbps', rtt: '26 ms', loss: '0.0%' },
-    ],
-    pros: ['物理专线极低抖动（< 1.5ms）', '原生支持 Surge 5 托管配置与 sing-box 规则集'],
-    cons: ['起步价较高，不适合纯轻度网页浏览用户'],
-    audience: ['跨国远程办公与视频会议用户', 'Surge / sing-box 深度规则玩家'],
-    faqs: [
-      { q: '是否支持按流量不限时包？', a: '暂不提供不限时流量包，仅提供月付/季付/年付周期订阅。' },
-    ],
-  },
-  {
-    slug: 'matrix-bgp-transit',
-    code: 'ARC-03',
-    name: '矩阵 BGP 中转网',
-    englishName: 'MATRIX TRANSIT',
-    category: 'BGP中转',
-    tier: '高性价比',
-    lineStatus: '多线混合',
-    reviewStatus: '持续监测中',
-    updatedAt: '2026-11-26',
-    planSummary: '¥15/月起 · 200GB–1000GB · 广港/京日 BGP',
-    protocols: ['VLESS + WS + TLS', 'Hysteria2', 'Trojan'],
-    clients: ['v2rayN', 'Clash Verge Rev', 'NekoBox', 'Shadowrocket'],
-    regions: ['香港', '日本', '新加坡', '美国', '台湾'],
-    latencyAvg: '36 ms',
-    peakSpeed: '580 Mbps',
-    summary: '多线 BGP 入口搭配 Hysteria2 拥塞控制，在移动与广电宽带环境下具备较高性价比。',
-    overview: [
-      '矩阵 BGP 中转网通过广州、北京、镇江三地 BGP 中转机房接入海外节点，针对中国移动及广电网络晚高峰国际出口拥塞做了专门路由优化。',
-    ],
-    plans: [
-      { name: 'MINI-200 轻量版', priceMonthly: '¥15 / 月', traffic: '200 GB', multiplier: '1.0x', devices: '4 台', notes: '含 Hysteria2 节点' },
-      { name: 'PLUS-600 标准版', priceMonthly: '¥32 / 月', traffic: '600 GB', multiplier: '1.0x', devices: '8 台', notes: '含冷门地区节点' },
-    ],
-    nodes: [
-      { region: '香港 HKG-BGP', route: '广州移动/联通 → HK', multiplier: '1.0x', unlock: 'Disney+ / YouTube', status: 'ONLINE' },
-      { region: '新加坡 SGP-HY2', route: '镇江 BGP → SG', multiplier: '0.8x', unlock: 'ChatGPT / Gemini', status: 'ONLINE' },
-    ],
-    benchmarks: [
-      { time: '2026-11-25 21:20', isp: '杭州移动 500M', node: 'HKG-BGP-05', speed: '410 Mbps', rtt: '33 ms', loss: '0.1%' },
-    ],
-    pros: ['15 元档位流量充足，适合大流量下载与视频消费', 'Hysteria2 在高丢包 Wi-Fi 下依然流畅'],
-    cons: ['极少数敏感时期 BGP 入口可能出现短时路由切换'],
-    audience: ['预算敏感型学生与大流量视频用户', '中国移动/广电宽带用户'],
-    faqs: [
-      { q: '为什么部分节点是 0.8x 倍率？', a: '新加坡与美西 Hysteria2 节点带宽成本较低，平台按 0.8 倍计费以鼓励分流。' },
-    ],
-  },
-  {
-    slug: 'kestrel-reality-direct',
-    code: 'ARC-04',
-    name: '红隼 REALITY 档案',
-    englishName: 'KESTREL DIRECT',
-    category: '直连实验',
-    tier: '极客轻量',
-    lineStatus: '直连优化中',
-    reviewStatus: '已实测归档',
-    updatedAt: '2026-11-29',
-    planSummary: '¥18/月起 · 120GB · 纯 VLESS + REALITY 直连',
-    protocols: ['VLESS + REALITY', 'TUIC v5'],
-    clients: ['sing-box', 'v2rayN', 'Clash Verge Rev', 'Shadowrocket'],
-    regions: ['日本', '新加坡', '美国', '德国', '荷兰'],
-    latencyAvg: '52 ms',
-    peakSpeed: '460 Mbps',
-    summary: '无国内中转服务器，全网基于 VLESS + XTLS-Vision + REALITY 直连架构，强调端到端零中间人风险。',
-    overview: [
-      '红隼 REALITY 档案完全摒弃国内中转跳板，所有节点均直接部署于 CN2 GIA、日本 IIJ 与德国 CN2 优化机房，前端使用 REALITY 伪装真实 TLS 握手特征。',
-    ],
-    plans: [
-      { name: 'ZERO-120 极客版', priceMonthly: '¥18 / 月', traffic: '120 GB', multiplier: '1.0x', devices: '5 台', notes: '端到端 REALITY 加密' },
-    ],
-    nodes: [
-      { region: '日本 TYO-IIJ', route: '三网直连 → 东京 IIJ', multiplier: '1.0x', unlock: 'AI / 流媒体', status: 'ONLINE' },
-      { region: '美西 LAX-GIA', route: '电信 CN2 GIA 直连', multiplier: '1.0x', unlock: '美区全解锁', status: 'ONLINE' },
-    ],
-    benchmarks: [
-      { time: '2026-11-27 22:00', isp: '成都电信 500M', node: 'TYO-IIJ-01', speed: '380 Mbps', rtt: '54 ms', loss: '0.3%' },
-    ],
-    pros: ['端到端直连无中转审计面，适合隐私敏感场景', '协议栈极简，抗主动探测能力强'],
-    cons: ['移动宽带晚高峰连接美西节点速度波动较大'],
-    audience: ['重视端到端隐私与直连架构的极客用户'],
-    faqs: [
-      { q: '老版本 Clash 可以连接吗？', a: '不支持。必须使用 Mihomo (Clash Meta) 内核或 sing-box 内核的客户端。' },
-    ],
-  },
-];
+export const brands: UnifiedBrand[] = unifiedBrands;
 
 export interface ProtocolRecord {
   slug: string;
@@ -226,14 +47,14 @@ export const protocols: ProtocolRecord[] = [
     encryption: 'TLS 1.3 (借用目标站点真实证书)',
     antiCensorship: '极强（消除 TLS 指纹与证书特征）',
     status: '推荐主力',
-    summary: '通过借用真实外部网站（如知名 CDN 或微软/苹果站点）的 TLS 1.3 证书与握手特征，彻底消除代理服务器自建域名的主动探测指纹。',
-    principle: 'REALITY 在服务端与客户端之间通过预共享的 X25519 公私钥对在 TLS ClientHello 的 SessionID 字段中植入临时认证信息。合法客户端会直接进入加密隧道；而未携带认证信息的审查探针或普通浏览器访问时，服务器会将流量原封不动透明转发给目标真实站点（dest），使探针看到完全真实的第三方 TLS 证书链。',
+    summary: '通过借用真实外部网站的 TLS 1.3 证书与握手特征，彻底消除代理服务器自建域名的主动探测指纹。',
+    principle: 'REALITY 在服务端与客户端之间通过预共享的 X25519 公私钥对在 TLS ClientHello 的 SessionID 字段中植入临时认证信息。合法客户端会直接进入加密隧道；而未携带认证信息的探测请求会被透明转发给目标真实站点，使探针看到完全真实的第三方 TLS 证书链。',
     workflow: [
       '客户端使用 uTLS 模拟 Chrome/Safari 指纹发起 TLS 1.3 ClientHello，并在 SessionID 中写入经过 X25519 协商的鉴权载荷。',
-      '服务端验证 SessionID 中的临时密钥是否合法；若不合法，直接将 TCP 连接透明中继至预设的真实目标网站（如 learn.microsoft.com:443）。',
+      '服务端验证 SessionID 中的临时密钥是否合法；若不合法，直接将 TCP 连接透明中继至预设的真实目标网站。',
       '若鉴权通过，服务端返回伪造但与真实目标一致的 ServerHello 响应，随后切换至 XTLS-Vision 流控模式，避免 TLS-in-TLS 嵌套特征。',
     ],
-    features: ['无需购买域名与申请 SSL 证书', '有效抵御中间人主动探测（Active Probing）', '配合 XTLS-Vision 消除数据包长度特征', '支持 uTLS 浏览器指纹伪装'],
+    features: ['无需购买域名与申请 SSL 证书', '有效抵御中间人主动探测', '配合 XTLS-Vision 消除数据包长度特征', '支持 uTLS 浏览器指纹伪装'],
     pros: ['部署成本极低且隐蔽性处于当前第一梯队', '无 TLS-in-TLS 双重加密开销，吞吐量接近裸奔'],
     cons: ['必须精确选择低延迟且支持 TLS 1.3 + X25519 的目标回落站点', '不支持通过 Cloudflare 等 CDN 代理中转'],
     compatibility: [
@@ -257,13 +78,13 @@ export const protocols: ProtocolRecord[] = [
     antiCensorship: '中强（伪装为标准 HTTP/3 流量）',
     status: '高速补充',
     summary: '基于改进版 QUIC 协议与 Brutal 拥塞控制算法，专为高丢包、高延迟跨境公网链路设计的极速代理协议。',
-    principle: '传统 TCP 协议在遇到 3% 以上丢包时会触发指数级降速。Hysteria2 在 UDP/QUIC 之上实现了自定义的 Brutal 发包率控制：客户端与服务端明确协商物理带宽上限（up_mbps / down_mbps），以恒定速率推送数据包并配合高效重传，在丢包率高达 10% 的跨洋直连链路上仍能跑满带宽。',
+    principle: '传统 TCP 协议在遇到 3% 以上丢包时会触发指数级降速。Hysteria2 在 UDP/QUIC 之上实现了自定义的 Brutal 发包率控制：客户端与服务端协商物理带宽上限，以恒定速率推送数据包并配合高效重传，在丢包率较高的跨洋直连链路上仍能保持流畅。',
     workflow: [
       '客户端与服务端建立基于 QUIC 的 TLS 1.3 连接，并在 HTTP/3 请求头中进行鉴权。',
-      '若非合法客户端访问，服务端返回标准的 HTTP/3 404/Nginx 伪装网页响应。',
+      '若非合法客户端访问，服务端返回标准的 HTTP/3 伪装网页响应。',
       '隧道建立后，双方依据 Brutal 算法按固定速率窗口发送 QUIC 帧，绕过传统慢启动瓶颈。',
     ],
-    features: ['对高丢包率网络具有极强吞吐恢复能力', '支持端口跳跃（Port Hopping）规避 UDP QoS 限速', '内置 HTTP/3 Masquerade 伪装'],
+    features: ['对高丢包率网络具有极强吞吐恢复能力', '支持端口跳跃规避 UDP QoS 限速', '内置 HTTP/3 Masquerade 伪装'],
     pros: ['在晚高峰直连美西/欧洲节点时速度远超 TCP 类协议', '首包延迟低，网页与流媒体起播极快'],
     cons: ['部分地区运营商对长时间大流量 UDP 存在 QoS 阻断，需开启端口跳跃', '耗电量略高于纯 TCP 协议'],
     compatibility: [
@@ -321,8 +142,8 @@ export const clientGuides: ClientGuide[] = [
       },
       {
         num: 'STEP 02',
-        title: '导入订阅并配置全局覆写',
-        detail: '在「订阅」页粘贴机场提供的订阅 URL 并点击导入。建议在全局扩展配置中开启 Fake-IP 或 Redir-Host DNS 防泄漏模板：',
+        title: '导入机场订阅并配置全局覆写',
+        detail: '在「订阅」页粘贴机场提供的订阅 URL 并点击导入。建议在全局扩展配置中开启 Fake-IP DNS 防泄漏模板：',
         lang: 'yaml',
         code: `dns:\n  enable: true\n  enhanced-mode: fake-ip\n  fake-ip-range: 198.18.0.1/16\n  nameserver:\n    - https://dns.alidns.com/dns-query\n    - https://doh.pub/dns-query`,
       },
@@ -396,88 +217,8 @@ export interface ArticleRecord {
 }
 
 export const articles: ArticleRecord[] = [
-  {
-    slug: 'iepl-iplc-routing-analysis',
-    code: 'TEC-01',
-    category: '网络线路研究',
-    title: 'IEPL、IPLC 与 CN2 GIA 跨境路由架构深度解析',
-    subtitle: '从物理层传输、BGP AS 路径到晚高峰拥塞模型，拆解机场高速节点的底层网络工程。',
-    updatedAt: '2026-12-02',
-    readTime: '12 MIN READ',
-    author: 'JICHANGSSR LAB',
-    entities: [
-      { label: '核心对象', value: 'IEPL / IPLC / AS4809' },
-      { label: '传输层级', value: 'Layer 2 / Layer 3' },
-      { label: '典型延迟', value: '12 ms – 145 ms' },
-      { label: '测试样本', value: '电信 / 联通 / 移动三网' },
-    ],
-    sections: [
-      {
-        id: 'sec-layer',
-        title: '01 / 二层专线与三层公网的本质差异',
-        body: [
-          '在评估机场基础设施时，最核心的分水岭在于「过境段」是否经过公网国际出口。普通 BGP 直连与 CN2 GIA 属于三层（Layer 3）公网路由，数据包必须经过运营商的国际骨干路由器，受制于晚高峰链路拥塞与策略性 QoS。',
-          '而 IPLC（国际私有租用线路）与 IEPL（国际以太网专线）属于物理层或二层点对点内网传输，数据包在境内入口机房封装后，直接通过独立光缆或 MPLS 隧道抵达香港/日本机房，彻底绕开公网拥塞节点。',
-        ],
-        callout: '工程提示：真正的专线机场通常需要用户先连接深圳、上海或广州的国内 BGP 入口，再由入口内网转发至海外落地节点。',
-      },
-      {
-        id: 'sec-iepl-vs-iplc',
-        title: '02 / IEPL 与 IPLC 的成本与稳定性对比',
-        body: [
-          'IPLC 基于传统 SDH/TDM 物理通道，提供绝对独占的带宽与极低抖动，常见于金融交易与大型跨国企业；但采购周期长、单 Mbps 成本高昂。',
-          'IEPL 基于以太网交换架构，支持弹性带宽调度（如 500M–10Gbps 突发），在保持内网过境高稳定性的同时大幅降低了单位流量成本，是目前一线高端机场的主流方案。',
-        ],
-      },
-      {
-        id: 'sec-cn2',
-        title: '03 / CN2 GIA (AS4809) 在直连场景下的不可替代性',
-        body: [
-          '当用户使用 VLESS + REALITY 进行端到端直连（不经国内中转）时，中国电信 CN2 GIA（AS4809）依然是美西与亚太方向表现最均衡的公网路线。其核心优势在于去程与回程均走 59.43 精品骨干网，负载率长期控制在安全阈值内。',
-        ],
-      },
-    ],
-    relatedLinks: [
-      { label: '云帆高速 IEPL 实测档案', href: '/airports/xunlei-cloud-node/' },
-      { label: 'VLESS + REALITY 协议技术档案', href: '/protocols/reality/' },
-      { label: '2026 四档机场价格基准研究', href: '/pricing/2026-airport-tier-index/' },
-    ],
-  },
-  {
-    slug: 'proxy-protocol-evolution',
-    code: 'TEC-02',
-    category: '协议演进史',
-    title: '从 Shadowsocks 到 REALITY：代理协议抗识别演进十年',
-    subtitle: '流量特征识别与加密传输协议的攻防迭代全记录。',
-    updatedAt: '2026-11-28',
-    readTime: '9 MIN READ',
-    author: 'JICHANGSSR LAB',
-    entities: [
-      { label: '时间跨度', value: '2012 — 2026' },
-      { label: '关键转折', value: 'AEAD → TLS → REALITY' },
-      { label: '核心威胁', value: '主动探测 / 长连接指纹' },
-    ],
-    sections: [
-      {
-        id: 'sec-early',
-        title: '01 / 纯流加密时代的终结',
-        body: [
-          '早期 Shadowsocks 采用 RC4-MD5 等流加密，缺乏完整性校验，在重放攻击与字节统计特征面前逐渐失效，随后在 2017 年全面转向 AEAD 加密套件。',
-        ],
-      },
-      {
-        id: 'sec-tls',
-        title: '02 / TLS 伪装与 TLS-in-TLS 缺陷',
-        body: [
-          'Trojan 与 VLESS + TLS 将代理流量伪装为标准 HTTPS，但当代理内部再次传输 HTTPS 网页流量时，外层加密与内层握手会形成特征鲜明的“嵌套指纹”。XTLS-Vision 与 REALITY 正是为了彻底抹除这一特征而诞生。',
-        ],
-      },
-    ],
-    relatedLinks: [
-      { label: 'VLESS + REALITY 协议档案', href: '/protocols/reality/' },
-      { label: 'Hysteria2 QUIC 协议档案', href: '/protocols/hysteria2/' },
-    ],
-  },
+  ...longformArticles,
+  ...expandedLegacyArticles,
 ];
 
 export interface DiagnosticRecord {
@@ -546,7 +287,7 @@ export const pricingTiers = [
     cycle: '月付 / 季付',
     routeType: '公网 BGP 中转或直连 REALITY',
     scenario: '日常查资料、GitHub、AI 对话、轻度流媒体',
-    source: '2026 Q4 抽样 12 家直连/轻量机场均值',
+    source: '2026 Q4 抽样轻量机场公开区间均值',
   },
   {
     tier: 'TIER 02 // 均衡主力档',
@@ -556,7 +297,7 @@ export const pricingTiers = [
     cycle: '月付 / 半年付 / 年付',
     routeType: '双入口 IEPL 专线 + BGP 冗余',
     scenario: '4K 视频流媒体、远程办公、稳定多设备同时在线',
-    source: '2026 Q4 抽样 18 家主力专线机场均值',
+    source: '2026 Q4 抽样主力专线机场公开区间均值',
   },
   {
     tier: 'TIER 03 // 高频专业档',
@@ -566,7 +307,7 @@ export const pricingTiers = [
     cycle: '月付 / 年付',
     routeType: '多地 IEPL / 沪日深港 IPLC',
     scenario: '重度 AI 开发、高频跨国会议、多终端工作室',
-    source: '2026 Q4 抽样 9 家高阶专线实验室数据',
+    source: '2026 Q4 抽样高阶专线公开区间均值',
   },
   {
     tier: 'TIER 04 // 企业定制档',
@@ -576,17 +317,59 @@ export const pricingTiers = [
     cycle: '月付 / 对公合同',
     routeType: '物理 IPLC 独占通道 + 静态家宽/原生 IP',
     scenario: '跨境电商团队、多地区独立 IP 合规业务、团队共享',
-    source: '2026 Q4 抽样 6 家企业级服务商公开报价',
+    source: '2026 Q4 抽样企业级服务商公开报价',
   },
 ];
 
 export const searchIndex = [
+  {
+    title: '机场知识库（六大分类 60 篇深度百科与教程）',
+    category: '知识库',
+    href: '/knowledge/',
+    tags: ['知识库', '机场基础', '代理协议', 'Clash教程', '订阅配置', '线路技术', '故障排查'],
+    summary: '涵盖机场基础知识、SSR与现代代理协议、Clash/Shadowrocket客户端教程、订阅配置、线路技术与故障排查的完整知识中心。',
+  },
+  {
+    title: '机场常见问题 FAQ 中心（80 问独立问答与关键词检索）',
+    category: 'FAQ 中心',
+    href: '/faq/',
+    tags: ['FAQ', '常见问题', '订阅', '倍率', 'Clash', 'Shadowrocket', 'IEPL', 'DNS', '超时'],
+    summary: '80 条独立问答覆盖机场基础、购买套餐、品牌资料、SSR订阅、Clash/Mihomo、iOS小火箭、线路协议与故障排查。',
+  },
+  {
+    title: '2026 机场推荐指南（稳定 / 靠谱 / 性价比 / 专线）',
+    category: '机场推荐',
+    href: '/recommend/',
+    tags: ['机场推荐', '2026机场推荐', '稳定机场', '便宜机场', '专线机场', '月付机场'],
+    summary: '涵盖稳定、靠谱、高性价比、专线、月付、年付、AI 与流媒体场景的 2026 机场推荐总览。',
+  },
+  {
+    title: '2026 机场排行榜（12 家收录品牌横向对比）',
+    category: '机场排行',
+    href: '/ranking/',
+    tags: ['机场排行', '机场排行榜', '边缘节点', '速界', '快狸', '可信云', '大佬云'],
+    summary: '清晰区分商业展示顺序与客观核验状态的 12 家机场品牌横向对比。',
+  },
+  {
+    title: '统一机场套餐价格中心（月付 / 季付 / 半年付 / 年付 / 一次性）',
+    category: '套餐价格',
+    href: '/plans/',
+    tags: ['机场套餐', '机场价格', '月付', '年付', '一次性', '优惠码'],
+    summary: '全站 12 家机场真实公开套餐价格透明汇总，支持按品牌、线路、周期筛选。',
+  },
+  {
+    title: '机场品牌横向对比中心',
+    category: '品牌对比',
+    href: '/compare/',
+    tags: ['品牌对比', '机场对比', '边缘节点', '速界', '快狸', '光年梯', '极连云'],
+    summary: '自选 2–4 家机场横向对比 Logo、价格、流量、倍率、线路、协议与 AI/流媒体支持。',
+  },
   ...brands.map((b) => ({
     title: `${b.name} (${b.englishName})`,
-    category: '机场档案',
+    category: '品牌评测',
     href: `/airports/${b.slug}/`,
-    tags: [b.category, ...b.protocols],
-    summary: b.planSummary,
+    tags: [b.category, ...b.protocolSupport, ...b.aliases],
+    summary: `${b.monthlyPrice} · ${b.routeTypes} · ${b.brandPositioning}`,
   })),
   ...protocols.map((p) => ({
     title: p.name,

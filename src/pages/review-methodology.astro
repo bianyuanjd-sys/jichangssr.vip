@@ -1,0 +1,125 @@
+---
+import TrustPageLayout from '../components/TrustPageLayout.astro';
+
+const tocItems = [
+  { id: 'overview', label: '一、资料整理与评测定位' },
+  { id: 'ten-dimensions', label: '二、十项品牌资料评估维度' },
+  { id: 'data-vs-test', label: '三、公开资料与实际测试的界限' },
+  { id: 'test-recording', label: '四、实际测试记录标准' },
+  { id: 'commercial-separation', label: '五、商业合作与客观评估分离' },
+];
+
+const dimensions = [
+  ['1. 品牌基础资料', '记录品牌中文名、英文名、常见别名、定位说明与公开信息来源，避免混淆同名或近似品牌。'],
+  ['2. 套餐与价格', '按月付、季付、半年付、年付及一次性流量包分类整理参考价，并标注折算月均成本与计费周期差异。'],
+  ['3. 流量及倍率', '区分标称流量与实际可用流量，重点关注常用地区节点是否为 1.0x 倍率及高倍率节点说明。'],
+  ['4. 节点地区', '整理香港、台湾、日本、新加坡、美国、欧洲等常见地区分布情况，不虚构未公开的精确节点数。'],
+  ['5. 线路信息', '区分 IEPL / IPLC 专线、BGP 中转、直连等服务商宣称的架构类型，并提示跨境网络波动风险。'],
+  ['6. 协议支持', '核对 Shadowsocks、SSR、VLESS、REALITY、Trojan、Hysteria2、AnyTLS 等主流代理协议兼容情况。'],
+  ['7. 客户端兼容', '说明对 Clash Verge Rev、Mihomo、Shadowrocket、sing-box、v2rayN 等主流第三方客户端的订阅适配情况。'],
+  ['8. 服务条款', '关注同时在线设备数限制、流量重置周期、常见审计规则与账号共享限制。'],
+  ['9. 退款政策', '如实记录公开的试用、退款条件；若公开页面未明确说明，则标记为“以官网最新条款为准 / 待核验”。'],
+  ['10. 资料完整程度', '综合标明该品牌档案的核验状态、来源说明与最近核对日期，便于读者判断参考权重。'],
+];
+---
+
+<TrustPageLayout
+  title="机场评测方法 - 品牌资料整理维度与核验标准"
+  h1="机场SSR 机场评测与品牌资料整理方法"
+  description="说明机场SSR 整理机场品牌档案的十项核心维度、公开资料与实测数据的严格界限，以及商业合作与客观排名的隔离原则。"
+  badge="机场评测方法"
+  lead="为了确保不同机场品牌的资料能够按统一口径阅读与对比，机场SSR 制定了十项结构化资料整理维度，并严格区分公开资料整理与实际网络测试。"
+  pathname="/review-methodology/"
+  tocItems={tocItems}
+>
+  <section id="overview">
+    <h2>一、资料整理与评测定位</h2>
+    <p>
+      机场服务的实际体验受本地宽带运营商（电信、联通、移动）、所在城市、晚高峰拥塞、客户端内核与上游线路波动等多重因素影响，并不存在对所有用户都绝对一致的单一结论。
+    </p>
+    <p>
+      因此，机场SSR 在<a href="/airports/">机场品牌目录</a>与<a href="/ranking/">机场排行榜</a>中，首先强调结构化的公开资料整理与横向对比维度，再结合客观条件说明适用场景，避免以片面指标替代全面判断。
+    </p>
+  </section>
+
+  <section id="ten-dimensions">
+    <h2>二、十项品牌资料评估维度</h2>
+    <p>我们在整理每家机场品牌档案时，均围绕以下十个核心维度展开：</p>
+    <div class="method-list">
+      {dimensions.map(([title, desc]) => (
+        <div class="method-item">
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="data-vs-test">
+    <h2>三、公开资料与实际测试的界限</h2>
+    <div class="scenic-callout">
+      <p>
+        <strong>核心原则：</strong>并非所有品牌都具备完整的公开资料。在缺少实际测试数据时，本站绝不将公开资料整理包装为“真实测速”或“亲身长期体验”，尚未核验的字段统一明确标注。
+      </p>
+    </div>
+    <p>
+      我们鼓励读者在参考本站资料后，优先选择支持月付或小额试用的方案，在自身真实宽带环境与晚高峰时段（通常为 20:00–23:30）进行小周期验证，再决定是否长期续费。
+    </p>
+  </section>
+
+  <section id="test-recording">
+    <h2>四、实际测试记录标准</h2>
+    <p>当站点针对特定线路、协议或节点进行实际网络测试并公布结果时，应遵循可复现、透明化的记录要求，至少说明以下条件：</p>
+    <ul>
+      <li><strong>测试时间</strong>：注明具体测试日期与时段（如晚高峰或非高峰时段）。</li>
+      <li><strong>网络环境</strong>：注明本地宽带运营商与大致地区类型，避免跨运营商结论泛化。</li>
+      <li><strong>测试设备与客户端</strong>：注明所使用的操作系统、客户端版本及代理协议类型。</li>
+      <li><strong>测试方法与局限</strong>：说明所用的延迟/连通性检测方式，并明确单次或短周期测试结果不代表永久表现。</li>
+    </ul>
+  </section>
+
+  <section id="commercial-separation">
+    <h2>五、商业合作与客观评估分离</h2>
+    <p>
+      本站部分页面包含商业推广链接，详见<a href="/disclosure/">商业合作披露</a>。品牌是否与本站存在推广合作，不代表其客观网络性能必然优于其他品牌，也不会导致缺失的公开数据被虚构填补。
+    </p>
+    <p>
+      如对任何品牌的资料口径或评测维度有改进建议，欢迎查阅<a href="/editorial-policy/">内容编辑原则</a>或通过<a href="/contact/">联系我们</a>与编辑部交流。
+    </p>
+  </section>
+</TrustPageLayout>
+
+<style>
+  .method-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 720px) {
+    .method-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .method-item {
+    padding: 1rem 1.15rem;
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+  }
+
+  .method-item h3 {
+    margin: 0 0 0.35rem !important;
+    font-size: 0.96rem !important;
+    color: var(--color-primary-dark) !important;
+  }
+
+  .method-item p {
+    margin: 0 !important;
+    font-size: 0.86rem;
+    color: var(--color-text-secondary) !important;
+    line-height: 1.65 !important;
+  }
+</style>

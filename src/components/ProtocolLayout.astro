@@ -1,6 +1,7 @@
 ---
 import type { ProtocolRecord } from '../data/archiveData';
-import TableOfContents from './TableOfContents.astro';
+import EditorialVisual from './EditorialVisual.astro';
+import Sidebar from './Sidebar.astro';
 
 export interface Props {
   protocol: ProtocolRecord;
@@ -9,366 +10,296 @@ export interface Props {
 const { protocol } = Astro.props;
 
 const tocItems = [
-  { id: 'principle', label: '基本原理 / Principle', code: '01' },
-  { id: 'workflow', label: '工作流程 / Workflow', code: '02' },
-  { id: 'features', label: '核心特性 / Features', code: '03' },
-  { id: 'pros-cons', label: '优缺点评估 / Pros & Cons', code: '04' },
-  { id: 'compat', label: '全平台兼容性 / Matrix', code: '05' },
-  { id: 'faq', label: '常见问题 / FAQ', code: '06' },
+  { id: 'principle', label: '基本原理' },
+  { id: 'workflow', label: '握手与工作流程' },
+  { id: 'features', label: '核心特性' },
+  { id: 'pros-cons', label: '优缺点评估' },
+  { id: 'compat', label: '全平台兼容性' },
+  { id: 'faq', label: '常见问答 FAQ' },
 ];
 ---
 
-<article class="proto-archive">
-  <header class="proto-head archive-band">
-    <div class="archive-container">
-      <div class="proto-head__meta font-mono">
-        <span class="tag tag--dark">{protocol.code}</span>
-        <span class="tag tag--yellow">{protocol.status}</span>
-        <span>TEMPLATE F // PROTOCOL SPECIFICATION</span>
-      </div>
-      <h1 class="proto-head__title">{protocol.name}</h1>
-      <p class="proto-head__cat">{protocol.category} — {protocol.summary}</p>
+<article class="scenic-proto">
+  <header class="scenic-proto-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel scenic-proto-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/articles/">知识库</a>
+          <span>/</span>
+          <span aria-current="page">{protocol.name}</span>
+        </nav>
 
-      <div class="proto-spec-grid font-mono">
-        <div><span>TRANSPORT LAYER</span><strong>{protocol.transport}</strong></div>
-        <div><span>ENCRYPTION</span><strong>{protocol.encryption}</strong></div>
-        <div><span>ANTI-PROBING</span><strong>{protocol.antiCensorship}</strong></div>
+        <div class="scenic-proto-head__grid">
+          <div>
+            <div class="scenic-proto-head__badges">
+              <span class="badge-scenic badge-category">协议百科</span>
+              <span class="badge-scenic badge-recommended">{protocol.status}</span>
+            </div>
+
+            <h1 class="scenic-proto-head__title font-serif">{protocol.name}</h1>
+            <p class="scenic-proto-head__sub">{protocol.category} — {protocol.summary}</p>
+
+            <div class="scenic-proto-specs">
+              <div><span>传输层</span><strong>{protocol.transport}</strong></div>
+              <div><span>加密机制</span><strong>{protocol.encryption}</strong></div>
+              <div><span>抗识别能力</span><strong>{protocol.antiCensorship}</strong></div>
+            </div>
+          </div>
+
+          <div>
+            <EditorialVisual
+              kind="protocol"
+              alt={`${protocol.name} 协议分层结构示意图`}
+              caption="示意图：外层 TLS/QUIC 伪装与内层应用隧道分层"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="archive-container proto-layout">
-    <div class="proto-main">
-      <section id="principle" class="proto-sec">
-        <h2 class="proto-sec__title">01 / 基本原理 (CORE PRINCIPLE)</h2>
-        <p class="proto-prose">{protocol.principle}</p>
-      </section>
+  <div class="scenic-container scenic-page-grid">
+    <div class="scenic-main-col">
+      <div class="scenic-glass-panel scenic-proto-body">
+        <section id="principle" class="scenic-proto-sec">
+          <h2 class="font-serif">基本原理</h2>
+          <p class="scenic-prose">{protocol.principle}</p>
+        </section>
 
-      <section id="workflow" class="proto-sec">
-        <h2 class="proto-sec__title">02 / 握手与传输工作流程 (WORKFLOW)</h2>
-        <div class="workflow-chain">
-          {protocol.workflow.map((step, i) => (
-            <div class="workflow-step">
-              <div class="workflow-step__idx font-mono">PHASE 0{i + 1}</div>
-              <p>{step}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="features" class="proto-sec">
-        <h2 class="proto-sec__title">03 / 协议特性 (TECHNICAL FEATURES)</h2>
-        <div class="feature-strip">
-          {protocol.features.map((f, i) => (
-            <div class="feature-item">
-              <span class="font-mono">[{String(i + 1).padStart(2, '0')}]</span>
-              <strong>{f}</strong>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="pros-cons" class="proto-sec">
-        <h2 class="proto-sec__title">04 / 工程优缺点 (PROS &amp; CONS)</h2>
-        <div class="pc-grid">
-          <div class="pc-box">
-            <h3 class="font-mono">+ ADVANTAGES</h3>
-            <ul>
-              {protocol.pros.map((p) => <li>{p}</li>)}
-            </ul>
+        <section id="workflow" class="scenic-proto-sec">
+          <h2 class="font-serif">握手与传输工作流程</h2>
+          <div class="scenic-workflow-list">
+            {protocol.workflow.map((step, i) => (
+              <div class="scenic-card scenic-card--solid scenic-workflow-item">
+                <span class="badge-scenic badge-category font-mono">阶段 0{i + 1}</span>
+                <p>{step}</p>
+              </div>
+            ))}
           </div>
-          <div class="pc-box pc-box--warn">
-            <h3 class="font-mono">- LIMITATIONS</h3>
-            <ul>
-              {protocol.cons.map((c) => <li>{c}</li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="compat" class="proto-sec">
-        <h2 class="proto-sec__title">05 / 客户端兼容性矩阵 (COMPATIBILITY)</h2>
-        <div class="table-scroll">
-          <table class="archive-table">
-            <thead>
-              <tr>
-                <th>运行平台</th>
-                <th>支持客户端 / 内核</th>
-                <th>兼容状态</th>
-              </tr>
-            </thead>
-            <tbody>
-              {protocol.compatibility.map((row) => (
+        <section id="features" class="scenic-proto-sec">
+          <h2 class="font-serif">核心技术特性</h2>
+          <div class="scenic-feature-grid">
+            {protocol.features.map((f) => (
+              <div class="scenic-card scenic-card--solid scenic-feature-box">
+                <strong>{f}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="pros-cons" class="scenic-proto-sec">
+          <h2 class="font-serif">优缺点评估</h2>
+          <div class="scenic-pc-split">
+            <div class="scenic-callout">
+              <strong>技术优势</strong>
+              <ul class="scenic-list">{protocol.pros.map((p) => <li>{p}</li>)}</ul>
+            </div>
+            <div class="scenic-callout scenic-callout--warm">
+              <strong>使用局限</strong>
+              <ul class="scenic-list">{protocol.cons.map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="compat" class="scenic-proto-sec">
+          <h2 class="font-serif">全平台客户端兼容性</h2>
+          <div class="table-scroll">
+            <table class="scenic-table">
+              <thead>
                 <tr>
-                  <td><strong>{row.platform}</strong></td>
-                  <td class="font-mono">{row.clients}</td>
-                  <td><span class="tag tag--yellow">{row.support}</span></td>
+                  <th>运行平台</th>
+                  <th>支持客户端 / 内核</th>
+                  <th>兼容状态</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {protocol.compatibility.map((row) => (
+                  <tr>
+                    <td><strong>{row.platform}</strong></td>
+                    <td class="font-mono">{row.clients}</td>
+                    <td><span class="badge-scenic badge-category">{row.support}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section id="faq" class="proto-sec">
-        <h2 class="proto-sec__title">06 / 常见技术问答 (FAQ)</h2>
-        <div class="proto-faq">
-          {protocol.faqs.map((f) => (
-            <div class="proto-faq__item">
-              <h3>{f.q}</h3>
-              <p>{f.a}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section id="faq" class="scenic-proto-sec">
+          <h2 class="font-serif">常见技术问答 FAQ</h2>
+          <div class="scenic-faq-list">
+            {protocol.faqs.map((f, idx) => (
+              <details class="scenic-card scenic-card--solid scenic-faq-box" open={idx === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
 
-    <aside class="proto-aside">
-      <TableOfContents items={tocItems} title="SPEC INDEX" />
-      <div class="proto-related">
-        <div class="proto-related__head font-mono">RELATED PROTOCOLS</div>
-        <div class="proto-related__tags">
-          {protocol.related.map((r) => (
-            <span class="tag">{r}</span>
-          ))}
-        </div>
-      </div>
-    </aside>
+    <div class="scenic-sidebar-col">
+      <Sidebar mode="knowledge" tocItems={tocItems} tocTitle="协议章节目录" />
+    </div>
   </div>
 </article>
 
 <style>
-  .proto-head {
-    padding-block: 2.25rem 2.75rem;
-    background-color: var(--bg-surface);
+  .scenic-proto-head {
+    padding-top: 1.75rem;
   }
 
-  .proto-head__meta {
+  .scenic-proto-head__panel {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .scenic-proto-head__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .scenic-proto-head__grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .scenic-proto-head__badges {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
   }
 
-  .proto-head__title {
-    margin: 0 0 0.6rem;
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 4vw, 3.25rem);
-    letter-spacing: -0.03em;
+  .scenic-proto-head__title {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
   }
 
-  .proto-head__cat {
-    margin: 0 0 1.75rem;
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    max-width: 68ch;
+  .scenic-proto-head__sub {
+    margin: 0 0 1.4rem;
+    font-size: 1.02rem;
+    color: var(--color-text-secondary);
   }
 
-  .proto-spec-grid {
+  .scenic-proto-specs {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    border: var(--border-heavy) solid var(--border-strong);
-    background-color: var(--bg-primary);
-  }
-
-  .proto-spec-grid div {
-    padding: 0.9rem 1rem;
-    border-right: 1px solid var(--border-strong);
-  }
-
-  .proto-spec-grid div:last-child {
-    border-right: none;
-  }
-
-  .proto-spec-grid span {
-    display: block;
-    font-size: 0.68rem;
-    color: var(--text-secondary);
-    margin-bottom: 0.25rem;
-  }
-
-  .proto-spec-grid strong {
-    font-size: 0.88rem;
-  }
-
-  .proto-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-block: 2.5rem 4rem;
-  }
-
-  @media (min-width: 1024px) {
-    .proto-layout {
-      grid-template-columns: 1fr 280px;
-      align-items: start;
-    }
-
-    .proto-aside {
-      position: sticky;
-      top: calc(var(--header-height) + 1.5rem);
-    }
-  }
-
-  .proto-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2.75rem;
-    min-width: 0;
-  }
-
-  .proto-sec__title {
-    margin: 0 0 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--border-strong);
-  }
-
-  .proto-prose {
-    margin: 0;
-    font-size: var(--text-md);
-    line-height: 1.8;
-    padding: 1.25rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-  }
-
-  .workflow-chain {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 0.85rem;
-  }
-
-  .workflow-step {
-    display: grid;
-    grid-template-columns: 1fr;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  @media (min-width: 640px) {
-    .workflow-step {
-      grid-template-columns: 120px 1fr;
-    }
-  }
-
-  .workflow-step__idx {
-    background-color: var(--bg-dark);
-    color: var(--accent-yellow);
-    padding: 0.9rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-
-  .workflow-step p {
-    margin: 0;
     padding: 0.95rem 1.15rem;
-    line-height: 1.7;
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-medium);
   }
 
-  .feature-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 0.85rem;
+  .scenic-proto-specs span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-secondary);
   }
 
-  .feature-item {
-    padding: 1rem;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
+  .scenic-proto-specs strong {
+    font-size: 0.86rem;
+  }
+
+  .scenic-proto-body {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
     display: flex;
-    gap: 0.65rem;
-    align-items: baseline;
+    flex-direction: column;
+    gap: 2.5rem;
   }
 
-  .feature-item span {
-    font-size: 0.75rem;
-    color: var(--accent-orange);
-    font-weight: 700;
+  .scenic-proto-sec h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .pc-grid {
+  .scenic-prose {
+    margin: 0;
+    font-size: 1.04rem;
+    line-height: 1.85;
+  }
+
+  .scenic-workflow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .scenic-workflow-item {
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .scenic-workflow-item p {
+    margin: 0;
+    line-height: 1.75;
+  }
+
+  .scenic-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .scenic-feature-box {
+    padding: 1rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .scenic-pc-split {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
   @media (min-width: 680px) {
-    .pc-grid {
+    .scenic-pc-split {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  .pc-box {
-    padding: 1.15rem;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .pc-box--warn {
-    border-left: 4px solid var(--accent-orange);
-  }
-
-  .pc-box h3 {
-    margin: 0 0 0.75rem;
-    font-size: 0.85rem;
-  }
-
-  .pc-box ul {
-    margin: 0;
+  .scenic-list {
+    margin: 0.5rem 0 0;
     padding-left: 1.2rem;
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
   }
 
-  .proto-faq {
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .proto-faq__item {
-    padding: 1rem 1.2rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .proto-faq__item:last-child {
-    border-bottom: none;
-  }
-
-  .proto-faq__item h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1rem;
-  }
-
-  .proto-faq__item p {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.92rem;
-  }
-
-  .proto-related {
-    margin-top: 1.25rem;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .proto-related__head {
-    padding: 0.6rem 0.9rem;
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-
-  .proto-related__tags {
-    padding: 0.9rem;
+  .scenic-faq-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .scenic-faq-box summary {
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .scenic-faq-box summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .scenic-faq-box p {
+    margin: 0;
+    padding: 0 1.2rem 1.1rem;
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
   }
 </style>

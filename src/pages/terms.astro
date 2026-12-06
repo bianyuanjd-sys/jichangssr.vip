@@ -1,0 +1,72 @@
+---
+import TrustPageLayout from '../components/TrustPageLayout.astro';
+
+const tocItems = [
+  { id: 'acceptance', label: '一、条款适用范围' },
+  { id: 'content-scope', label: '二、站点内容与服务性质' },
+  { id: 'intellectual-property', label: '三、知识产权与引用规范' },
+  { id: 'user-conduct', label: '四、合理使用约定' },
+  { id: 'external-services', label: '五、第三方服务与链接' },
+  { id: 'changes', label: '六、条款修订与联系' },
+];
+---
+
+<TrustPageLayout
+  title="使用条款 - 网站访问、内容引用与服务范围约定"
+  h1="机场SSR 使用条款"
+  description="说明访问和使用机场SSR (jichangssr.vip) 网站内容、资料引用、第三方外部链接及服务范围的相关约定。"
+  badge="使用条款"
+  lead="欢迎访问机场SSR（jichangssr.vip）。在浏览和使用本站提供的资料、教程与工具页面前，请仔细阅读以下使用条款。"
+  pathname="/terms/"
+  tocItems={tocItems}
+>
+  <section id="acceptance">
+    <h2>一、条款适用范围</h2>
+    <p>
+      本使用条款适用于您访问和使用 <code>https://jichangssr.vip</code> 及其下属全部公开页面（包括机场推荐、机场排行榜、品牌评测、套餐对比、知识库、FAQ 及站点说明页面）。继续浏览本站即视为您已阅读并同意遵守本条款以及本站<a href="/privacy/">隐私政策</a>与<a href="/disclaimer/">免责声明</a>。
+    </p>
+  </section>
+
+  <section id="content-scope">
+    <h2>二、站点内容与服务性质</h2>
+    <p>
+      机场SSR 仅作为中文信息整理与网络技术知识内容平台运行，提供机场品牌公开资料整理、套餐参考、代理协议原理介绍与第三方客户端使用教程。
+    </p>
+    <p>
+      本站<strong>不直接运营、不销售、不代理结算任何机场网络加速服务</strong>，也不介入读者与第三方服务商之间的任何交易、账号管理或售后服务。
+    </p>
+  </section>
+
+  <section id="intellectual-property">
+    <h2>三、知识产权与引用规范</h2>
+    <ul>
+      <li>本站原创整理的文案、专题文章、知识库教程、FAQ 问答及页面排版设计，其相关权利归机场SSR 所有。如需合理引用，请注明来源为“机场SSR (jichangssr.vip)”并保留原文链接。</li>
+      <li>本站中提及的各机场品牌名称、商标、客户端软件名称（如 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 等）及其相关标识，均归其各自权利人所有，本站仅在信息介绍与技术讨论范围内合理使用。</li>
+      <li>若您认为本站某项内容或资料引用涉及权利争议，请通过<a href="/contact/">联系我们</a>页面中的官方邮箱提供权属证明与页面链接，我们在核实后会及时处理。</li>
+    </ul>
+  </section>
+
+  <section id="user-conduct">
+    <h2>四、合理使用约定</h2>
+    <p>访问本站时，您同意遵守以下基本行为规范：</p>
+    <ul>
+      <li>自觉遵守所在国家及地区适用的法律法规，仅将本站所载技术知识用于合法合规的学习、研究与网络排障参考。</li>
+      <li>不对本站发起恶意爬虫攻击、拒绝服务攻击或其他影响站点正常访问的技术干扰行为。</li>
+      <li>不以误导方式冒充机场SSR 编辑部名义对外发布信息或从事商业活动。</li>
+    </ul>
+  </section>
+
+  <section id="external-services">
+    <h2>五、第三方服务与链接</h2>
+    <p>
+      本站包含指向第三方服务商、开源项目或外部参考资源的链接。本站无法持续控制第三方网站的页面变更、服务可用性或收费调整，读者点击外部链接及使用第三方服务所产生的风险与责任由读者自行评估并承担。
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2>六、条款修订与联系</h2>
+    <p>
+      机场SSR 保留根据网站实际运营与内容调整情况不定期修订本使用条款的权利，修订后的条款自发布于本页面起生效。如对本条款有疑问，欢迎通过 <code>editorial@jichangssr.vip</code> 与我们联系。
+    </p>
+  </section>
+</TrustPageLayout>

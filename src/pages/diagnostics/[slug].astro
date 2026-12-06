@@ -17,6 +17,7 @@ const { record } = Astro.props;
   title={`${record.title}｜故障诊断`}
   description={record.symptom}
   ogType="article"
+  bodyClass="bg-knowledge"
 >
   <TroubleshootingLayout record={record} />
 </BaseLayout>

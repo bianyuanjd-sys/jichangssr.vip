@@ -1,0 +1,188 @@
+---
+import TrustPageLayout from '../components/TrustPageLayout.astro';
+
+const tocItems = [
+  { id: 'official-email', label: '官方联系方式' },
+  { id: 'feedback-types', label: '可受理的反馈与咨询范围' },
+  { id: 'how-to-submit', label: '反馈邮件撰写建议' },
+  { id: 'response-notice', label: '受理说明与边界' },
+];
+
+const extraSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: '联系机场SSR',
+    url: 'https://jichangssr.vip/contact/',
+    inLanguage: 'zh-CN',
+    mainEntity: {
+      '@type': 'Organization',
+      name: '机场SSR',
+      url: 'https://jichangssr.vip',
+      email: 'editorial@jichangssr.vip',
+    },
+  },
+];
+---
+
+<TrustPageLayout
+  title="联系我们 - 内容纠错、品牌资料更新与合作咨询"
+  h1="联系机场SSR：内容纠错、资料更新与合作咨询"
+  description="通过机场SSR 官方编辑部邮箱 editorial@jichangssr.vip 提交品牌资料更新、文章内容纠错、教程修正或商业合作咨询。"
+  badge="联系我们"
+  lead="如果你在使用机场SSR 查阅资料时发现信息偏差、套餐价格变动、教程步骤需要更新，或有商业合作与内容建议，可通过下方已确认的官方邮箱联系编辑部。"
+  pathname="/contact/"
+  tocItems={tocItems}
+  extraSchemas={extraSchemas}
+>
+  <section id="official-email">
+    <h2>官方联系方式</h2>
+    <p>
+      目前机场SSR 仅通过以下官方编辑部邮箱受理内容反馈、品牌资料核对与合作咨询。本站未设立电话客服、线下办公接待点或未公示的第三方社交账号，请勿轻信非本域名邮箱发出的冒名联络。
+    </p>
+    <div class="contact-card">
+      <div>
+        <span class="contact-card__label">官方编辑部邮箱</span>
+        <strong class="contact-card__value font-mono" id="contact-email-text">editorial@jichangssr.vip</strong>
+      </div>
+      <div class="contact-card__actions">
+        <a href="mailto:editorial@jichangssr.vip?subject=%5B%E6%9C%BA%E5%9C%BASSR%E5%8F%8D%E9%A6%88%5D%20" class="btn-scenic btn-primary">发送邮件</a>
+        <button type="button" class="btn-scenic btn-outline" id="copy-email-btn">复制邮箱地址</button>
+      </div>
+    </div>
+    <p class="contact-note">
+      说明：本站为纯静态架构网站，当前不提供在线表单后台提交功能，避免出现“点击提交但无法送达”的无效体验。请直接通过邮件客户端发送反馈，确保信息准确送达。
+    </p>
+  </section>
+
+  <section id="feedback-types">
+    <h2>可受理的反馈与咨询范围</h2>
+    <div class="contact-grid">
+      <div class="contact-type">
+        <h3>1. 内容纠错与教程修正</h3>
+        <p>如发现协议原理说明、客户端（Clash Verge Rev、Mihomo、Shadowrocket、sing-box）配置步骤、代码块或站内链接存在错误，欢迎来信指出。</p>
+      </div>
+      <div class="contact-type">
+        <h3>2. 品牌资料与套餐更新</h3>
+        <p>如某家收录机场品牌的月付/年付价格、流量额度、倍率规则、支持协议或退款政策发生调整，欢迎附官方公告链接或截图提醒我们核对更新。</p>
+      </div>
+      <div class="contact-type">
+        <h3>3. 商业合作咨询</h3>
+        <p>如服务商希望咨询推广合作或资料勘误，请在邮件标题注明“商业合作”。所有商业合作均遵守本站<a href="/disclosure/">商业合作披露规范</a>，不影响客观资料字段的如实标注。</p>
+      </div>
+      <div class="contact-type">
+        <h3>4. 读者主题建议</h3>
+        <p>如果你希望我们在<a href="/knowledge/">机场知识库</a>或<a href="/faq/">FAQ常见问题</a>中补充某类客户端配置、线路技术词条或排障主题，欢迎随时来信建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to-submit">
+    <h2>反馈邮件撰写建议</h2>
+    <p>为便于编辑部快速定位与核验，来信时建议包含以下信息：</p>
+    <ul>
+      <li><strong>邮件主题前缀</strong>：如 <code>[内容纠错]</code>、<code>[资料更新]</code>、<code>[商业合作]</code> 或 <code>[内容建议]</code>。</li>
+      <li><strong>对应页面 URL</strong>：附上涉及修改的 <code>https://jichangssr.vip/...</code> 具体页面链接。</li>
+      <li><strong>具体说明与参考来源</strong>：简述需要修正的字段或段落；涉及套餐、价格变动时，请尽量提供服务商官方页面或可核验的公开说明。</li>
+    </ul>
+  </section>
+
+  <section id="response-notice">
+    <h2>受理说明与边界</h2>
+    <p>
+      机场SSR 为独立内容与资料整理平台，<strong>并非任何机场服务商的官方客服</strong>。关于具体机场账号注册失败、订单支付、订阅重置、节点离线或退款申请等售后问题，请直接通过对应服务商官网的工单系统或官方支持渠道处理。
+    </p>
+    <p>
+      关于本站内容采编与资料核验标准，可进一步查阅<a href="/editorial-policy/">内容编辑原则</a>、<a href="/review-methodology/">机场评测方法</a>与<a href="/disclaimer/">免责声明</a>。
+    </p>
+  </section>
+</TrustPageLayout>
+
+<style>
+  .contact-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    margin: 1rem 0;
+  }
+
+  .contact-card__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-card__value {
+    font-size: 1.12rem;
+    color: var(--color-primary-dark);
+  }
+
+  .contact-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .contact-note {
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+    margin-top: 0.75rem;
+  }
+
+  @media (min-width: 680px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .contact-type {
+    padding: 1.1rem 1.2rem;
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+  }
+
+  .contact-type h3 {
+    margin: 0 0 0.45rem !important;
+    font-size: 0.98rem !important;
+    color: var(--color-primary-dark) !important;
+  }
+
+  .contact-type p {
+    margin: 0 !important;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary) !important;
+    line-height: 1.7 !important;
+  }
+</style>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('editorial@jichangssr.vip');
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = '已复制 ✓';
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+        }, 1800);
+      } catch {
+        copyBtn.textContent = '请手动复制邮箱';
+      }
+    });
+  }
+</script>

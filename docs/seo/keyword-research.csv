@@ -1,0 +1,13 @@
+seed_keyword,long_tail_keyword,search_engine_source,intent,suggested_cluster,status,notes
+机场推荐,2026稳定靠谱机场推荐,Google / Bing 待校验,Commercial Investigation,01-机场推荐中心,mapped,映射至 /recommend/
+机场推荐,适合AI和ChatGPT的机场推荐,Google / Bing 待校验,Commercial Investigation,01-机场推荐中心,mapped,纳入 /recommend/#ai-streaming
+机场推荐,月付便宜性价比机场推荐,Google / Bing 待校验,Commercial Investigation,01-机场推荐中心,mapped,纳入 /recommend/ 与 /pricing/2026-airport-tier-index/
+机场排行,2026专线IEPL机场排行榜,Google / Bing 待校验,Commercial Investigation,02-机场排行榜,mapped,映射至 /ranking/
+暮光加速,暮光加速机场怎么样靠谱吗,Google / Bing 待校验,Brand Investigation,03-机场品牌评测,mapped,映射至 /airports/muguang-jiasu/（待补真实资料）
+飞猫云,飞猫云机场套餐价格和线路评测,Google / Bing 待校验,Brand Investigation,03-机场品牌评测,mapped,映射至 /airports/feimaoyun/（待补真实资料）
+微风网络,微风网络机场节点稳定性怎么样,Google / Bing 待校验,Brand Investigation,03-机场品牌评测,mapped,映射至 /airports/weifeng-wangluo/（待补真实资料）
+大佬云,大佬云机场套餐和性价比评测,Google / Bing 待校验,Brand Investigation,03-机场品牌评测,mapped,映射至 /airports/dalaoyun/（待补真实资料）
+机场订阅,SSR机场订阅链接怎么导入Clash,Google / Bing 待校验,Informational,05-客户端与订阅教程,planned,建议下一阶段扩充独立教程页
+小火箭订阅,Shadowrocket小火箭机场订阅导入教程,Google / Bing 待校验,Informational,05-客户端与订阅教程,planned,建议下一阶段扩充独立教程页
+机场怎么选,机场流量倍率和不限设备是什么意思,Google / Bing 待校验,Informational,06-机场选购与问题,mapped,映射至 /articles/airport-buying-guide/
+机场故障,机场订阅更新失败和节点连接超时怎么办,Google / Bing 待校验,Informational,06-机场故障排查,mapped,映射至 /diagnostics/tls-handshake-timeout/

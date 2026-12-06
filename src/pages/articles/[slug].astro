@@ -11,6 +11,29 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+const site = 'https://jichangssr.vip';
+const url = `${site}/articles/${article.slug}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '知识库', item: `${site}/articles/` },
+      { '@type': 'ListItem', position: 3, name: article.title, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.subtitle,
+    dateModified: article.updatedAt,
+    author: { '@type': 'Organization', name: '机场SSR' },
+    mainEntityOfPage: url,
+  },
+];
 ---
 
 <BaseLayout
@@ -18,6 +41,8 @@ const { article } = Astro.props;
   description={article.subtitle}
   showReadingProgress={true}
   ogType="article"
+  bodyClass="bg-article"
+  jsonLd={jsonLd}
 >
   <TechnicalArticleLayout article={article} />
 </BaseLayout>

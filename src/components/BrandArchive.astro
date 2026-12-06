@@ -1,6 +1,7 @@
 ---
-import { brands } from '../data/archiveData';
+import { unifiedBrands } from '../data/brands/index';
 import BrandFilter from './BrandFilter.astro';
+import BrandLogo from './BrandLogo.astro';
 
 export interface Props {
   showDirectoryLink?: boolean;
@@ -8,80 +9,112 @@ export interface Props {
 
 const { showDirectoryLink = true } = Astro.props;
 
-const categories = Array.from(new Set(brands.map((b) => b.category)));
-const protocols = Array.from(new Set(brands.flatMap((b) => b.protocols)));
+const categories = Array.from(new Set(unifiedBrands.map((b) => b.category)));
+const protocols = Array.from(new Set(unifiedBrands.flatMap((b) => b.protocolSupport)));
 ---
 
-<section class="brand-archive archive-band">
-  <div class="archive-container">
-    <div class="section-head">
-      <div class="section-head__left">
-        <span class="section-head__code">SEC-03</span>
-        <h2 class="section-head__title">机场品牌数字档案目录</h2>
+<section class="scenic-section" data-reveal>
+  <div class="scenic-container">
+    <div class="section-heading">
+      <div>
+        <span class="section-heading__kicker">Brand Database · 机场品牌数据库</span>
+        <h2 class="section-heading__title">12 家收录机场品牌档案与价格总览</h2>
+        <p class="section-heading__desc">
+          所有品牌数据均从统一数据库读取，包含官方 Logo、参考价格、优惠码、线路架构、协议与 AI/流媒体兼容性。价格与性能标注为第三方公开参考资料，下单前请以官网为准。
+        </p>
       </div>
-      {showDirectoryLink ? (
-        <a href="/airports/" class="section-head__meta">VIEW FULL DIRECTORY →</a>
-      ) : (
-        <span class="section-head__meta">ARCHIVE INDEX // ACTIVE FILTERING</span>
+      {showDirectoryLink && (
+        <a href="/airports/" class="section-heading__more">查看全部 12 家品牌 →</a>
       )}
     </div>
 
-    <div class="brand-archive__layout">
-      <div class="brand-archive__sidebar">
+    <div class="scenic-brand-layout">
+      <div class="scenic-brand-sidebar">
         <BrandFilter categories={categories} protocols={protocols} />
       </div>
 
-      <div class="brand-archive__list" id="brand-archive-list">
-        <div class="brand-list-header font-mono">
-          <span>ID / 品牌档案</span>
-          <span>套餐与倍率摘要</span>
-          <span>线路 / 评测状态</span>
-          <span>入口</span>
-        </div>
-
-        {brands.map((b) => (
+      <div class="scenic-brand-list" id="brand-archive-list">
+        {unifiedBrands.map((b) => (
           <article
-            class="brand-row"
+            class="scenic-card brand-rich-card"
             data-brand-row
             data-category={b.category}
-            data-protocols={b.protocols.join('|')}
-            data-search={`${b.name} ${b.englishName} ${b.category} ${b.protocols.join(' ')} ${b.regions.join(' ')}`.toLowerCase()}
+            data-protocols={b.protocolSupport.join('|')}
+            data-search={`${b.name} ${b.englishName} ${b.aliases.join(' ')} ${b.category} ${b.protocolSupport.join(' ')} ${b.routeTypes} ${b.couponCode || ''}`.toLowerCase()}
           >
-            <div class="brand-row__identity">
-              <div class="brand-row__code-line">
-                <span class="tag tag--dark">{b.code}</span>
-                <span class="tag">{b.category}</span>
+            <!-- 1. 品牌身份区 -->
+            <div class="brc-head">
+              <div class="brc-identity">
+                <BrandLogo src={b.logo} name={b.name} size="md" />
+                <div>
+                  <div class="brc-title-line">
+                    <h3 class="font-serif"><a href={`/airports/${b.slug}/`}>{b.name}</a></h3>
+                    <span class="brc-en">{b.englishName}</span>
+                    <span class="badge-scenic badge-updated font-mono">{b.code}</span>
+                  </div>
+                  <div class="brc-badges">
+                    <span class="badge-scenic badge-category">{b.category}</span>
+                    <span class:list={['badge-scenic', b.commercialPriority === 1 ? 'badge-recommended' : b.commercialPriority <= 3 ? 'badge-hot' : 'badge-updated']}>
+                      {b.commercialPriority === 1 ? '全站主推 #01' : b.commercialPriority === 2 ? '重点次推 #02' : b.commercialPriority === 3 ? '重点次推 #03' : `官方合作 #${String(b.commercialPriority).padStart(2, '0')}`}
+                    </span>
+                    <span class="badge-scenic badge-updated">{b.verificationStatus}</span>
+                  </div>
+                </div>
               </div>
-              <h3 class="brand-row__name">
-                <a href={`/airports/${b.slug}/`}>{b.name}</a>
-              </h3>
-              <span class="brand-row__en font-mono">{b.englishName}</span>
+              {b.couponCode && (
+                <div class="brc-coupon">
+                  <span>参考优惠码</span>
+                  <strong class="font-mono">{b.couponCode}</strong>
+                </div>
+              )}
             </div>
 
-            <div class="brand-row__plan">
-              <p class="brand-row__summary">{b.planSummary}</p>
-              <div class="brand-row__metrics font-mono">
-                <span>AVG RTT: {b.latencyAvg}</span>
-                <span>PEAK: {b.peakSpeed}</span>
+            <!-- 2. 品牌简介与特色 -->
+            <p class="brc-desc">{b.brandDescription}</p>
+            <ul class="brc-features">
+              {b.brandFeatures.slice(0, 3).map((feat) => <li>{feat}</li>)}
+            </ul>
+
+            <!-- 3. 价格信息区 -->
+            <div class="brc-pricing">
+              <div><span>月付参考</span><strong class="font-mono">{b.monthlyPrice}</strong></div>
+              <div><span>年付参考</span><strong class="font-mono">{b.yearlyPrice}</strong></div>
+              <div><span>一次性套餐</span><strong class="font-mono">{b.lifetimePrice}</strong></div>
+              <div><span>月度流量</span><strong>{b.traffic}</strong></div>
+              <div><span>流量倍率</span><strong>{b.trafficMultiplier}</strong></div>
+            </div>
+
+            <!-- 4. 技术信息区 -->
+            <div class="brc-tech">
+              <div><strong>线路：</strong>{b.routeTypes}（{b.nodeCount}）</div>
+              <div><strong>协议：</strong>{b.protocolSupport.join(' / ')}</div>
+              <div><strong>设备：</strong>{b.deviceLimit}</div>
+              <div><strong>AI / 流媒体：</strong>{b.aiCompatibility}</div>
+            </div>
+
+            <!-- 5. 操作入口 -->
+            <div class="brc-foot">
+              <span class="text-muted" style="font-size: 0.78rem;">核验日期：{b.lastVerified}</span>
+              <div class="brc-actions">
+                <a href={b.promotionUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-scenic btn-primary brc-btn">
+                  前往官网 ↗
+                </a>
+                <a href={`/airports/${b.slug}/`} class="btn-scenic btn-secondary brc-btn">
+                  深度评测 →
+                </a>
+                <a href={`/plans/?brand=${b.slug}`} class="btn-scenic btn-outline brc-btn">
+                  完整套餐
+                </a>
+                <a href={`/compare/?a=${b.slug}`} class="btn-scenic btn-ghost brc-btn">
+                  加入对比
+                </a>
               </div>
-            </div>
-
-            <div class="brand-row__status">
-              <span class="tag tag--yellow">{b.lineStatus}</span>
-              <span class="tag">{b.reviewStatus}</span>
-              <span class="brand-row__date font-mono">UPD {b.updatedAt}</span>
-            </div>
-
-            <div class="brand-row__action">
-              <a href={`/airports/${b.slug}/`} class="btn btn--primary brand-row__btn">
-                查阅档案 →
-              </a>
             </div>
           </article>
         ))}
 
-        <div class="brand-empty" id="brand-empty-state" hidden>
-          没有符合当前筛选条件的品牌档案，请重置筛选器。
+        <div class="scenic-card scenic-brand-empty" id="brand-empty-state" hidden>
+          没有找到匹配当前筛选条件的品牌档案，请点击「重置」查看全部 12 家品牌。
         </div>
       </div>
     </div>
@@ -119,20 +152,16 @@ const protocols = Array.from(new Set(brands.flatMap((b) => b.protocols)));
       }
     });
 
-    if (countEl) {
-      countEl.textContent = `MATCHED: ${visible} / ${rows.length} RECORDS`;
-    }
-    if (emptyEl) {
-      emptyEl.toggleAttribute('hidden', visible > 0);
-    }
+    if (countEl) countEl.textContent = `当前匹配 ${visible} / ${rows.length} 家品牌`;
+    if (emptyEl) emptyEl.toggleAttribute('hidden', visible > 0);
   }
 
   document.querySelectorAll('[data-filter-group]').forEach((group) => {
     const groupName = group.getAttribute('data-filter-group');
     group.addEventListener('click', (e) => {
-      const btn = (e.target as HTMLElement).closest('.filter-chip') as HTMLButtonElement | null;
+      const btn = (e.target as HTMLElement).closest('.scenic-chip') as HTMLButtonElement | null;
       if (!btn) return;
-      group.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('is-active'));
+      group.querySelectorAll('.scenic-chip').forEach((c) => c.classList.remove('is-active'));
       btn.classList.add('is-active');
       const val = btn.dataset.filterVal || 'ALL';
       if (groupName === 'category') activeCat = val;
@@ -148,7 +177,7 @@ const protocols = Array.from(new Set(brands.flatMap((b) => b.protocols)));
     activeProto = 'ALL';
     if (searchInput) searchInput.value = '';
     document.querySelectorAll('[data-filter-group]').forEach((group) => {
-      group.querySelectorAll('.filter-chip').forEach((c, idx) => {
+      group.querySelectorAll('.scenic-chip').forEach((c, idx) => {
         c.classList.toggle('is-active', idx === 0);
       });
     });
@@ -157,135 +186,179 @@ const protocols = Array.from(new Set(brands.flatMap((b) => b.protocols)));
 </script>
 
 <style>
-  .brand-archive {
-    padding-bottom: 2.5rem;
-  }
-
-  .brand-archive__layout {
+  .scenic-brand-layout {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding-top: 1.75rem;
+    gap: var(--col-gap);
   }
 
-  @media (min-width: 980px) {
-    .brand-archive__layout {
-      grid-template-columns: 300px 1fr;
+  @media (min-width: 1024px) {
+    .scenic-brand-layout {
+      grid-template-columns: 280px 1fr;
       align-items: start;
     }
-
-    .brand-archive__sidebar {
+    .scenic-brand-sidebar {
       position: sticky;
       top: calc(var(--header-height) + 1.5rem);
     }
   }
 
-  .brand-archive__list {
-    border: var(--border-heavy) solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .brand-list-header {
-    display: none;
-  }
-
-  @media (min-width: 820px) {
-    .brand-list-header {
-      display: grid;
-      grid-template-columns: 1.2fr 1.3fr 1fr 140px;
-      gap: 1rem;
-      padding: 0.65rem 1.15rem;
-      background-color: var(--bg-dark);
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-    }
-  }
-
-  .brand-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1.2rem 1.15rem;
-    border-bottom: 1px solid var(--border-strong);
-    align-items: center;
-    transition: background-color var(--duration-fast) var(--ease-crisp);
-  }
-
-  .brand-row:last-of-type {
-    border-bottom: none;
-  }
-
-  .brand-row:hover {
-    background-color: rgba(231, 255, 67, 0.14);
-  }
-
-  @media (min-width: 820px) {
-    .brand-row {
-      grid-template-columns: 1.2fr 1.3fr 1fr 140px;
-    }
-  }
-
-  .brand-row__code-line {
-    display: flex;
-    gap: 0.4rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .brand-row__name {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-
-  .brand-row__name a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .brand-row__en {
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-  }
-
-  .brand-row__summary {
-    margin: 0 0 0.45rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .brand-row__metrics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    font-size: 0.74rem;
-    color: var(--text-secondary);
-  }
-
-  .brand-row__status {
+  .scenic-brand-list {
     display: flex;
     flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .brand-rich-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .brc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: flex-start;
-    gap: 0.35rem;
+    gap: 1rem;
   }
 
-  .brand-row__date {
-    font-size: 0.7rem;
-    color: var(--text-secondary);
+  .brc-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
   }
 
-  .brand-row__btn {
-    padding: 0.55rem 0.9rem;
-    font-size: 0.8rem;
-    width: 100%;
+  .brc-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-bottom: 0.4rem;
   }
 
-  .brand-empty {
-    padding: 2.5rem 1rem;
+  .brc-title-line h3 {
+    margin: 0;
+    font-size: 1.32rem;
+  }
+
+  .brc-title-line h3 a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .brc-en {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+  }
+
+  .brc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .brc-coupon {
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-small);
+    background: var(--color-accent-soft);
+    border: 1px dashed var(--color-accent);
     text-align: center;
-    font-family: var(--font-mono);
-    font-size: 0.88rem;
-    color: var(--text-secondary);
+  }
+
+  .brc-coupon span {
+    display: block;
+    font-size: 0.7rem;
+    color: #7E5E35;
+  }
+
+  .brc-coupon strong {
+    font-size: 0.92rem;
+    color: var(--color-text);
+  }
+
+  .brc-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--color-text);
+    line-height: 1.7;
+  }
+
+  .brc-features {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+  }
+
+  .brc-pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 0.75rem;
+    padding: 0.9rem 1.05rem;
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-small);
+    border: 1px solid var(--color-border);
+  }
+
+  .brc-pricing span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.15rem;
+  }
+
+  .brc-pricing strong {
+    font-size: 0.86rem;
+    color: var(--color-primary-dark);
+  }
+
+  .brc-tech {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem 1.25rem;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 680px) {
+    .brc-tech {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .brc-tech strong {
+    color: var(--color-text);
+  }
+
+  .brc-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .brc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .brc-btn {
+    height: 36px;
+    padding: 0 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .scenic-brand-empty {
+    padding: 2.25rem 1rem;
+    text-align: center;
+    color: var(--color-text-secondary);
   }
 </style>

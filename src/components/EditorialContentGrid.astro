@@ -1,271 +1,193 @@
 ---
-import { articles, diagnostics, pricingTiers } from '../data/archiveData';
+import { articles, protocols, diagnostics } from '../data/archiveData';
+import EditorialVisual from './EditorialVisual.astro';
 
-const mainFeature = articles[0];
-const secondaryFeature = articles[1];
-const diagFeature = diagnostics[0];
+const lead = articles[0];
+const second = articles[1];
+const proto = protocols[0];
+const diag = diagnostics[0];
 ---
 
-<section class="editorial-section archive-band">
-  <div class="archive-container">
-    <div class="section-head">
-      <div class="section-head__left">
-        <span class="section-head__code">SEC-04</span>
-        <h2 class="section-head__title">精选技术专题与研究索引</h2>
+<section class="scenic-section" data-reveal>
+  <div class="scenic-container">
+    <div class="section-heading">
+      <div>
+        <span class="section-heading__kicker">Featured Reading · 热门内容</span>
+        <h2 class="section-heading__title">编辑精选与深度专题</h2>
       </div>
-      <span class="section-head__meta">ASYMMETRIC EDITORIAL GRID // ISSUE 2026.12</span>
+      <a href="/articles/" class="section-heading__more">浏览全部文章 →</a>
     </div>
 
-    <div class="editorial-grid">
-      <!-- Main Asymmetric Lead Story -->
-      <article class="ed-lead">
-        <div class="ed-lead__meta">
-          <span class="tag tag--yellow">{mainFeature.code}</span>
-          <span class="tag tag--dark">{mainFeature.category}</span>
-          <span class="font-mono">{mainFeature.readTime}</span>
-        </div>
-        <h3 class="ed-lead__title">
-          <a href={`/articles/${mainFeature.slug}/`}>{mainFeature.title}</a>
-        </h3>
-        <p class="ed-lead__subtitle">{mainFeature.subtitle}</p>
-        <div class="ed-lead__specs">
-          {mainFeature.entities.map((e) => (
-            <div class="ed-spec-item">
-              <span class="font-mono">{e.label}</span>
-              <strong>{e.value}</strong>
-            </div>
-          ))}
-        </div>
-        <a href={`/articles/${mainFeature.slug}/`} class="btn btn--dark">
-          阅读完整深度报告 →
+    <div class="scenic-picks-grid">
+      <!-- 大型主推内容卡片 -->
+      <article class="scenic-card scenic-card--lg scenic-lead-card">
+        <a href={`/articles/${lead.slug}/`} class="scenic-card__media scenic-lead-card__media">
+          <EditorialVisual kind="routing" alt={lead.title} />
         </a>
+        <div class="scenic-lead-card__body">
+          <div class="scenic-meta-row">
+            <span class="badge-scenic badge-category">{lead.category}</span>
+            <span class="badge-scenic badge-hot">编辑主推</span>
+            <span class="text-muted">{lead.updatedAt}</span>
+          </div>
+          <h3 class="font-serif">
+            <a href={`/articles/${lead.slug}/`}>{lead.title}</a>
+          </h3>
+          <p>{lead.subtitle}</p>
+          <a href={`/articles/${lead.slug}/`} class="btn-scenic btn-text">阅读深度全文 →</a>
+        </div>
       </article>
 
-      <!-- Secondary Column -->
-      <div class="ed-stack">
-        <article class="ed-secondary">
-          <div class="ed-secondary__top">
-            <span class="tag">{secondaryFeature.code}</span>
-            <span class="font-mono">{secondaryFeature.updatedAt}</span>
+      <!-- 两列辅助内容卡片 -->
+      <div class="scenic-aux-stack">
+        <article class="scenic-card scenic-aux-card">
+          <a href={`/protocols/${proto.slug}/`} class="scenic-card__media scenic-aux-card__thumb">
+            <EditorialVisual kind="protocol" alt={proto.name} />
+          </a>
+          <div class="scenic-aux-card__body">
+            <div class="scenic-meta-row">
+              <span class="badge-scenic badge-recommended">协议百科</span>
+              <span class="text-muted">{proto.transport}</span>
+            </div>
+            <h3 class="font-serif">
+              <a href={`/protocols/${proto.slug}/`}>{proto.name}：无自签证书 TLS 伪装解析</a>
+            </h3>
+            <p>{proto.summary}</p>
           </div>
-          <h3 class="ed-secondary__title">
-            <a href={`/articles/${secondaryFeature.slug}/`}>{secondaryFeature.title}</a>
-          </h3>
-          <p>{secondaryFeature.subtitle}</p>
-          <a href={`/articles/${secondaryFeature.slug}/`} class="ed-link font-mono">READ REPORT →</a>
         </article>
 
-        <article class="ed-secondary ed-secondary--alert">
-          <div class="ed-secondary__top">
-            <span class="tag tag--orange">{diagFeature.code} · 诊断流程</span>
-            <span class="font-mono">SEVERITY: {diagFeature.severity}</span>
+        <article class="scenic-card scenic-aux-card">
+          <a href={`/diagnostics/${diag.slug}/`} class="scenic-card__media scenic-aux-card__thumb">
+            <EditorialVisual kind="dns" alt={diag.title} />
+          </a>
+          <div class="scenic-aux-card__body">
+            <div class="scenic-meta-row">
+              <span class="badge-scenic badge-hot">故障排查</span>
+              <span class="text-muted">DNS / 延迟</span>
+            </div>
+            <h3 class="font-serif">
+              <a href={`/diagnostics/${diag.slug}/`}>{diag.title}</a>
+            </h3>
+            <p>{diag.symptom}</p>
           </div>
-          <h3 class="ed-secondary__title">
-            <a href={`/diagnostics/${diagFeature.slug}/`}>{diagFeature.title}</a>
-          </h3>
-          <p>{diagFeature.symptom}</p>
-          <a href={`/diagnostics/${diagFeature.slug}/`} class="ed-link font-mono">RUN DIAGNOSTIC →</a>
+        </article>
+
+        <article class="scenic-card scenic-aux-card scenic-aux-card--compact">
+          <div class="scenic-aux-card__body">
+            <div class="scenic-meta-row">
+              <span class="badge-scenic badge-updated">{second.category}</span>
+              <span class="text-muted">{second.updatedAt}</span>
+            </div>
+            <h3 class="font-serif">
+              <a href={`/articles/${second.slug}/`}>{second.title}</a>
+            </h3>
+          </div>
         </article>
       </div>
-
-      <!-- Technical Index Column -->
-      <aside class="ed-index">
-        <div class="ed-index__head">
-          <span>INDEX // 价格与倍率基准</span>
-        </div>
-        <div class="ed-index__list">
-          {pricingTiers.map((tier) => (
-            <a href="/pricing/2026-airport-tier-index/" class="ed-index__row">
-              <span class="ed-index__tier font-mono">{tier.tier}</span>
-              <strong class="ed-index__price font-mono">{tier.priceRange}</strong>
-              <span class="ed-index__route">{tier.routeType}</span>
-            </a>
-          ))}
-        </div>
-        <div class="ed-index__foot">
-          <a href="/pricing/2026-airport-tier-index/" class="btn btn--primary" style="width: 100%;">
-            查看 2026 四档价格报告 →
-          </a>
-        </div>
-      </aside>
     </div>
   </div>
 </section>
 
 <style>
-  .editorial-section {
-    padding-bottom: 2.5rem;
-  }
-
-  .editorial-grid {
+  .scenic-picks-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding-top: 1.75rem;
+    gap: 1.75rem;
   }
 
-  @media (min-width: 1060px) {
-    .editorial-grid {
-      grid-template-columns: 1.35fr 1fr 0.85fr;
+  @media (min-width: 960px) {
+    .scenic-picks-grid {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
     }
   }
 
-  .ed-lead {
-    background-color: var(--bg-surface);
-    border: var(--border-heavy) solid var(--border-strong);
-    padding: 1.75rem;
-    box-shadow: var(--shadow-hard);
+  .scenic-lead-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.25rem;
+    padding: 1.25rem;
   }
 
-  .ed-lead__meta {
+  .scenic-lead-card__body {
+    padding: 1.25rem 0.5rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .scenic-meta-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.75rem;
-  }
-
-  .ed-lead__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-    line-height: 1.18;
-  }
-
-  .ed-lead__title a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .ed-lead__subtitle {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 0.98rem;
-  }
-
-  .ed-lead__specs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-    padding: 0.9rem;
-    background-color: var(--bg-primary);
-    border: 1px solid var(--border-strong);
-  }
-
-  .ed-spec-item span {
-    display: block;
-    font-size: 0.68rem;
-    color: var(--text-secondary);
-  }
-
-  .ed-spec-item strong {
-    font-size: 0.85rem;
-  }
-
-  .ed-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .ed-secondary {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    padding: 1.35rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .ed-secondary--alert {
-    border-left: 5px solid var(--accent-orange);
-  }
-
-  .ed-secondary__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.74rem;
-    color: var(--text-secondary);
-  }
-
-  .ed-secondary__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    line-height: 1.3;
-  }
-
-  .ed-secondary p {
-    margin: 0;
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-  }
-
-  .ed-link {
     font-size: 0.78rem;
-    font-weight: 700;
   }
 
-  .ed-link:hover {
-    color: var(--accent-orange);
+  .scenic-lead-card__body h3 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+    line-height: 1.32;
   }
 
-  .ed-index {
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
-    border: var(--border-heavy) solid var(--border-strong);
+  .scenic-lead-card__body h3 a:hover,
+  .scenic-aux-card__body h3 a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .scenic-lead-card__body p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .scenic-lead-card__body .btn-text {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  .scenic-aux-stack {
     display: flex;
     flex-direction: column;
+    gap: 1.25rem;
   }
 
-  .ed-index__head {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--border-on-dark);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--accent-yellow);
+  .scenic-aux-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.1rem;
+    align-items: center;
   }
 
-  .ed-index__list {
+  @media (min-width: 580px) {
+    .scenic-aux-card {
+      grid-template-columns: 165px 1fr;
+    }
+    .scenic-aux-card--compact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .scenic-aux-card__body {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    gap: 0.45rem;
   }
 
-  .ed-index__row {
-    padding: 0.9rem 1rem;
-    border-bottom: 1px solid var(--border-on-dark);
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    transition: background-color var(--duration-fast) var(--ease-crisp);
+  .scenic-aux-card__body h3 {
+    margin: 0;
+    font-size: 1.06rem;
+    line-height: 1.4;
   }
 
-  .ed-index__row:hover {
-    background-color: var(--bg-dark-elevated);
-  }
-
-  .ed-index__tier {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-  }
-
-  .ed-index__price {
-    font-size: 1rem;
-    color: var(--accent-yellow);
-  }
-
-  .ed-index__route {
-    font-size: 0.82rem;
-  }
-
-  .ed-index__foot {
-    padding: 1rem;
+  .scenic-aux-card__body p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 </style>

@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { knowledgeCategories, type KnowledgeCategoryMeta } from '../../../data/knowledge/types';
+import { getArticlesByCategory } from '../../../data/knowledge/index';
+import { allFaqs } from '../../../data/faq/index';
+
+export function getStaticPaths() {
+  return knowledgeCategories.map((cat) => ({
+    params: { category: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+interface Props {
+  category: KnowledgeCategoryMeta;
+}
+
+const { category } = Astro.props;
+const categoryArticles = getArticlesByCategory(category.slug);
+
+const faqMapByCat: Record<string, string[]> = {
+  airport: ['airport-basics', 'plans-pricing'],
+  protocol: ['lines-protocols', 'ssr-subscription'],
+  clients: ['clash-mihomo', 'shadowrocket-ios'],
+  subscribe: ['ssr-subscription', 'clash-mihomo'],
+  network: ['lines-protocols'],
+  troubleshooting: ['troubleshooting', 'clash-mihomo'],
+};
+
+const relatedFaqs = allFaqs
+  .filter((f) => (faqMapByCat[category.slug] || []).includes(f.categorySlug))
+  .slice(0, 6);
+
+const site = 'https://jichangssr.vip';
+const url = `${site}${category.url}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '机场知识库', item: `${site}/knowledge/` },
+      { '@type': 'ListItem', position: 3, name: category.name, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: category.name,
+    description: category.description,
+    url,
+    numberOfItems: categoryArticles.length,
+  },
+];
+---
+
+<BaseLayout
+  title={category.seoTitle}
+  description={category.description}
+  canonical={url}
+  bodyClass="bg-knowledge"
+  jsonLd={jsonLd}
+>
+  <header class="kb-cat-hero">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel kb-cat-hero__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/knowledge/">机场知识库</a>
+          <span>/</span>
+          <span aria-current="page">{category.name}</span>
+        </nav>
+
+        <div class="kb-cat-hero__meta">
+          <span class="badge-scenic badge-category font-mono">{category.code}</span>
+          <span class="badge-scenic badge-updated">本分类收录 {categoryArticles.length} 篇长文</span>
+        </div>
+
+        <h1 class="kb-cat-hero__title font-serif">{category.h1}</h1>
+        <p class="kb-cat-hero__intro">{category.intro}</p>
+
+        <div class="kb-cat-nav-pills" aria-label="切换知识库分类">
+          {knowledgeCategories.map((c) => (
+            <a
+              href={c.url}
+              class:list={['kb-pill', { 'is-active': c.slug === category.slug }]}
+              aria-current={c.slug === category.slug ? 'page' : undefined}
+            >
+              {c.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="scenic-container kb-cat-main">
+    <section aria-labelledby="cat-article-list">
+      <div class="kb-cat-list-head">
+        <h2 id="cat-article-list" class="font-serif">「{category.name}」全部文章（{categoryArticles.length} 篇）</h2>
+        <a href="/knowledge/" class="btn-scenic btn-text">← 返回知识库首页</a>
+      </div>
+
+      <div class="kb-cat-article-list">
+        {categoryArticles.map((art, idx) => (
+          <a href={art.url} class="scenic-card kb-cat-article-row">
+            <div class="kb-cat-article-row__idx font-mono">{String(idx + 1).padStart(2, '0')}</div>
+            <div class="kb-cat-article-row__body">
+              <div class="kb-cat-article-row__meta">
+                <span class="badge-scenic badge-category">{art.primaryKeyword}</span>
+                <span class="text-muted">更新：{art.updatedAt}</span>
+                <span class="text-muted font-mono">{art.readTime}</span>
+              </div>
+              <h3 class="font-serif">{art.title}</h3>
+              <p>{art.subtitle}</p>
+            </div>
+            <span class="kb-cat-article-row__cta">阅读正文 →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {relatedFaqs.length > 0 && (
+      <section class="scenic-glass-panel kb-cat-faq-box">
+        <div class="kb-cat-list-head" style="margin-bottom: 1rem;">
+          <h2 class="font-serif">与「{category.name}」相关的常见问题</h2>
+          <a href="/faq/" class="btn-scenic btn-outline">进入 FAQ 中心 →</a>
+        </div>
+        <div class="kb-cat-faq-grid">
+          {relatedFaqs.map((faq) => (
+            <a href={`/faq/#${faq.id}`} class="scenic-card kb-cat-faq-item">
+              <strong>{faq.question}</strong>
+              <p>{faq.shortAnswer}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .kb-cat-hero {
+    padding-top: 1.75rem;
+  }
+
+  .kb-cat-hero__panel {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .kb-cat-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .kb-cat-hero__title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    line-height: 1.28;
+  }
+
+  .kb-cat-hero__intro {
+    margin: 0 0 1.25rem;
+    max-width: 72ch;
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-cat-nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .kb-pill {
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-solid);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-pill:hover {
+    border-color: var(--color-primary);
+    color: var(--color-text);
+  }
+
+  .kb-pill.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .kb-cat-main {
+    padding-block: 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .kb-cat-list-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .kb-cat-list-head h2 {
+    margin: 0;
+    font-size: 1.38rem;
+  }
+
+  .kb-cat-article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .kb-cat-article-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.2rem 1.35rem;
+  }
+
+  .kb-cat-article-row__idx {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background: var(--color-primary-light);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .kb-cat-article-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .kb-cat-article-row__body h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.12rem;
+    line-height: 1.4;
+  }
+
+  .kb-cat-article-row__body p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    line-height: 1.66;
+  }
+
+  .kb-cat-article-row__cta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+  }
+
+  .kb-cat-faq-box {
+    padding: clamp(1.35rem, 3vw, 2rem);
+  }
+
+  .kb-cat-faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .kb-cat-faq-item {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .kb-cat-faq-item strong {
+    font-size: 0.94rem;
+    color: var(--color-text);
+  }
+
+  .kb-cat-faq-item p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .kb-cat-article-row {
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    .kb-cat-article-row__idx {
+      width: 30px;
+      height: 30px;
+      font-size: 0.74rem;
+    }
+  }
+</style>

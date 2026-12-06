@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import { unifiedBrands } from '../../data/brands/index';
+
+const site = 'https://jichangssr.vip';
+const allPlans = unifiedBrands.flatMap((b) =>
+  b.plans.map((p) => ({
+    brandSlug: b.slug,
+    brandName: b.name,
+    brandEn: b.englishName,
+    brandLogo: b.logo,
+    category: b.category,
+    couponCode: b.couponCode,
+    promoUrl: b.promotionUrl,
+    ...p,
+  }))
+);
+
+const categories = Array.from(new Set(unifiedBrands.map((b) => b.category)));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '机场套餐价格大全', item: `${site}/plans/` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="机场套餐价格大全：月付、年付与一次性套餐对比"
+  description="统一机场套餐价格中心：完整透明展示 12 家收录机场的月付、季付、半年付、年付与一次性套餐价格、流量配额、倍率与核验来源。"
+  bodyClass="bg-coast"
+  jsonLd={jsonLd}
+>
+  <header class="plans-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel plans-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <span aria-current="page">套餐价格中心</span>
+        </nav>
+        <span class="badge-scenic badge-category">统一价格数据库 · 透明静态展示</span>
+        <h1 class="font-serif">机场套餐价格对比：月付、年付与流量成本分析</h1>
+        <p class="plans-head__desc">
+          完整直接展示全站 12 家收录品牌的全部公开套餐档位（共 {allPlans.length} 条记录），严格按「月付 → 季付 → 半年付 → 年付 → 一次性」顺序排列，缺失周期统一标注「—」，不做智能化隐藏或商业诱导排序。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="scenic-section">
+    <div class="scenic-container">
+      <!-- 多维筛选栏 -->
+      <div class="scenic-card plans-filters">
+        <div class="pf-item">
+          <label for="pf-brand">按品牌查找</label>
+          <select id="pf-brand" class="scenic-input">
+            <option value="ALL">全部 12 家品牌</option>
+            {unifiedBrands.map((b) => (
+              <option value={b.slug}>{b.name} ({b.englishName})</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="pf-item">
+          <label for="pf-route">按线路类型</label>
+          <select id="pf-route" class="scenic-input">
+            <option value="ALL">全部线路</option>
+            {categories.map((c) => (
+              <option value={c}>{c}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="pf-item">
+          <label for="pf-cycle">按付款周期</label>
+          <select id="pf-cycle" class="scenic-input">
+            <option value="ALL">全部周期</option>
+            <option value="monthly">仅看有月付</option>
+            <option value="yearly">仅看有年付</option>
+            <option value="oneTime">仅看有一次性/不限时</option>
+          </select>
+        </div>
+
+        <div class="pf-item">
+          <label for="pf-keyword">关键词 / 流量搜索</label>
+          <input id="pf-keyword" type="search" class="scenic-input" placeholder="如：100GB、1x、不限时..." />
+        </div>
+
+        <div class="pf-reset">
+          <button type="button" id="pf-reset-btn" class="btn-scenic btn-outline" style="width: 100%;">重置筛选</button>
+        </div>
+      </div>
+
+      <div class="plans-count text-secondary" id="plans-match-count">
+        当前共展示 {allPlans.length} 条套餐记录（来源均标注于备注与核验列）
+      </div>
+
+      <!-- 统一价格表 -->
+      <div class="table-scroll">
+        <table class="scenic-table plans-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月付</th>
+              <th>季付</th>
+              <th>半年付</th>
+              <th>年付</th>
+              <th>一次性</th>
+              <th>流量</th>
+              <th>倍率</th>
+              <th>核验与操作</th>
+            </tr>
+          </thead>
+          <tbody id="plans-tbody">
+            {allPlans.map((row) => (
+              <tr
+                data-plan-row
+                data-brand={row.brandSlug}
+                data-route={row.category}
+                data-monthly={row.monthly !== '—' ? '1' : '0'}
+                data-yearly={row.yearly !== '—' ? '1' : '0'}
+                data-onetime={row.oneTime !== '—' ? '1' : '0'}
+                data-text={`${row.brandName} ${row.brandEn} ${row.planName} ${row.traffic} ${row.multiplier} ${row.notes} ${row.couponCode || ''}`.toLowerCase()}
+              >
+                <td class="table-nowrap">
+                  <a href={`/airports/${row.brandSlug}/`} class="plan-brand-cell table-brand-link">
+                    <BrandLogo src={row.brandLogo} name={row.brandName} size="sm" />
+                    <div>
+                      <strong>{row.brandName}</strong>
+                      <small>{row.category}</small>
+                    </div>
+                  </a>
+                </td>
+                <td class="table-nowrap">
+                  <strong>{row.planName}</strong>
+                  {row.couponCode && (
+                    <div><span class="badge-scenic badge-hot font-mono" style="margin-top: 0.25rem;">码: {row.couponCode}</span></div>
+                  )}
+                </td>
+                <td class="font-mono table-nowrap"><strong>{row.monthly}</strong></td>
+                <td class="font-mono table-nowrap">{row.quarterly}</td>
+                <td class="font-mono table-nowrap">{row.halfYear}</td>
+                <td class="font-mono table-nowrap"><strong>{row.yearly}</strong></td>
+                <td class="font-mono table-nowrap"><strong>{row.oneTime}</strong></td>
+                <td class="table-nowrap">{row.traffic}</td>
+                <td class="table-nowrap">{row.multiplier}</td>
+                <td>
+                  <div style="font-size: 0.74rem; color: var(--color-text-secondary); margin-bottom: 0.35rem;">
+                    核验：{row.verifiedAt}
+                  </div>
+                  <div style="display: flex; gap: 0.45rem; white-space: nowrap;">
+                    <a href={row.promoUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-scenic btn-text" style="font-size: 0.8rem;">官网 ↗</a>
+                    <a href={`/airports/${row.brandSlug}/`} class="btn-scenic btn-text" style="font-size: 0.8rem;">评测</a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-secondary" style="font-size: 0.82rem; margin-top: 1rem;">
+        数据来源说明：当前套餐价格均整理自第三方公开资料（参考 gaosuvpn.org，2026-12-05，待官方核验）。实际售价与优惠码折扣请以点击「官网 ↗」后的实时结算页面为准。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const brandSel = document.getElementById('pf-brand') as HTMLSelectElement | null;
+  const routeSel = document.getElementById('pf-route') as HTMLSelectElement | null;
+  const cycleSel = document.getElementById('pf-cycle') as HTMLSelectElement | null;
+  const kwInput = document.getElementById('pf-keyword') as HTMLInputElement | null;
+  const resetBtn = document.getElementById('pf-reset-btn');
+  const countEl = document.getElementById('plans-match-count');
+  const rows = Array.from(document.querySelectorAll('[data-plan-row]')) as HTMLTableRowElement[];
+
+  // Support ?brand=slug URL query
+  const params = new URLSearchParams(window.location.search);
+  const initBrand = params.get('brand');
+  if (initBrand && brandSel) {
+    brandSel.value = initBrand;
+  }
+
+  function filterPlans() {
+    const bVal = brandSel?.value || 'ALL';
+    const rVal = routeSel?.value || 'ALL';
+    const cVal = cycleSel?.value || 'ALL';
+    const q = (kwInput?.value || '').trim().toLowerCase();
+
+    let visible = 0;
+    rows.forEach((tr) => {
+      const mBrand = bVal === 'ALL' || tr.dataset.brand === bVal;
+      const mRoute = rVal === 'ALL' || tr.dataset.route === rVal;
+      const mCycle =
+        cVal === 'ALL' ||
+        (cVal === 'monthly' && tr.dataset.monthly === '1') ||
+        (cVal === 'yearly' && tr.dataset.yearly === '1') ||
+        (cVal === 'oneTime' && tr.dataset.onetime === '1');
+      const mKw = !q || (tr.dataset.text || '').includes(q);
+
+      const show = mBrand && mRoute && mCycle && mKw;
+      tr.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    if (countEl) {
+      countEl.textContent = `当前匹配 ${visible} / ${rows.length} 条公开套餐记录`;
+    }
+  }
+
+  brandSel?.addEventListener('change', filterPlans);
+  routeSel?.addEventListener('change', filterPlans);
+  cycleSel?.addEventListener('change', filterPlans);
+  kwInput?.addEventListener('input', filterPlans);
+  resetBtn?.addEventListener('click', () => {
+    if (brandSel) brandSel.value = 'ALL';
+    if (routeSel) routeSel.value = 'ALL';
+    if (cycleSel) cycleSel.value = 'ALL';
+    if (kwInput) kwInput.value = '';
+    filterPlans();
+  });
+
+  filterPlans();
+</script>
+
+<style>
+  .plans-head { padding-top: 1.75rem; }
+  .plans-head__panel { padding: clamp(1.5rem, 3vw, 2.5rem); }
+  .plans-head__panel h1 { margin: 0.75rem 0 0.65rem; font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+  .plans-head__desc { margin: 0; color: var(--color-text-secondary); max-width: 68ch; }
+  .plans-filters {
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1rem;
+  }
+  .pf-item label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.4rem; }
+  .plans-count { font-size: 0.85rem; margin-bottom: 0.85rem; }
+  .plans-table { min-width: 960px; }
+  .plans-table th { white-space: nowrap; }
+  .plan-brand-cell { display: flex; align-items: center; gap: 0.65rem; }
+  .plan-brand-cell small { display: block; font-size: 0.72rem; color: var(--color-text-secondary); }
+</style>

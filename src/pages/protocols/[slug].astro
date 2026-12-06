@@ -11,12 +11,37 @@ export function getStaticPaths() {
 }
 
 const { protocol } = Astro.props;
+const site = 'https://jichangssr.vip';
+const url = `${site}/protocols/${protocol.slug}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '知识库', item: `${site}/articles/` },
+      { '@type': 'ListItem', position: 3, name: protocol.name, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: protocol.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
 
 <BaseLayout
-  title={`${protocol.name} 协议技术档案`}
+  title={`${protocol.name} 协议技术解析`}
   description={protocol.summary}
   ogType="article"
+  bodyClass="bg-knowledge"
+  jsonLd={jsonLd}
 >
   <ProtocolLayout protocol={protocol} />
 </BaseLayout>

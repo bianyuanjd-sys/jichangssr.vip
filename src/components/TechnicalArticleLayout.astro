@@ -1,6 +1,10 @@
 ---
 import type { ArticleRecord } from '../data/archiveData';
+import EditorialVisual from './EditorialVisual.astro';
+import TechnicalDiagram from './TechnicalDiagram.astro';
 import TableOfContents from './TableOfContents.astro';
+import Sidebar from './Sidebar.astro';
+import { getFaqsForArticleUrl } from '../data/faq/index';
 
 export interface Props {
   article: ArticleRecord;
@@ -11,245 +15,337 @@ const tocItems = article.sections.map((s, idx) => ({
   id: s.id,
   label: s.title.replace(/^\d+\s*\/\s*/, ''),
   code: String(idx + 1).padStart(2, '0'),
+  level: 2 as const,
 }));
+
+const relatedFaqs = getFaqsForArticleUrl(`/articles/${article.slug}/`).slice(0, 5);
+const coverKind = article.slug.includes('routing') ? 'routing' : 'protocol';
 ---
 
-<article class="pub-article">
-  <!-- Technical Publication Header -->
-  <header class="pub-head archive-band">
-    <div class="archive-container pub-head__inner">
-      <div class="pub-head__meta font-mono">
-        <span class="tag tag--yellow">{article.code}</span>
-        <span class="tag tag--dark">{article.category}</span>
-        <span>UPDATED: {article.updatedAt}</span>
-        <span>{article.readTime}</span>
+<article class="scenic-article">
+  <header class="scenic-article-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel scenic-article-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/knowledge/">知识库</a>
+          <span>/</span>
+          <span aria-current="page">{article.category}</span>
+        </nav>
+
+        <div class="scenic-article-head__grid">
+          <div>
+            <div class="scenic-article-head__meta">
+              <span class="badge-scenic badge-category">{article.category}</span>
+              <span class="badge-scenic badge-updated">更新：{article.updatedAt}</span>
+              <span class="text-secondary">作者：{article.author}</span>
+              <span class="text-secondary">{article.readTime}</span>
+            </div>
+            <h1 class="scenic-article-head__title font-serif">{article.title}</h1>
+            <p class="scenic-article-head__summary">{article.subtitle}</p>
+          </div>
+
+          <div>
+            <EditorialVisual
+              kind={coverKind}
+              alt={`${article.title} 封面示意图`}
+              caption="示意图：本文核心网络架构可视化参考"
+            />
+          </div>
+        </div>
       </div>
-      <h1 class="pub-head__title">{article.title}</h1>
-      <p class="pub-head__subtitle">{article.subtitle}</p>
     </div>
   </header>
 
-  <!-- 3-Column Publication Grid: Left TOC | Center Prose | Right Entities & Links -->
-  <div class="archive-container pub-grid">
-    <div class="pub-col-left">
-      <TableOfContents items={tocItems} title="CHAPTERS // 目录" />
-    </div>
+  <!-- 移动端折叠目录 -->
+  <div class="scenic-container scenic-mobile-toc-wrap">
+    <TableOfContents items={tocItems} title="文章目录（点击展开 / 收起）" />
+  </div>
 
-    <div class="pub-col-center">
-      {article.sections.map((sec) => (
-        <section id={sec.id} class="pub-section">
-          <h2 class="pub-section__title">{sec.title}</h2>
-          {sec.body.map((para) => (
-            <p class="pub-section__para">{para}</p>
-          ))}
-          {sec.callout && (
-            <aside class="pub-callout">
-              <span class="font-mono pub-callout__tag">ARCHIVE NOTE</span>
-              <p>{sec.callout}</p>
-            </aside>
-          )}
-        </section>
-      ))}
-    </div>
+  <!-- 左右双栏：左边 820px 正文 + 右边 300px 固定目录与辅助信息 -->
+  <div class="scenic-container scenic-page-grid">
+    <div class="scenic-main-col scenic-article-body">
+      <div class="scenic-glass-panel scenic-article-prose">
+        {article.sections.map((sec, idx) => (
+          <section id={sec.id} class="scenic-article-sec">
+            <h2 class="font-serif">{sec.title}</h2>
+            {sec.body.map((para) => (
+              <p>{para}</p>
+            ))}
+            {sec.callout && (
+              <aside class="scenic-callout">
+                <strong>重点说明</strong>
+                <p>{sec.callout}</p>
+              </aside>
+            )}
+            {idx === 0 && article.slug.includes('routing') && (
+              <div style="margin-top: 1.5rem;">
+                <TechnicalDiagram variant="routing-map" />
+              </div>
+            )}
+          </section>
+        ))}
 
-    <aside class="pub-col-right">
-      <div class="pub-panel">
-        <div class="pub-panel__head font-mono">ENTITIES // 关键技术参数</div>
-        <dl class="pub-entities">
-          {article.entities.map((e) => (
-            <div class="pub-entity">
-              <dt class="font-mono">{e.label}</dt>
-              <dd>{e.value}</dd>
+        {relatedFaqs.length > 0 && (
+          <section class="scenic-article-faq" aria-label="相关常见问题">
+            <div class="scenic-article-faq__head">
+              <h2 class="font-serif" style="margin: 0; font-size: 1.3rem;">相关常见问题（FAQ）</h2>
+              <a href="/faq/" class="btn-scenic btn-text">查看全部 80 条 FAQ →</a>
             </div>
-          ))}
-        </dl>
-      </div>
+            <div class="scenic-article-faq__list">
+              {relatedFaqs.map((faq) => (
+                <details class="scenic-article-faq__item">
+                  <summary>
+                    <span class="font-mono scenic-faq-badge">Q{String(faq.number).padStart(2, '0')}</span>
+                    <span>{faq.question}</span>
+                  </summary>
+                  <div class="scenic-article-faq__body">
+                    <p><strong>{faq.shortAnswer}</strong></p>
+                    <a href={`/faq/#${faq.id}`}>在 FAQ 中心查看完整解答 →</a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
-      <div class="pub-panel">
-        <div class="pub-panel__head font-mono">FURTHER READING // 延伸档案</div>
-        <ul class="pub-links">
-          {article.relatedLinks.map((link) => (
-            <li>
-              <a href={link.href}>
+        <!-- 文章总结与结尾 -->
+        <section class="scenic-article-summary">
+          <h2 class="font-serif">文章总结与延伸阅读</h2>
+          <p>
+            理解跨境路由与加密协议的分层原理，有助于在不同宽带环境与使用场景下做出更合理的节点与客户端配置选择。
+          </p>
+          <div class="scenic-article-foot-links">
+            {article.relatedLinks.map((link) => (
+              <a href={link.href} class="scenic-card scenic-related-link">
                 <span>{link.label}</span>
-                <span class="font-mono">→</span>
+                <span>→</span>
               </a>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+          <div class="scenic-callout" style="margin-top: 1.25rem;">
+            <strong>编辑方法与资料来源声明（GEO / AEO 透明标注）</strong>
+            <p style="margin: 0.35rem 0 0; font-size: 0.86rem; line-height: 1.7;">
+              作者：{article.author} · 最近核验更新：{article.updatedAt}。本文结论基于网络工程原理与第三方公开品牌资料综合整理，商业合作展示顺序与客观评价清晰分离；未完成独立实测的字段均明确标注，不构成虚假亲测背书。
+            </p>
+          </div>
+          <div class="scenic-article-foot-meta">
+            <span>内容更新：{article.updatedAt}</span>
+            <span>·</span>
+            <a href="/knowledge/">返回机场知识库</a>
+            <span>·</span>
+            <a href="/faq/">常见问题 FAQ 中心</a>
+            <span>·</span>
+            <a href="/plans/">查看套餐价格中心</a>
+            <span>·</span>
+            <a href="/contact/">内容勘误与反馈：editorial@jichangssr.vip</a>
+            <button type="button" class="btn-scenic btn-outline" data-scroll-top style="margin-left: auto; height: 32px; padding: 0 0.8rem; font-size: 0.78rem;">
+              返回顶部 ↑
+            </button>
+          </div>
+        </section>
       </div>
-    </aside>
+    </div>
+
+    <div class="scenic-sidebar-col">
+      <Sidebar mode="article" tocItems={tocItems} tocTitle="文章目录" />
+    </div>
   </div>
 </article>
 
 <style>
-  .pub-head {
-    padding-block: 2.5rem 2.75rem;
-    background-color: var(--bg-surface);
+  .scenic-article-head {
+    padding-top: 1.75rem;
   }
 
-  .pub-head__inner {
-    max-width: 960px;
+  .scenic-article-head__panel {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
   }
 
-  .pub-head__meta {
+  .scenic-article-head__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .scenic-article-head__grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .scenic-article-head__meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    margin-bottom: 1.25rem;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    margin-bottom: 1rem;
   }
 
-  .pub-head__title {
+  .scenic-article-head__title {
     margin: 0 0 0.85rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.85rem, 3.6vw, 2.85rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    line-height: 1.24;
   }
 
-  .pub-head__subtitle {
+  .scenic-article-head__summary {
     margin: 0;
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    max-width: 62ch;
+    font-size: 1.04rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
   }
 
-  .pub-grid {
+  .scenic-article-prose {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .scenic-article-sec h2 {
+    margin: 0 0 1rem;
+    font-size: 1.42rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .scenic-article-sec p {
+    margin: 0 0 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+
+  .scenic-article-sec .scenic-callout p {
+    margin: 0.35rem 0 0;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .scenic-article-summary {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .scenic-article-summary h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+  }
+
+  .scenic-article-foot-links {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2.25rem;
-    padding-block: 2.5rem 4.5rem;
+    gap: 0.85rem;
+    margin-top: 1rem;
   }
 
-  @media (min-width: 1100px) {
-    .pub-grid {
-      grid-template-columns: 240px minmax(0, 68ch) 270px;
-      justify-content: space-between;
-      align-items: start;
-    }
-
-    .pub-col-left,
-    .pub-col-right {
-      position: sticky;
-      top: calc(var(--header-height) + 1.5rem);
+  @media (min-width: 640px) {
+    .scenic-article-foot-links {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  .pub-col-center {
+  .scenic-related-link {
     display: flex;
-    flex-direction: column;
-    gap: 2.75rem;
-    min-width: 0;
-  }
-
-  .pub-section__title {
-    margin: 0 0 1rem;
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--border-strong);
-  }
-
-  .pub-section__para {
-    margin: 0 0 1.1rem;
-    font-size: var(--text-md);
-    line-height: 1.8;
-  }
-
-  .pub-callout {
-    margin-top: 1.25rem;
-    padding: 1rem 1.2rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    border-left: 5px solid var(--accent-yellow);
-    box-shadow: var(--shadow-hard);
-  }
-
-  .pub-callout__tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    background-color: var(--bg-dark);
-    color: var(--accent-yellow);
-    padding: 0.12rem 0.45rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .pub-callout p {
-    margin: 0;
-    font-size: 0.94rem;
-    line-height: 1.65;
-  }
-
-  .pub-col-right {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .pub-panel {
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .pub-panel__head {
-    padding: 0.65rem 0.9rem;
-    background-color: var(--bg-dark);
-    color: var(--accent-yellow);
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-
-  .pub-entities {
-    margin: 0;
-    padding: 0;
-  }
-
-  .pub-entity {
-    padding: 0.75rem 0.9rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .pub-entity:last-child {
-    border-bottom: none;
-  }
-
-  .pub-entity dt {
-    font-size: 0.68rem;
-    color: var(--text-secondary);
-  }
-
-  .pub-entity dd {
-    margin: 0.2rem 0 0;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.1rem;
     font-size: 0.9rem;
     font-weight: 600;
   }
 
-  .pub-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .scenic-article-foot-meta {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
   }
 
-  .pub-links a {
+  .scenic-article-foot-meta a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .scenic-mobile-toc-wrap {
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 1080px) {
+    .scenic-mobile-toc-wrap {
+      display: none;
+    }
+  }
+
+  .scenic-article-faq {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .scenic-article-faq__head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 0.9rem;
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.86rem;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .scenic-article-faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .scenic-article-faq__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface-solid);
+    overflow: hidden;
+  }
+
+  .scenic-article-faq__item summary {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
     font-weight: 600;
+    font-size: 0.94rem;
+    cursor: pointer;
+    list-style: none;
   }
 
-  .pub-links li:last-child a {
-    border-bottom: none;
+  .scenic-article-faq__item summary::-webkit-details-marker {
+    display: none;
   }
 
-  .pub-links a:hover {
-    background-color: var(--accent-yellow);
+  .scenic-faq-badge {
+    font-size: 0.72rem;
+    padding: 0.14rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    flex-shrink: 0;
+  }
+
+  .scenic-article-faq__body {
+    padding: 0.75rem 1rem 0.95rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-soft);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .scenic-article-faq__body p {
+    margin: 0 0 0.45rem;
+  }
+
+  .scenic-article-faq__body a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
   }
 </style>

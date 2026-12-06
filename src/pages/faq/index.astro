@@ -1,0 +1,858 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { faqCategories } from '../../data/faq/types';
+import { allFaqs, getFaqsByCategory } from '../../data/faq/index';
+import { getFeaturedKnowledgeArticles } from '../../data/knowledge/index';
+import { brands } from '../../data/archiveData';
+
+const site = 'https://jichangssr.vip';
+const url = `${site}/faq/`;
+
+const seoTitle = '机场常见问题大全 - 机场选择、套餐购买、SSR订阅与客户端教程 | 机场SSR';
+const metaDescription =
+  '整理机场选择、套餐购买、机场订阅、SSR、Clash、Shadowrocket、代理协议、线路知识及常见故障问题，为用户提供清晰的机场使用和问题解决指南。';
+
+const popularFaqs = allFaqs.filter((f) => f.popular).slice(0, 8);
+const latestFaqs = allFaqs.filter((f) => f.isNew).slice(0, 6);
+const featuredArticles = getFeaturedKnowledgeArticles().slice(0, 6);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '常见问题 FAQ', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '机场常见问题 FAQ',
+    description: metaDescription,
+    url,
+    numberOfItems: allFaqs.length,
+  },
+];
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={metaDescription}
+  canonical={url}
+  bodyClass="bg-knowledge"
+  jsonLd={jsonLd}
+>
+  <header class="faq-hero">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel faq-hero__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <span aria-current="page">常见问题 FAQ</span>
+        </nav>
+
+        <div class="faq-hero__badges">
+          <span class="badge-scenic badge-category">独立问答中心</span>
+          <span class="badge-scenic badge-updated">共收录 {allFaqs.length} 个独立问题 · 8 大主题分类</span>
+        </div>
+
+        <h1 class="faq-hero__title font-serif">
+          机场常见问题 FAQ：机场选择、套餐购买、订阅配置与故障排查
+        </h1>
+
+        <p class="faq-hero__desc">
+          聚焦用户在实际挑选机场、核对套餐倍率、导入 SSR/Clash/Shadowrocket 订阅、理解专线协议以及排查连接故障时最常遇到的 {allFaqs.length} 个问题。每条问答先给直接结论，再说明底层原因与注意事项，并双向关联至完整知识库长文。
+        </p>
+
+        <!-- 问题搜索框 -->
+        <div class="faq-search-box" role="search" aria-label="FAQ 关键词搜索">
+          <div class="faq-search-box__row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="faq-search-input"
+              class="faq-search-box__input"
+              placeholder="输入关键词即时筛选问题：例如「订阅」「倍率」「Clash」「Shadowrocket」「IEPL」「DNS」「超时」..."
+              autocomplete="off"
+            />
+            <button type="button" id="faq-search-clear" class="faq-clear-btn" hidden>清空</button>
+          </div>
+          <div class="faq-search-hints">
+            <span>高频搜索词：</span>
+            <button type="button" class="faq-hint-chip" data-faq-hint="订阅">订阅</button>
+            <button type="button" class="faq-hint-chip" data-faq-hint="倍率">倍率</button>
+            <button type="button" class="faq-hint-chip" data-faq-hint="Clash">Clash</button>
+            <button type="button" class="faq-hint-chip" data-faq-hint="Shadowrocket">Shadowrocket</button>
+            <button type="button" class="faq-hint-chip" data-faq-hint="专线">专线</button>
+            <button type="button" class="faq-hint-chip" data-faq-hint="超时">超时</button>
+            <button type="button" class="faq-hint-chip" data-faq-hint="年付">年付</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="scenic-container faq-main">
+    <!-- 热门问题 + 最新问题 快捷入口 -->
+    <section class="faq-quick-grid" aria-label="热门与最新问题">
+      <div class="scenic-glass-panel faq-quick-card">
+        <div class="faq-quick-card__head">
+          <span class="badge-scenic badge-hot">高频检索</span>
+          <h2 class="font-serif">热门问题速览</h2>
+        </div>
+        <ul class="faq-quick-list">
+          {popularFaqs.map((f) => (
+            <li>
+              <a href={`#${f.id}`} data-jump-faq={f.id}>
+                <span class="font-mono faq-q-tag">Q{String(f.number).padStart(2, '0')}</span>
+                <span>{f.question}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="scenic-glass-panel faq-quick-card">
+        <div class="faq-quick-card__head">
+          <span class="badge-scenic badge-updated">近期补充</span>
+          <h2 class="font-serif">最新更新问题</h2>
+        </div>
+        <ul class="faq-quick-list">
+          {latestFaqs.map((f) => (
+            <li>
+              <a href={`#${f.id}`} data-jump-faq={f.id}>
+                <span class="font-mono faq-q-tag">{f.updatedAt.slice(5)}</span>
+                <span>{f.question}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 分类导航筛选栏 -->
+    <section class="faq-filter-section" aria-label="FAQ 分类筛选">
+      <div class="faq-filter-bar" role="tablist" aria-label="按分类筛选常见问题">
+        <button type="button" class="faq-cat-tab is-active" data-faq-cat="all" role="tab" aria-selected="true">
+          全部问题 <span class="faq-cat-count">{allFaqs.length}</span>
+        </button>
+        {faqCategories.map((cat) => (
+          <button type="button" class="faq-cat-tab" data-faq-cat={cat.slug} role="tab" aria-selected="false">
+            {cat.shortName} <span class="faq-cat-count">{getFaqsByCategory(cat.slug).length}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="faq-status-bar">
+        <span id="faq-match-status">当前显示全部 {allFaqs.length} 个常见问题</span>
+        <div class="faq-bulk-actions">
+          <button type="button" id="faq-expand-all" class="btn-scenic btn-text">展开当前全部</button>
+          <button type="button" id="faq-collapse-all" class="btn-scenic btn-text">收起全部</button>
+        </div>
+      </div>
+
+      <div id="faq-empty-state" class="scenic-glass-panel faq-empty" hidden>
+        <p>未找到匹配的常见问题，请尝试更简短的关键词（如“订阅”“倍率”“DNS”），或直接前往 <a href="/knowledge/">机场知识库</a> 查阅完整教程。</p>
+      </div>
+
+      <!-- 按分类分组渲染全部 80 条可折叠问答 -->
+      <div id="faq-groups-container" class="faq-groups">
+        {faqCategories.map((cat) => {
+          const items = getFaqsByCategory(cat.slug);
+          return (
+            <div class="faq-group" data-faq-group={cat.slug}>
+              <div class="faq-group__head">
+                <div>
+                  <span class="badge-scenic badge-category font-mono">{cat.code}</span>
+                  <h2 class="font-serif">{cat.name}（{items.length} 问）</h2>
+                  <p>{cat.description}</p>
+                </div>
+              </div>
+
+              <div class="faq-accordion-list">
+                {items.map((item) => {
+                  const searchText = [
+                    item.question,
+                    item.shortAnswer,
+                    ...item.details,
+                    ...(item.steps || []),
+                    item.pitfall || '',
+                    ...item.keywords,
+                    item.categoryName,
+                  ]
+                    .join(' ')
+                    .toLowerCase();
+
+                  return (
+                    <details
+                      id={item.id}
+                      class="faq-item"
+                      data-faq-item
+                      data-faq-category={item.categorySlug}
+                      data-faq-search={searchText}
+                    >
+                      <summary class="faq-item__summary">
+                        <span class="faq-item__num font-mono">Q{String(item.number).padStart(2, '0')}</span>
+                        <span class="faq-item__question">{item.question}</span>
+                        <span class="faq-item__chevron" aria-hidden="true">+</span>
+                      </summary>
+
+                      <div class="faq-item__content">
+                        <p class="faq-item__direct">
+                          <strong>直接结论：</strong>
+                          {item.shortAnswer}
+                        </p>
+
+                        {item.details.map((p) => (
+                          <p class="faq-item__para">{p}</p>
+                        ))}
+
+                        {item.steps && item.steps.length > 0 && (
+                          <ol class="faq-item__steps">
+                            {item.steps.map((st) => (
+                              <li>{st}</li>
+                            ))}
+                          </ol>
+                        )}
+
+                        {item.pitfall && (
+                          <div class="faq-item__pitfall">
+                            <strong>常见误区提醒：</strong>
+                            <span>{item.pitfall}</span>
+                          </div>
+                        )}
+
+                        <div class="faq-item__footer">
+                          <div class="faq-item__links">
+                            <a href={item.relatedArticleUrl} class="faq-item__art-link">
+                              完整教程：{item.relatedArticleTitle} →
+                            </a>
+                            {item.secondaryArticleUrl && item.secondaryArticleTitle && (
+                              <a href={item.secondaryArticleUrl} class="faq-item__art-link faq-item__art-link--sub">
+                                延伸阅读：{item.secondaryArticleTitle} →
+                              </a>
+                            )}
+                            {item.relatedBrandSlug && item.relatedBrandName && (
+                              <a href={`/airports/${item.relatedBrandSlug}/`} class="faq-item__art-link faq-item__art-link--brand">
+                                品牌档案：{item.relatedBrandName} →
+                              </a>
+                            )}
+                          </div>
+                          <span class="faq-item__updated">核验更新：{item.updatedAt}</span>
+                        </div>
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 相关知识库文章 -->
+    <section class="scenic-glass-panel faq-bottom-panel">
+      <div class="faq-bottom-panel__head">
+        <h2 class="font-serif">相关知识库深度教程</h2>
+        <a href="/knowledge/" class="btn-scenic btn-outline">进入知识库首页（60 篇）→</a>
+      </div>
+      <div class="faq-related-grid">
+        {featuredArticles.map((art) => (
+          <a href={art.url} class="scenic-card faq-related-card">
+            <span class="badge-scenic badge-category">{art.categoryName}</span>
+            <strong>{art.title}</strong>
+            <small>{art.subtitle}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 相关品牌评测 -->
+    <section class="scenic-glass-panel faq-bottom-panel">
+      <div class="faq-bottom-panel__head">
+        <h2 class="font-serif">相关机场品牌评测档案</h2>
+        <a href="/airports/" class="btn-scenic btn-text">查看全部 12 家品牌 →</a>
+      </div>
+      <div class="faq-brand-strip">
+        {brands.slice(0, 6).map((b) => (
+          <a href={`/airports/${b.slug}/`} class="scenic-card faq-brand-chip">
+            <strong>{b.name}</strong>
+            <span>{b.monthlyPrice} · {b.category}</span>
+          </a>
+        ))}
+      </div>
+      <div class="faq-top-wrap">
+        <button type="button" class="btn-scenic btn-outline" data-scroll-top>
+          返回顶部 ↑
+        </button>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('faq-search-input') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('faq-search-clear') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('faq-match-status');
+  const emptyEl = document.getElementById('faq-empty-state');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-cat]'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-group]'));
+  const items = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-faq-item]'));
+
+  let activeCat = 'all';
+
+  function applyFaqFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    if (clearBtn) clearBtn.hidden = !q;
+
+    let visibleCount = 0;
+
+    groups.forEach((group) => {
+      const groupSlug = group.getAttribute('data-faq-group');
+      const groupItems = Array.from(group.querySelectorAll<HTMLDetailsElement>('[data-faq-item]'));
+      let groupVisible = 0;
+
+      groupItems.forEach((item) => {
+        const catMatch = activeCat === 'all' || groupSlug === activeCat;
+        const text = item.getAttribute('data-faq-search') || '';
+        const textMatch = !q || text.includes(q);
+        const show = catMatch && textMatch;
+        item.hidden = !show;
+        if (show) {
+          groupVisible++;
+          visibleCount++;
+          if (q) item.open = true;
+        }
+      });
+
+      group.hidden = groupVisible === 0;
+    });
+
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    if (statusEl) {
+      if (q) {
+        statusEl.textContent = `关键词「${searchInput?.value.trim()}」匹配到 ${visibleCount} 个相关问题`;
+      } else if (activeCat === 'all') {
+        statusEl.textContent = `当前显示全部 ${visibleCount} 个常见问题`;
+      } else {
+        const activeTab = tabs.find((t) => t.getAttribute('data-faq-cat') === activeCat);
+        statusEl.textContent = `当前分类显示 ${visibleCount} 个问题（${activeTab?.textContent?.trim() || activeCat}）`;
+      }
+    }
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeCat = tab.getAttribute('data-faq-cat') || 'all';
+      tabs.forEach((t) => {
+        const isAct = t === tab;
+        t.classList.toggle('is-active', isAct);
+        t.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      applyFaqFilter();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFaqFilter);
+
+  clearBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    applyFaqFilter();
+    searchInput?.focus();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-faq-hint]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kw = btn.getAttribute('data-faq-hint') || '';
+      if (searchInput) searchInput.value = kw;
+      activeCat = 'all';
+      tabs.forEach((t) => {
+        const isAct = t.getAttribute('data-faq-cat') === 'all';
+        t.classList.toggle('is-active', isAct);
+        t.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      applyFaqFilter();
+    });
+  });
+
+  document.getElementById('faq-expand-all')?.addEventListener('click', () => {
+    items.forEach((el) => {
+      if (!el.hidden) el.open = true;
+    });
+  });
+
+  document.getElementById('faq-collapse-all')?.addEventListener('click', () => {
+    items.forEach((el) => {
+      el.open = false;
+    });
+  });
+
+  function openHashTarget() {
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    const target = document.getElementById(hash) as HTMLDetailsElement | null;
+    if (target && target.matches('[data-faq-item]')) {
+      activeCat = 'all';
+      if (searchInput) searchInput.value = '';
+      applyFaqFilter();
+      target.open = true;
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+    }
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-jump-faq]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const id = a.getAttribute('data-jump-faq');
+      if (!id) return;
+      const target = document.getElementById(id) as HTMLDetailsElement | null;
+      if (target) target.open = true;
+    });
+  });
+
+  window.addEventListener('hashchange', openHashTarget);
+  openHashTarget();
+</script>
+
+<style>
+  .faq-hero {
+    padding-top: 1.75rem;
+  }
+
+  .faq-hero__panel {
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  }
+
+  .faq-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .faq-hero__title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+    line-height: 1.25;
+  }
+
+  .faq-hero__desc {
+    margin: 0 0 1.45rem;
+    max-width: 72ch;
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: var(--color-text-secondary);
+  }
+
+  .faq-search-box {
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-medium);
+    padding: 0.9rem 1.05rem;
+  }
+
+  .faq-search-box__row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .faq-search-box__input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 0.96rem;
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  .faq-clear-btn {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .faq-search-hints {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+
+  .faq-hint-chip {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-soft);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-pill);
+    padding: 0.18rem 0.62rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .faq-hint-chip:hover {
+    background: var(--color-primary-light);
+  }
+
+  .faq-main {
+    padding-block: 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .faq-quick-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 900px) {
+    .faq-quick-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .faq-quick-card {
+    padding: 1.35rem;
+  }
+
+  .faq-quick-card__head {
+    margin-bottom: 0.85rem;
+  }
+
+  .faq-quick-card__head h2 {
+    margin: 0.4rem 0 0;
+    font-size: 1.2rem;
+  }
+
+  .faq-quick-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .faq-quick-list li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq-quick-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.35rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+
+  .faq-quick-list a:hover {
+    color: var(--color-primary-dark);
+  }
+
+  .faq-q-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.14rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    flex-shrink: 0;
+  }
+
+  .faq-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .faq-cat-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-solid);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-scenic);
+  }
+
+  .faq-cat-tab:hover {
+    border-color: var(--color-primary);
+    color: var(--color-text);
+  }
+
+  .faq-cat-tab.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .faq-cat-count {
+    font-size: 0.74rem;
+    padding: 0.08rem 0.42rem;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .faq-cat-tab.is-active .faq-cat-count {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .faq-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+  }
+
+  .faq-bulk-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .faq-empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--color-text-secondary);
+  }
+
+  .faq-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .faq-group__head {
+    margin-bottom: 1rem;
+  }
+
+  .faq-group__head h2 {
+    margin: 0.45rem 0 0.3rem;
+    font-size: 1.38rem;
+  }
+
+  .faq-group__head p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+  }
+
+  .faq-accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background: var(--color-surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .faq-item[open] {
+    border-color: var(--color-primary);
+  }
+
+  .faq-item__summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--color-text);
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__num {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.18rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+  }
+
+  .faq-item__chevron {
+    font-size: 1.15rem;
+    color: var(--color-primary);
+    transition: transform 180ms ease;
+  }
+
+  .faq-item[open] .faq-item__chevron {
+    transform: rotate(45deg);
+  }
+
+  .faq-item__content {
+    padding: 1.1rem 1.25rem 1.2rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-solid);
+  }
+
+  .faq-item__direct {
+    margin: 0 0 0.75rem;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--color-text);
+  }
+
+  .faq-item__para {
+    margin: 0 0 0.7rem;
+    font-size: 0.92rem;
+    line-height: 1.78;
+    color: var(--color-text-secondary);
+  }
+
+  .faq-item__steps {
+    margin: 0.75rem 0 0.85rem;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--color-text);
+  }
+
+  .faq-item__pitfall {
+    margin: 0.85rem 0;
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--radius-small);
+    background: var(--color-accent-soft);
+    border-left: 3px solid var(--color-accent);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--color-text);
+  }
+
+  .faq-item__footer {
+    margin-top: 0.95rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .faq-item__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .faq-item__art-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .faq-item__art-link--brand {
+    color: var(--color-text);
+  }
+
+  .faq-item__updated {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+  }
+
+  .faq-bottom-panel {
+    padding: clamp(1.35rem, 3vw, 2rem);
+  }
+
+  .faq-bottom-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .faq-bottom-panel__head h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .faq-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .faq-related-card {
+    padding: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .faq-related-card strong {
+    font-size: 0.96rem;
+    line-height: 1.42;
+  }
+
+  .faq-related-card small {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .faq-brand-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .faq-brand-chip {
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .faq-brand-chip span {
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+  }
+
+  .faq-top-wrap {
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+</style>

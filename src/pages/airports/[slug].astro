@@ -1,22 +1,56 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrandRecord from '../../components/BrandRecord.astro';
-import { brands } from '../../data/archiveData';
+import { unifiedBrands } from '../../data/brands/index';
 
 export function getStaticPaths() {
-  return brands.map((brand) => ({
+  return unifiedBrands.map((brand) => ({
     params: { slug: brand.slug },
     props: { brand },
   }));
 }
 
 const { brand } = Astro.props;
+const site = 'https://jichangssr.vip';
+const url = `${site}/airports/${brand.slug}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '机场品牌数据库', item: `${site}/airports/` },
+      { '@type': 'ListItem', position: 3, name: `${brand.name}评测`, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${brand.name}（${brand.englishName}）深度评测：${brand.category}、套餐价格与优惠码`,
+    description: brand.brandDescription,
+    dateModified: brand.lastVerified,
+    author: { '@type': 'Organization', name: '机场SSR' },
+    mainEntityOfPage: url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: brand.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
 
 <BaseLayout
-  title={`${brand.name} (${brand.englishName}) 评测档案`}
-  description={brand.summary}
+  title={`${brand.name}（${brand.englishName}）评测 - 套餐价格、${brand.category}与优惠码`}
+  description={`${brand.name}（${brand.englishName}）独立深度评测：${brand.monthlyPrice}，${brand.routeTypes}，支持 ${brand.protocolSupport.join('/')}，含套餐对比与官方入口。`}
   ogType="article"
+  bodyClass="bg-lake"
+  jsonLd={jsonLd}
 >
   <BrandRecord brand={brand} />
 </BaseLayout>

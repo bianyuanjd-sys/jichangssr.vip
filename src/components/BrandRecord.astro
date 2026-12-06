@@ -1,498 +1,308 @@
 ---
-import type { BrandRecordData } from '../data/archiveData';
-import TableOfContents from './TableOfContents.astro';
+import { unifiedBrands, type UnifiedBrand } from '../data/brands/index';
+import BrandLogo from './BrandLogo.astro';
+import TechnicalDiagram from './TechnicalDiagram.astro';
+import Sidebar from './Sidebar.astro';
 
 export interface Props {
-  brand: BrandRecordData;
+  brand: UnifiedBrand;
 }
 
 const { brand } = Astro.props;
+const relatedBrands = unifiedBrands.filter((b) => b.slug !== brand.slug).slice(0, 3);
 
 const tocItems = [
-  { id: 'overview', label: '品牌概况 / Overview', code: '01' },
-  { id: 'plans', label: '套餐与倍率 / Plans', code: '02' },
-  { id: 'nodes', label: '节点与路由 / Nodes', code: '03' },
-  { id: 'stack', label: '协议与客户端 / Stack', code: '04' },
-  { id: 'benchmarks', label: '实测记录 / Benchmarks', code: '05' },
-  { id: 'verdict', label: '优缺点与适用人群', code: '06' },
-  { id: 'faq', label: '常见问题 / FAQ', code: '07' },
+  { id: 'overview', label: '01 品牌概况' },
+  { id: 'plans', label: '02 套餐与价格分析' },
+  { id: 'routes', label: '03 线路架构分析' },
+  { id: 'protocols', label: '04 协议与客户端' },
+  { id: 'ai-streaming', label: '05 AI 与流媒体兼容' },
+  { id: 'performance', label: '06 性能与稳定性' },
+  { id: 'pros-cons', label: '07 优缺点与适用人群' },
+  { id: 'verdict', label: '08 最终评价与 FAQ' },
 ];
 ---
 
-<article class="brand-report">
-  <!-- Report Identity Header -->
-  <header class="report-head archive-band archive-band--dark">
-    <div class="archive-container">
-      <div class="report-head__crumb font-mono">
-        <a href="/">ARCHIVE</a> / <a href="/airports/">AIRPORTS</a> / <span>{brand.code}</span>
-      </div>
+<article class="scenic-brand-page">
+  <header class="scenic-brand-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel scenic-brand-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/airports/">机场品牌数据库</a>
+          <span>/</span>
+          <span aria-current="page">{brand.name}</span>
+        </nav>
 
-      <div class="report-head__main">
-        <div>
-          <div class="report-head__badges">
-            <span class="tag tag--yellow">{brand.code}</span>
-            <span class="tag tag--dark">{brand.category}</span>
-            <span class="tag tag--orange">{brand.lineStatus}</span>
+        <div class="sbh-top">
+          <div class="sbh-brand">
+            <BrandLogo src={brand.logo} name={brand.name} size="lg" />
+            <div>
+              <div class="sbh-badges">
+                <span class="badge-scenic badge-updated font-mono">{brand.code}</span>
+                <span class="badge-scenic badge-category">{brand.category}</span>
+                <span class="badge-scenic badge-recommended">官方合作入口</span>
+                <span class="badge-scenic badge-updated">{brand.verificationStatus}</span>
+              </div>
+              <h1 class="sbh-title font-serif">{brand.name}（{brand.englishName}）深度评测</h1>
+              <p class="sbh-pos">{brand.brandPositioning}</p>
+            </div>
           </div>
-          <h1 class="report-head__title">{brand.name}</h1>
-          <p class="report-head__en font-mono">{brand.englishName} · 独立技术评测档案</p>
+
+          {brand.couponCode && (
+            <div class="sbh-coupon-box">
+              <span>参考优惠码（{brand.couponDiscount}）</span>
+              <strong class="font-mono">{brand.couponCode}</strong>
+            </div>
+          )}
         </div>
 
-        <div class="report-head__meta-box font-mono">
-          <div><span>UPDATED</span><strong>{brand.updatedAt}</strong></div>
-          <div><span>STATUS</span><strong>{brand.reviewStatus}</strong></div>
-          <div><span>AVG RTT</span><strong>{brand.latencyAvg}</strong></div>
-          <div><span>PEAK</span><strong>{brand.peakSpeed}</strong></div>
+        <p class="sbh-desc">{brand.brandDescription}</p>
+
+        <div class="sbh-kpis">
+          <div><span>月付参考价</span><strong class="font-mono">{brand.monthlyPrice}</strong></div>
+          <div><span>年付参考价</span><strong class="font-mono">{brand.yearlyPrice}</strong></div>
+          <div><span>月度流量</span><strong>{brand.traffic}</strong></div>
+          <div><span>流量倍率</span><strong>{brand.trafficMultiplier}</strong></div>
+          <div><span>参考节点数</span><strong class="font-mono">{brand.nodeCount}</strong></div>
+          <div><span>最近核验</span><strong class="font-mono">{brand.lastVerified}</strong></div>
+        </div>
+
+        <div class="sbh-actions">
+          <a href={brand.promotionUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-scenic btn-primary">
+            前往 {brand.name} 官网注册 ↗
+          </a>
+          <a href={`/plans/?brand=${brand.slug}`} class="btn-scenic btn-secondary">在价格中心查看套餐</a>
+          <a href={`/compare/?a=${brand.slug}`} class="btn-scenic btn-outline">加入品牌横向对比</a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Report Body + Right Sticky TOC -->
-  <div class="archive-container report-layout">
-    <div class="report-content">
-      <section id="overview" class="report-sec">
-        <div class="report-sec__head">
-          <span class="font-mono">01 // OVERVIEW</span>
-          <h2>品牌概况与基础设施</h2>
-        </div>
-        <p class="report-lead">{brand.summary}</p>
-        {brand.overview.map((p) => (
-          <p class="report-prose">{p}</p>
-        ))}
-      </section>
-
-      <section id="plans" class="report-sec">
-        <div class="report-sec__head">
-          <span class="font-mono">02 // PLANS &amp; QUOTA</span>
-          <h2>套餐结构与流量倍率</h2>
-        </div>
-        <div class="table-scroll">
-          <table class="archive-table">
-            <thead>
-              <tr>
-                <th>套餐名称</th>
-                <th>月付基准</th>
-                <th>月度流量</th>
-                <th>节点倍率</th>
-                <th>并发设备</th>
-                <th>备注说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              {brand.plans.map((plan) => (
-                <tr>
-                  <td><strong>{plan.name}</strong></td>
-                  <td class="font-mono">{plan.priceMonthly}</td>
-                  <td class="font-mono">{plan.traffic}</td>
-                  <td class="font-mono">{plan.multiplier}</td>
-                  <td class="font-mono">{plan.devices}</td>
-                  <td>{plan.notes}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="nodes" class="report-sec">
-        <div class="report-sec__head">
-          <span class="font-mono">03 // NODE TOPOLOGY</span>
-          <h2>节点分布与线路路由</h2>
-        </div>
-        <div class="table-scroll">
-          <table class="archive-table">
-            <thead>
-              <tr>
-                <th>区域分组</th>
-                <th>传输路径</th>
-                <th>倍率</th>
-                <th>流媒体与 AI 解锁</th>
-                <th>状态</th>
-              </tr>
-            </thead>
-            <tbody>
-              {brand.nodes.map((node) => (
-                <tr>
-                  <td><strong>{node.region}</strong></td>
-                  <td class="font-mono">{node.route}</td>
-                  <td class="font-mono">{node.multiplier}</td>
-                  <td>{node.unlock}</td>
-                  <td><span class="tag tag--yellow">{node.status}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="stack" class="report-sec">
-        <div class="report-sec__head">
-          <span class="font-mono">04 // PROTOCOLS &amp; CLIENTS</span>
-          <h2>支持协议与兼容客户端</h2>
-        </div>
-        <div class="stack-split">
-          <div class="stack-panel">
-            <h3 class="font-mono">PROTOCOLS // 协议栈</h3>
-            <div class="stack-tags">
-              {brand.protocols.map((p) => (
-                <span class="tag tag--dark">{p}</span>
-              ))}
-            </div>
-          </div>
-          <div class="stack-panel">
-            <h3 class="font-mono">CLIENTS // 推荐客户端</h3>
-            <div class="stack-tags">
-              {brand.clients.map((c) => (
-                <span class="tag">{c}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="benchmarks" class="report-sec">
-        <div class="report-sec__head">
-          <span class="font-mono">05 // TELEMETRY LOGS</span>
-          <h2>实测记录（晚高峰抽样）</h2>
-        </div>
-        <div class="table-scroll">
-          <table class="archive-table">
-            <thead>
-              <tr>
-                <th>采样时间</th>
-                <th>宽带环境</th>
-                <th>测试节点</th>
-                <th>下行峰值</th>
-                <th>平均延迟</th>
-                <th>丢包率</th>
-              </tr>
-            </thead>
-            <tbody>
-              {brand.benchmarks.map((bm) => (
-                <tr>
-                  <td class="font-mono">{bm.time}</td>
-                  <td>{bm.isp}</td>
-                  <td class="font-mono">{bm.node}</td>
-                  <td class="font-mono"><strong>{bm.speed}</strong></td>
-                  <td class="font-mono">{bm.rtt}</td>
-                  <td class="font-mono">{bm.loss}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="verdict" class="report-sec">
-        <div class="report-sec__head">
-          <span class="font-mono">06 // ASSESSMENT</span>
-          <h2>优缺点与适用人群</h2>
-        </div>
-        <div class="verdict-grid">
-          <div class="verdict-box verdict-box--pro">
-            <h3>[+] 核心优势</h3>
-            <ul>
-              {brand.pros.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div class="verdict-box verdict-box--con">
-            <h3>[-] 局限与不足</h3>
-            <ul>
-              {brand.cons.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div class="audience-strip">
-          <span class="font-mono">TARGET AUDIENCE // 适用人群：</span>
-          <ul>
-            {brand.audience.map((a) => (
-              <li>{a}</li>
-            ))}
+  <div class="scenic-container scenic-page-grid">
+    <div class="scenic-main-col">
+      <div class="scenic-glass-panel scenic-brand-body">
+        <!-- 01 品牌概况 -->
+        <section id="overview" class="scenic-brand-sec">
+          <h2 class="font-serif">01 / 品牌概况与核心特色</h2>
+          <p class="scenic-prose">{brand.brandDescription}</p>
+          <ul class="scenic-list">
+            {brand.brandFeatures.map((f) => <li>{f}</li>)}
           </ul>
-        </div>
-      </section>
+          <div class="scenic-callout" style="margin-top: 1rem;">
+            <strong>核验与来源声明：</strong>
+            <p style="margin: 0.3rem 0 0; font-size: 0.88rem;">
+              状态：{brand.verificationStatus} · 最近核验：{brand.lastVerified} · 参考来源：{brand.sourceUrl}。{brand.commercialDisclosure}
+            </p>
+          </div>
+        </section>
 
-      <section id="faq" class="report-sec">
-        <div class="report-sec__head">
-          <span class="font-mono">07 // FAQ</span>
-          <h2>档案常见问题</h2>
-        </div>
-        <div class="faq-list">
-          {brand.faqs.map((f) => (
-            <div class="faq-item">
-              <h3>Q: {f.q}</h3>
-              <p>{f.a}</p>
+        <!-- 02 套餐与价格分析 -->
+        <section id="plans" class="scenic-brand-sec">
+          <h2 class="font-serif">02 / 套餐与价格分析（月付 → 季付 → 半年付 → 年付 → 一次性）</h2>
+          <div class="table-scroll">
+            <table class="scenic-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>月付</th>
+                  <th>季付</th>
+                  <th>半年付</th>
+                  <th>年付</th>
+                  <th>一次性</th>
+                  <th>流量</th>
+                  <th>倍率</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr>
+                    <td class="table-nowrap"><strong>{p.planName}</strong></td>
+                    <td class="font-mono table-nowrap"><strong>{p.monthly}</strong></td>
+                    <td class="font-mono table-nowrap">{p.quarterly}</td>
+                    <td class="font-mono table-nowrap">{p.halfYear}</td>
+                    <td class="font-mono table-nowrap"><strong>{p.yearly}</strong></td>
+                    <td class="font-mono table-nowrap"><strong>{p.oneTime}</strong></td>
+                    <td class="table-nowrap">{p.traffic}</td>
+                    <td class="table-nowrap">{p.multiplier}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="scenic-prose" style="margin-top: 0.9rem; font-size: 0.92rem;">
+            <strong>退款与优惠说明：</strong>退款政策：{brand.refundPolicy}。{brand.couponCode ? `参考优惠码 ${brand.couponCode}（${brand.couponDiscount}）。` : '当前暂无公开优惠码。'}
+          </p>
+        </section>
+
+        <!-- 03 线路架构分析 -->
+        <section id="routes" class="scenic-brand-sec">
+          <h2 class="font-serif">03 / 线路架构与节点地区分析</h2>
+          <p class="scenic-prose"><strong>线路类型：</strong>{brand.routeTypes}</p>
+          <p class="scenic-prose"><strong>节点覆盖：</strong>{brand.nodeCount} · {brand.nodeRegions}</p>
+          <div style="margin-top: 1rem;">
+            <TechnicalDiagram variant="routing-map" />
+          </div>
+        </section>
+
+        <!-- 04 协议与客户端 -->
+        <section id="protocols" class="scenic-brand-sec">
+          <h2 class="font-serif">04 / 协议支持与客户端兼容</h2>
+          <div class="scenic-pc-grid">
+            <div class="scenic-callout">
+              <strong>公开支持协议</strong>
+              <div class="scenic-tag-row" style="margin-top: 0.6rem;">
+                {brand.protocolSupport.map((p) => <span class="badge-scenic badge-category">{p}</span>)}
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
+            <div class="scenic-callout">
+              <strong>推荐兼容客户端</strong>
+              <div class="scenic-tag-row" style="margin-top: 0.6rem;">
+                {brand.clientSupport.map((c) => <a href="/clients/clash-verge-rev/" class="badge-scenic badge-updated">{c}</a>)}
+              </div>
+            </div>
+          </div>
+          <p class="scenic-prose" style="margin-top: 0.9rem;"><strong>设备数量限制：</strong>{brand.deviceLimit}</p>
+        </section>
+
+        <!-- 05 AI 与流媒体兼容 -->
+        <section id="ai-streaming" class="scenic-brand-sec">
+          <h2 class="font-serif">05 / AI 应用与流媒体解锁情况</h2>
+          <ul class="scenic-list">
+            <li><strong>AI 应用兼容：</strong>{brand.aiCompatibility}</li>
+            <li><strong>流媒体解锁：</strong>{brand.streamingCompatibility}</li>
+          </ul>
+        </section>
+
+        <!-- 06 性能与稳定性 -->
+        <section id="performance" class="scenic-brand-sec">
+          <h2 class="font-serif">06 / 性能与稳定性参考</h2>
+          <div class="table-scroll">
+            <table class="scenic-table">
+              <thead>
+                <tr>
+                  <th>评估指标</th>
+                  <th>第三方公开参考</th>
+                  <th>本站独立实测</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>平均延迟</td>
+                  <td class="font-mono">{brand.latencyRef}</td>
+                  <td>待独立实测核验</td>
+                </tr>
+                <tr>
+                  <td>可用率参考</td>
+                  <td class="font-mono">{brand.availabilityRef}</td>
+                  <td>待独立实测核验</td>
+                </tr>
+                <tr>
+                  <td>参考节点规模</td>
+                  <td class="font-mono">{brand.nodeCount}</td>
+                  <td>以官网订阅列表为准</td>
+                </tr>
+                <tr>
+                  <td>下载 / 上传 / 丢包率</td>
+                  <td>未公开逐节点完整曲线</td>
+                  <td>待独立实测核验（不编造数字）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 07 优缺点与适用人群 -->
+        <section id="pros-cons" class="scenic-brand-sec">
+          <h2 class="font-serif">07 / 优缺点分析与适用人群</h2>
+          <div class="scenic-pc-grid">
+            <div class="scenic-callout">
+              <strong>主要优势</strong>
+              <ul class="scenic-list">{brand.advantages.map((a) => <li>{a}</li>)}</ul>
+            </div>
+            <div class="scenic-callout scenic-callout--warm">
+              <strong>局限与注意事项</strong>
+              <ul class="scenic-list">{brand.disadvantages.map((d) => <li>{d}</li>)}</ul>
+            </div>
+          </div>
+          <h3 style="margin: 1.25rem 0 0.5rem; font-size: 1.02rem;">适合人群</h3>
+          <ul class="scenic-list">{brand.suitableUsers.map((u) => <li>{u}</li>)}</ul>
+          <h3 style="margin: 1.25rem 0 0.5rem; font-size: 1.02rem;">购买前风险提示</h3>
+          <ul class="scenic-list">{brand.riskNotice.map((r) => <li>{r}</li>)}</ul>
+        </section>
+
+        <!-- 08 最终评价与 FAQ -->
+        <section id="verdict" class="scenic-brand-sec">
+          <h2 class="font-serif">08 / 最终评价、常见问题与相关品牌对比</h2>
+          <blockquote class="scenic-verdict">
+            <p>{brand.editorialVerdict}</p>
+          </blockquote>
+
+          <div class="scenic-faq-list" style="margin-top: 1.25rem;">
+            {brand.faqs.map((f, idx) => (
+              <details class="scenic-card scenic-card--solid scenic-faq-box" open={idx === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+
+          <h3 style="margin: 1.75rem 0 0.85rem; font-size: 1.08rem;">相关品牌评测对比</h3>
+          <div class="scenic-related-grid">
+            {relatedBrands.map((rb) => (
+              <a href={`/airports/${rb.slug}/`} class="scenic-card scenic-card--solid scenic-related-card">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <BrandLogo src={rb.logo} name={rb.name} size="sm" />
+                  <div>
+                    <strong>{rb.name}</strong>
+                    <div style="font-size: 0.76rem; color: var(--color-text-secondary);">{rb.monthlyPrice}</div>
+                  </div>
+                </div>
+                <span>{rb.brandPositioning}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
 
-    <div class="report-sidebar">
-      <TableOfContents items={tocItems} title="REPORT INDEX" />
-      <div class="report-back">
-        <a href="/airports/" class="btn btn--ghost" style="width: 100%;">← 返回品牌总目录</a>
-      </div>
+    <div class="scenic-sidebar-col">
+      <Sidebar mode="brand" tocItems={tocItems} tocTitle="深度评测目录" />
     </div>
   </div>
 </article>
 
 <style>
-  .report-head {
-    padding-block: 2rem 2.5rem;
-  }
-
-  .report-head__crumb {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-bottom: 1.25rem;
-  }
-
-  .report-head__crumb a:hover {
-    color: var(--accent-yellow);
-  }
-
-  .report-head__main {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    align-items: end;
-  }
-
-  @media (min-width: 920px) {
-    .report-head__main {
-      grid-template-columns: 1.3fr 1fr;
-    }
-  }
-
-  .report-head__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .report-head__title {
-    margin: 0 0 0.35rem;
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 3.8vw, 3rem);
-    line-height: 1.1;
-  }
-
-  .report-head__en {
-    margin: 0;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .report-head__meta-box {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border: 1px solid var(--border-on-dark);
-  }
-
-  .report-head__meta-box div {
-    padding: 0.85rem 1rem;
-    border-right: 1px solid var(--border-on-dark);
-    border-bottom: 1px solid var(--border-on-dark);
-  }
-
-  .report-head__meta-box span {
-    display: block;
-    font-size: 0.65rem;
-    color: var(--text-muted);
-  }
-
-  .report-head__meta-box strong {
-    font-size: 0.95rem;
-    color: var(--accent-yellow);
-  }
-
-  .report-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-block: 2.5rem 4rem;
-  }
-
-  @media (min-width: 1024px) {
-    .report-layout {
-      grid-template-columns: 1fr 290px;
-      align-items: start;
-    }
-
-    .report-sidebar {
-      position: sticky;
-      top: calc(var(--header-height) + 1.5rem);
-    }
-  }
-
-  .report-content {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    min-width: 0;
-  }
-
-  .report-sec__head {
-    border-bottom: 2px solid var(--border-strong);
-    padding-bottom: 0.65rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .report-sec__head span {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--accent-orange);
-    font-weight: 700;
-  }
-
-  .report-sec__head h2 {
-    margin: 0.2rem 0 0;
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-  }
-
-  .report-lead {
-    font-size: 1.08rem;
-    font-weight: 600;
-    padding: 1rem 1.2rem;
-    background-color: var(--bg-surface);
-    border-left: 4px solid var(--accent-yellow);
-    border-top: 1px solid var(--border-strong);
-    border-right: 1px solid var(--border-strong);
-    border-bottom: 1px solid var(--border-strong);
-    margin: 0 0 1rem;
-  }
-
-  .report-prose {
-    margin: 0 0 0.9rem;
-    line-height: 1.75;
-  }
-
-  .stack-split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  @media (min-width: 680px) {
-    .stack-split {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .stack-panel {
-    padding: 1.15rem;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .stack-panel h3 {
-    margin: 0 0 0.85rem;
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-  }
-
-  .stack-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .verdict-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  @media (min-width: 720px) {
-    .verdict-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .verdict-box {
-    padding: 1.25rem;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .verdict-box--pro {
-    border-top: 4px solid var(--bg-dark);
-  }
-
-  .verdict-box--con {
-    border-top: 4px solid var(--accent-orange);
-  }
-
-  .verdict-box h3 {
-    margin: 0 0 0.85rem;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-  }
-
-  .verdict-box ul {
-    margin: 0;
-    padding-left: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.92rem;
-  }
-
-  .audience-strip {
-    margin-top: 1.25rem;
-    padding: 1rem 1.2rem;
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
-  }
-
-  .audience-strip span {
-    font-size: 0.75rem;
-    color: var(--accent-yellow);
-    font-weight: 700;
-  }
-
-  .audience-strip ul {
-    margin: 0.5rem 0 0;
-    padding-left: 1.2rem;
-    font-size: 0.92rem;
-  }
-
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
-  }
-
-  .faq-item {
-    padding: 1.1rem 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .faq-item:last-child {
-    border-bottom: none;
-  }
-
-  .faq-item h3 {
-    margin: 0 0 0.45rem;
-    font-size: 1rem;
-  }
-
-  .faq-item p {
-    margin: 0;
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-  }
-
-  .report-back {
-    margin-top: 1rem;
-  }
+  .scenic-brand-head { padding-top: 1.75rem; }
+  .scenic-brand-head__panel { padding: clamp(1.5rem, 3vw, 2.4rem); display: flex; flex-direction: column; gap: 1.15rem; }
+  .sbh-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .sbh-brand { display: flex; align-items: center; gap: 1rem; }
+  .sbh-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.45rem; }
+  .sbh-title { margin: 0 0 0.25rem; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; }
+  .sbh-pos { margin: 0; font-size: 0.9rem; color: var(--color-text-secondary); }
+  .sbh-coupon-box { padding: 0.65rem 1rem; border-radius: var(--radius-medium); background: var(--color-accent-soft); border: 1px dashed var(--color-accent); text-align: center; }
+  .sbh-coupon-box span { display: block; font-size: 0.72rem; color: #7E5E35; }
+  .sbh-coupon-box strong { font-size: 1.08rem; }
+  .sbh-desc { margin: 0; font-size: 1rem; line-height: 1.75; color: var(--color-text); }
+  .sbh-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.85rem; padding: 1rem 1.15rem; background: var(--color-surface-soft); border-radius: var(--radius-medium); }
+  .sbh-kpis span { display: block; font-size: 0.72rem; color: var(--color-text-secondary); }
+  .sbh-kpis strong { font-size: 0.9rem; }
+  .sbh-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .scenic-brand-body { padding: clamp(1.5rem, 3vw, 2.4rem); display: flex; flex-direction: column; gap: 2.5rem; }
+  .scenic-brand-sec h2 { margin: 0 0 1rem; font-size: 1.35rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-border); }
+  .scenic-prose { margin: 0 0 0.85rem; font-size: 1rem; line-height: 1.8; }
+  .scenic-tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .scenic-list { margin: 0.4rem 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; line-height: 1.75; }
+  .scenic-pc-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 680px) { .scenic-pc-grid { grid-template-columns: 1fr 1fr; } }
+  .scenic-verdict { margin: 0; padding: 1.2rem 1.45rem; background: var(--color-surface-soft); border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius-medium) var(--radius-medium) 0; }
+  .scenic-verdict p { margin: 0; font-size: 1rem; line-height: 1.8; }
+  .scenic-faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .scenic-faq-box summary { padding: 1rem 1.2rem; font-weight: 700; cursor: pointer; list-style: none; }
+  .scenic-faq-box summary::-webkit-details-marker { display: none; }
+  .scenic-faq-box p { margin: 0; padding: 0 1.2rem 1.1rem; font-size: 0.92rem; color: var(--color-text-secondary); }
+  .scenic-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
+  .scenic-related-card { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .scenic-related-card span { font-size: 0.8rem; color: var(--color-text-secondary); }
 </style>

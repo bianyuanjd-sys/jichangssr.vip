@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jichangssr.vip｜Light Scenic Editorial V1.0 本地预览导航</title>
+    <style>
+      :root {
+        --bg: #f4f5f0;
+        --surface: rgba(255, 255, 255, 0.84);
+        --surface-solid: #ffffff;
+        --surface-soft: #ebefe8;
+        --primary: #557568;
+        --primary-dark: #38594e;
+        --primary-light: #dce9e0;
+        --accent: #c4a77d;
+        --text: #28332f;
+        --text-sec: #66736c;
+        --border: rgba(74, 98, 84, 0.14);
+        --shadow: 0 8px 30px rgba(47, 65, 53, 0.06);
+        --shadow-hover: 0 14px 38px rgba(47, 65, 53, 0.11);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(rgba(244, 245, 240, 0.78), rgba(244, 245, 240, 0.94)),
+          url("./public/images/scenic/main-landscape.webp");
+        background-position: center top;
+        background-size: cover;
+        background-attachment: fixed;
+        color: var(--text);
+        line-height: 1.7;
+        padding: 2.5rem 1.25rem;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; }
+      header {
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2rem 2.25rem;
+        margin-bottom: 1.75rem;
+        box-shadow: var(--shadow);
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.78rem;
+        border-radius: 999px;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0.75rem 0 0.45rem;
+        font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+      }
+      p { margin: 0; color: var(--text-sec); font-size: 0.95rem; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.15rem;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        padding: 1.35rem 1.5rem;
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        background: var(--surface-solid);
+        box-shadow: var(--shadow-hover);
+      }
+      .card small {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.76rem;
+      }
+      .card strong {
+        font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+        font-size: 1.08rem;
+      }
+      .card span { font-size: 0.85rem; color: var(--text-sec); }
+      .note {
+        margin-top: 1.75rem;
+        padding: 1.15rem 1.4rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        font-size: 0.86rem;
+        color: var(--text-sec);
+        box-shadow: var(--shadow);
+      }
+      code {
+        background: var(--surface-soft);
+        padding: 0.15rem 0.45rem;
+        border-radius: 6px;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        color: var(--primary-dark);
+      }
+      a { color: var(--primary-dark); }
+      @media (max-width: 768px) {
+        body { background-attachment: scroll; padding: 1.25rem 1rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="badge">Light Scenic Editorial V1.0 · 本地预览索引</span>
+        <h1>机场SSR (jichangssr.vip) 全站页面预览导航</h1>
+        <p>本地预览服务地址：<a href="http://127.0.0.1:4321/"><code>http://127.0.0.1:4321/</code></a>（直接点击下方卡片即可在浏览器访问新版自然浅色风景编辑风站点）</p>
+      </header>
+
+      <div class="grid">
+        <a class="card" href="http://127.0.0.1:4321/">
+          <small>01 · 首页核心</small>
+          <strong>机场推荐与机场排行首页</strong>
+          <span>聚焦机场推荐 H1、12 家已确认收录机场、排行榜、品牌库、价格对比与 FAQ</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/recommend/">
+          <small>02 · 机场推荐中心</small>
+          <strong>2026 机场推荐指南</strong>
+          <span>边缘节点、速界、快狸、可信云、光年梯、极连云等 12 家收录品牌直达</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/ranking/">
+          <small>03 · 机场排行榜</small>
+          <strong>2026 机场综合排行榜</strong>
+          <span>12 家收录机场官方入口与横向对比专题</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/airports/bianyuan-jiedian/">
+          <small>04 · 收录品牌 #01</small>
+          <strong>边缘节点深度评测</strong>
+          <span>已接入官方注册入口 + 20 项标准独立评测档案</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/airports/">
+          <small>05 · 品牌数据库</small>
+          <strong>机场品牌目录（12 家品牌）</strong>
+          <span>边缘节点、速界、快狸、可信云、光年梯、极连云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/plans/">
+          <small>06 · 统一价格中心</small>
+          <strong>机场套餐价格大全（33 条档位）</strong>
+          <span>月付 → 季付 → 半年付 → 年付 → 一次性透明筛选与优惠码汇总</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/compare/">
+          <small>07 · 品牌横向对比</small>
+          <strong>机场品牌 16 维度对比工具</strong>
+          <span>自选 2–4 家品牌同屏对比 Logo、价格、流量、倍率与 AI/流媒体支持</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/clients/clash-verge-rev/">
+          <small>08 · 客户端教程</small>
+          <strong>Clash Verge Rev 订阅教程</strong>
+          <span>步骤化订阅导入、可复制 YAML 与异常排查</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/diagnostics/dns-leak-and-latency/">
+          <small>09 · 故障排查</small>
+          <strong>机场延迟高与 DNS 诊断</strong>
+          <span>现象 → 原因 → 检查命令 → 解决方案 → 验证结果</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/articles/">
+          <small>10 · 知识库目录</small>
+          <strong>网络技术与教程知识库</strong>
+          <span>汇总选购指南、线路解析、客户端与协议百科</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/sitemap-index.xml">
+          <small>11 · SEO Sitemap</small>
+          <strong>全站站点地图</strong>
+          <span>自动生成的 XML Sitemap Index</span>
+        </a>
+        <a class="card" href="http://127.0.0.1:4321/rss.xml">
+          <small>12 · RSS Feed</small>
+          <strong>全站 RSS 2.0 订阅源</strong>
+          <span>标准 XML 内容订阅输出</span>
+        </a>
+      </div>
+
+      <div class="note">
+        <strong>说明：</strong>Astro 静态构建产物位于 <a href="./dist/index.html"><code>dist/index.html</code></a>；若预览服务未开启，可在项目根目录运行 <code>npm.cmd run preview -- --port 4321 --host 127.0.0.1</code> 启动本地预览。
+      </div>
+    </div>
+  </body>
+</html>

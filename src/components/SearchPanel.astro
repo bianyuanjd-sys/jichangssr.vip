@@ -1,5 +1,25 @@
 ---
-import { searchIndex } from '../data/archiveData';
+import { searchIndex as baseSearchIndex } from '../data/archiveData';
+import { nativeKnowledgeArticles } from '../data/knowledge/index';
+import { allFaqs } from '../data/faq/index';
+
+const searchIndex = [
+  ...baseSearchIndex,
+  ...nativeKnowledgeArticles.map((k) => ({
+    title: k.title,
+    category: k.categoryName,
+    href: k.url,
+    tags: [k.primaryKeyword, ...k.secondaryKeywords],
+    summary: k.subtitle,
+  })),
+  ...allFaqs.map((f) => ({
+    title: `FAQ Q${String(f.number).padStart(2, '0')}：${f.question}`,
+    category: '常见问题',
+    href: `/faq/#${f.id}`,
+    tags: [f.categoryName, ...f.keywords],
+    summary: f.shortAnswer,
+  })),
+];
 ---
 
 <div class="search-modal" id="archive-search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
@@ -7,19 +27,22 @@ import { searchIndex } from '../data/archiveData';
   <div class="search-modal__dialog">
     <div class="search-modal__head">
       <div class="search-modal__title-row">
-        <span class="tag tag--yellow">ARCHIVE SEARCH</span>
-        <span id="search-modal-title" class="font-mono" style="font-size: 0.8rem;">全站档案实时检索</span>
+        <span class="badge-scenic badge-category">全站检索</span>
+        <span id="search-modal-title" style="font-size: 0.84rem; color: var(--color-text-secondary);">支持品牌中文名、英文名、别名、协议与客户端</span>
       </div>
-      <button type="button" class="search-modal__close" data-close-search aria-label="关闭搜索">ESC ✕</button>
+      <button type="button" class="search-modal__close" data-close-search aria-label="关闭搜索">ESC</button>
     </div>
 
     <div class="search-modal__input-wrap">
-      <span class="search-modal__prompt">QUERY &gt;</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+      </svg>
       <input
         type="search"
         id="archive-search-input"
         class="search-modal__input"
-        placeholder="输入机场品牌、协议 (REALITY / Hysteria2)、客户端或故障关键词..."
+        placeholder="输入品牌名、协议（如 VLESS、Hysteria2）或客户端（如 Clash、sing-box）..."
         autocomplete="off"
       />
     </div>
@@ -43,7 +66,7 @@ import { searchIndex } from '../data/archiveData';
       : searchIndex.slice(0, 8);
 
     if (filtered.length === 0) {
-      resultsEl.innerHTML = `<div class="search-empty">未找到匹配 "${q}" 的档案记录。请尝试其他关键词（如 REALITY、IEPL、Clash）。</div>`;
+      resultsEl.innerHTML = `<div class="search-empty">未找到匹配 “${q}” 的内容，请尝试其他关键词（如：IEPL、REALITY、Clash）。</div>`;
       return;
     }
 
@@ -104,11 +127,11 @@ import { searchIndex } from '../data/archiveData';
   .search-modal {
     position: fixed;
     inset: 0;
-    z-index: var(--z-modal);
+    z-index: 140;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 8vh 1rem 2rem;
+    padding: 9vh 1rem 2rem;
   }
 
   .search-modal[hidden] {
@@ -118,61 +141,57 @@ import { searchIndex } from '../data/archiveData';
   .search-modal__backdrop {
     position: absolute;
     inset: 0;
-    background-color: rgba(25, 25, 25, 0.72);
+    background-color: rgba(40, 51, 47, 0.35);
+    backdrop-filter: blur(6px);
   }
 
   .search-modal__dialog {
     position: relative;
     width: 100%;
-    max-width: 720px;
-    background-color: var(--bg-primary);
-    border: var(--border-heavy) solid var(--border-strong);
-    box-shadow: var(--shadow-hard-lg);
+    max-width: 680px;
+    background-color: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-hover);
     display: flex;
     flex-direction: column;
-    max-height: 80vh;
+    max-height: 78vh;
+    overflow: hidden;
   }
 
   .search-modal__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1rem;
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
-    border-bottom: 1px solid var(--border-strong);
+    padding: 0.78rem 1.15rem;
+    background-color: var(--color-surface-soft);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .search-modal__title-row {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
   }
 
   .search-modal__close {
-    background: transparent;
-    border: 1px solid var(--border-on-dark);
-    color: var(--text-on-dark);
+    background: var(--color-surface-solid);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-secondary);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    padding: 0.25rem 0.55rem;
+    font-size: 0.72rem;
+    padding: 0.22rem 0.55rem;
   }
 
   .search-modal__input-wrap {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.9rem 1rem;
-    background-color: var(--bg-surface);
-    border-bottom: var(--border-heavy) solid var(--border-strong);
-  }
-
-  .search-modal__prompt {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 0.82rem;
-    color: var(--accent-orange);
-    flex-shrink: 0;
+    padding: 0.95rem 1.15rem;
+    background-color: var(--color-surface-solid);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .search-modal__input {
@@ -181,6 +200,7 @@ import { searchIndex } from '../data/archiveData';
     outline: none;
     background: transparent;
     font-size: 1rem;
+    color: var(--color-text);
   }
 
   .search-modal__results {
@@ -191,25 +211,25 @@ import { searchIndex } from '../data/archiveData';
 
   .search-result-item {
     display: grid;
-    grid-template-columns: 90px 1fr auto;
+    grid-template-columns: 92px 1fr auto;
     align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 1rem;
-    border-bottom: 1px solid var(--border-subtle);
-    transition: background-color 120ms ease;
+    gap: 0.9rem;
+    padding: 0.9rem 1.15rem;
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 140ms ease;
   }
 
   .search-result-item:hover {
-    background-color: var(--accent-yellow);
+    background-color: var(--color-surface-soft);
   }
 
   .search-result-item__cat {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.2rem 0.45rem;
-    background-color: var(--bg-dark);
-    color: var(--text-on-dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
     text-align: center;
   }
 
@@ -222,27 +242,27 @@ import { searchIndex } from '../data/archiveData';
 
   .search-result-item__body strong {
     font-size: 0.95rem;
+    color: var(--color-text);
   }
 
   .search-result-item__body small {
     font-size: 0.8rem;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .search-result-item__arrow {
-    font-family: var(--font-mono);
-    font-weight: 700;
+    color: var(--color-primary);
+    font-weight: 600;
   }
 
   .search-empty {
-    padding: 2rem 1rem;
+    padding: 2.25rem 1rem;
     text-align: center;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
   }
 
   @media (max-width: 640px) {

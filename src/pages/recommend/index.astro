@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import { unifiedBrands } from '../../data/brands/index';
+import { pricingTiers } from '../../data/archiveData';
+import { COMMERCIAL_DISCLOSURE } from '../../config/affiliates';
+
+const brands = unifiedBrands;
+
+const site = 'https://jichangssr.vip';
+const pageUrl = `${site}/recommend/`;
+
+const tocItems = [
+  { id: 'direct-answer', label: '2026 机场推荐核心结论' },
+  { id: 'priority-brands', label: '主推与重点跟踪机场' },
+  { id: 'scenarios', label: '按场景选择机场' },
+  { id: 'pricing-tiers', label: '四档预算价格基准' },
+  { id: 'faq', label: '机场推荐常见问答' },
+];
+
+const scenarios = [
+  { title: '稳定与专线机场推荐', desc: '适合远程办公、SSH 开发与晚高峰高频使用，优先关注双入口 IEPL / IPLC 专线与 1.0x 倍率。', link: '/ranking/#stability', linkText: '查看稳定专线排行 →' },
+  { title: '便宜与高性价比机场推荐', desc: '适合预算 15–35 元/月的日常查阅与流媒体用户，重点对比每 GB 成本与是否支持月付。', link: '/pricing/2026-airport-tier-index/', linkText: '查看四档价格基准 →' },
+  { title: '新手机场与月付推荐', desc: '首次购买建议坚持月付试错，优先选择原生支持 Clash Verge Rev 与 Shadowrocket 的订阅。', link: '/articles/airport-buying-guide/', linkText: '阅读新手选购指南 →' },
+  { title: 'AI 与流媒体场景选择', desc: '使用 ChatGPT、Claude、Gemini 或 Netflix/Disney+ 时，优先关注节点 IP 纯净度与独立分流分组。', link: '/airports/', linkText: '进入品牌库筛选解锁 →' },
+];
+
+const faqs = [
+  {
+    q: '2026 年推荐直接买年付机场吗？',
+    a: '不建议新手首单直接购买年付。稳妥做法是先买 1 个月测试晚高峰（20:00–23:30）速度与自身宽带适配度，确认稳定后再考虑季付或年付。',
+  },
+  {
+    q: '本站的机场推荐顺序是按测速排名吗？',
+    a: '不是。本站明确区分 12 家收录品牌的展示顺序与客观实测核验状态，尚未完成实测的数据一律标注为待核实。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: '2026 机场推荐', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026 重点跟踪机场品牌列表',
+    itemListElement: brands.slice(0, 6).map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      url: `${site}/airports/${b.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2026 机场推荐指南 - 稳定机场、性价比机场、专线与月付机场选择"
+  description="2026 机场推荐中心：系统梳理稳定机场、靠谱机场、便宜机场、IEPL专线机场及 AI/流媒体场景的选购方法与品牌独立评测入口。"
+  bodyClass="bg-mountain"
+  jsonLd={jsonLd}
+>
+  <header class="pillar-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel pillar-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <span aria-current="page">2026 机场推荐</span>
+        </nav>
+        <span class="badge-scenic badge-recommended">核心支柱页 · 机场推荐中心</span>
+        <h1 class="font-serif">机场推荐指南：如何选择适合自己的机场服务</h1>
+        <p class="pillar-head__desc">
+          聚焦真实搜索需求，围绕稳定性、价格倍率、专线架构、月付试错与 AI/流媒体解锁五大维度，提供客观、透明的机场品牌评测与决策路径。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="scenic-container scenic-page-grid">
+    <div class="scenic-main-col">
+      <div class="scenic-glass-panel pillar-body">
+        <section id="direct-answer" class="pillar-sec">
+          <h2 class="font-serif">直接结论：如何快速挑到靠谱的机场？</h2>
+          <p>
+            选择机场不存在“唯一最优解”，关键在于匹配你的宽带运营商与使用场景：高频办公与开发看重 <strong>IEPL/IPLC 双入口专线</strong> 的晚高峰低丢包；预算敏感用户看重 <strong>月付低门槛 + 1.0x 透明倍率</strong>；AI 与流媒体用户则需重点核验 <strong>原生落地 IP</strong>。
+          </p>
+          <div class="scenic-callout scenic-callout--warm">
+            <strong>透明披露：</strong>{COMMERCIAL_DISCLOSURE}
+          </div>
+        </section>
+
+        <section id="priority-brands" class="pillar-sec">
+          <h2 class="font-serif">重点推荐与已收录机场品牌</h2>
+          <div class="pillar-brand-stack">
+            {brands.map((b) => (
+              <article class="scenic-card scenic-card--solid pillar-brand-item">
+                <div class="pillar-brand-item__top">
+                  <div class="pillar-brand-item__id">
+                    <BrandLogo src={b.logo} name={b.name} size="md" />
+                    <div>
+                      <h3 class="font-serif"><a href={`/airports/${b.slug}/`}>{b.name}</a></h3>
+                      <span class="text-muted" style="font-size: 0.78rem;">{b.englishName} · {b.brandPositioning}</span>
+                    </div>
+                  </div>
+                  <div class="pillar-brand-item__badges">
+                    <span class="badge-scenic badge-category">{b.category}</span>
+                    {b.couponCode && <span class="badge-scenic badge-hot font-mono">码: {b.couponCode}</span>}
+                  </div>
+                </div>
+                <p>{b.brandDescription}</p>
+                <div class="pillar-brand-item__foot">
+                  <span class="text-secondary" style="font-size: 0.82rem;">
+                    月付参考：{b.monthlyPrice} · 流量：{b.traffic}
+                  </span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <a href={b.promotionUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-scenic btn-primary" style="height: 36px; font-size: 0.84rem;">
+                      前往官网 ↗
+                    </a>
+                    <a href={`/airports/${b.slug}/`} class="btn-scenic btn-outline" style="height: 36px; font-size: 0.84rem;">
+                      查看评测 →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="scenarios" class="pillar-sec">
+          <h2 class="font-serif">按使用场景选择机场</h2>
+          <div class="pillar-scenario-grid">
+            {scenarios.map((s) => (
+              <div class="scenic-card scenic-card--solid pillar-scenario-card">
+                <h3 class="font-serif">{s.title}</h3>
+                <p>{s.desc}</p>
+                <a href={s.link} class="btn-scenic btn-text">{s.linkText}</a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="pricing-tiers" class="pillar-sec">
+          <h2 class="font-serif">2026 四档套餐预算参考</h2>
+          <div class="table-scroll">
+            <table class="scenic-table">
+              <thead>
+                <tr>
+                  <th>档位</th>
+                  <th>月付区间</th>
+                  <th>流量配额</th>
+                  <th>倍率</th>
+                  <th>典型线路</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingTiers.map((t) => (
+                  <tr>
+                    <td class="table-nowrap"><strong>{t.tier.replace(/^TIER \d+\s*\/\/\s*/, '')}</strong></td>
+                    <td class="font-mono table-nowrap">{t.priceRange}</td>
+                    <td class="font-mono table-nowrap">{t.traffic}</td>
+                    <td class="font-mono table-nowrap">{t.multiplier}</td>
+                    <td>{t.routeType}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="faq" class="pillar-sec">
+          <h2 class="font-serif">机场推荐常见问题</h2>
+          <div class="pillar-faq-list">
+            {faqs.map((f, i) => (
+              <details class="scenic-card scenic-card--solid pillar-faq" open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scenic-sidebar-col">
+      <Sidebar mode="article" tocItems={tocItems} tocTitle="推荐指南目录" />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .pillar-head { padding-top: 1.5rem; }
+  .pillar-head__panel { padding: clamp(1.4rem, 2.5vw, 2.25rem); }
+  .pillar-head__panel h1 { margin: 0.7rem 0 0.7rem; font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.25; }
+  .pillar-head__desc { margin: 0; color: var(--color-text-secondary); max-width: 78ch; }
+  .pillar-body { padding: clamp(1.4rem, 2.5vw, 2.25rem); display: flex; flex-direction: column; gap: 2.25rem; }
+  .pillar-sec h2 { margin: 0 0 1rem; font-size: 1.4rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-border); }
+  .pillar-brand-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.15rem; }
+  .pillar-brand-item { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  .pillar-brand-item__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .pillar-brand-item__id { display: flex; align-items: center; gap: 0.75rem; }
+  .pillar-brand-item__id h3 { margin: 0; font-size: 1.18rem; }
+  .pillar-brand-item__badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pillar-brand-item p { margin: 0; font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.65; }
+  .pillar-brand-item__foot { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--color-border); }
+  .pillar-scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+  .pillar-scenario-card { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; }
+  .pillar-scenario-card h3 { margin: 0; font-size: 1.08rem; }
+  .pillar-scenario-card p { margin: 0; font-size: 0.88rem; color: var(--color-text-secondary); }
+  .pillar-faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .pillar-faq summary { padding: 1rem 1.2rem; font-weight: 700; cursor: pointer; list-style: none; }
+  .pillar-faq summary::-webkit-details-marker { display: none; }
+  .pillar-faq p { margin: 0; padding: 0 1.2rem 1.1rem; font-size: 0.92rem; color: var(--color-text-secondary); }
+</style>

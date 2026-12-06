@@ -1,0 +1,894 @@
+---
+import type { KnowledgeArticle } from '../data/knowledge/types';
+import { getCategoryBySlug } from '../data/knowledge/types';
+import type { FaqItem } from '../data/faq/types';
+import { brands } from '../data/archiveData';
+import EditorialVisual from './EditorialVisual.astro';
+import TechnicalDiagram from './TechnicalDiagram.astro';
+import TableOfContents, { type TocItem } from './TableOfContents.astro';
+import Sidebar from './Sidebar.astro';
+
+export interface Props {
+  article: KnowledgeArticle;
+  relatedFaqs?: FaqItem[];
+}
+
+const { article, relatedFaqs = [] } = Astro.props;
+const categoryMeta = getCategoryBySlug(article.categorySlug);
+
+const tocItems: TocItem[] = [];
+article.sections.forEach((sec, idx) => {
+  tocItems.push({
+    id: sec.id,
+    label: sec.title.replace(/^\d+\s*\/\s*/, ''),
+    code: String(idx + 1).padStart(2, '0'),
+    level: 2,
+  });
+  if (sec.subsections) {
+    sec.subsections.forEach((sub) => {
+      tocItems.push({
+        id: sub.id,
+        label: sub.title,
+        level: 3,
+      });
+    });
+  }
+});
+
+if (article.comparisonTable) {
+  tocItems.push({ id: 'sec-comparison', label: '核心参数对比', code: 'TB', level: 2 });
+}
+if (article.prosCons) {
+  tocItems.push({ id: 'sec-pros-cons', label: '优势与局限', code: 'PC', level: 2 });
+}
+if (relatedFaqs.length > 0) {
+  tocItems.push({ id: 'sec-related-faq', label: '相关常见问题', code: 'QA', level: 2 });
+}
+
+const coverKind =
+  article.layoutKind === 'network'
+    ? 'routing'
+    : article.layoutKind === 'client' || article.layoutKind === 'subscribe'
+      ? 'client'
+      : 'protocol';
+
+const matchedBrands = (article.relatedBrandSlugs || [])
+  .map((slug) => brands.find((b) => b.slug === slug))
+  .filter((b): b is NonNullable<typeof b> => Boolean(b));
+---
+
+<article class="kb-article">
+  <header class="kb-article-head">
+    <div class="scenic-container">
+      <div class="scenic-glass-panel kb-article-head__panel">
+        <nav class="scenic-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/knowledge/">知识库</a>
+          <span>/</span>
+          {categoryMeta && (
+            <>
+              <a href={categoryMeta.url}>{categoryMeta.name}</a>
+              <span>/</span>
+            </>
+          )}
+          <span aria-current="page">{article.code}</span>
+        </nav>
+
+        <div class="kb-article-head__grid">
+          <div>
+            <div class="kb-article-head__meta">
+              <a href={categoryMeta?.url || '/knowledge/'} class="badge-scenic badge-category">
+                {article.categoryName}
+              </a>
+              <span class="badge-scenic badge-updated">更新：{article.updatedAt}</span>
+              <span class="kb-meta-item">作者：{article.author}</span>
+              <span class="kb-meta-item font-mono">{article.readTime}</span>
+            </div>
+
+            <h1 class="kb-article-head__title font-serif">{article.title}</h1>
+            <p class="kb-article-head__summary">{article.subtitle}</p>
+
+            {article.entities.length > 0 && (
+              <dl class="kb-entity-grid" aria-label="文章核心要点速览">
+                {article.entities.map((ent) => (
+                  <div class="kb-entity-item">
+                    <dt>{ent.label}</dt>
+                    <dd>{ent.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+
+          <div class="kb-article-head__visual">
+            <EditorialVisual
+              kind={coverKind}
+              alt={`${article.title} 示意图`}
+              caption={`专题归类：${article.categoryName} · 主关键词：${article.primaryKeyword}`}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端折叠目录 -->
+  <div class="scenic-container kb-mobile-toc-wrap">
+    <TableOfContents items={tocItems} title="文章目录（点击展开 / 收起）" />
+  </div>
+
+  <!-- 正文主栏 + 右侧固定目录侧边栏 -->
+  <div class="scenic-container scenic-page-grid">
+    <div class="scenic-main-col kb-article-main">
+      <div class="scenic-glass-panel kb-article-prose">
+        {article.sections.map((sec, idx) => (
+          <section id={sec.id} class="kb-section">
+            <h2 class="kb-section__h2 font-serif">{sec.title}</h2>
+
+            {sec.body.map((para) => (
+              <p class="kb-para">{para}</p>
+            ))}
+
+            {sec.steps && sec.steps.length > 0 && (
+              <ol class="kb-steps">
+                {sec.steps.map((st) => (
+                  <li class="kb-step-card">
+                    <span class="kb-step-num font-mono">{st.num}</span>
+                    <div class="kb-step-body">
+                      <strong>{st.title}</strong>
+                      <p>{st.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {sec.codeBlock && (
+              <div class="code-block kb-code-block">
+                <div class="kb-code-block__head">
+                  <span class="kb-code-block__title">{sec.codeBlock.title}</span>
+                  <div class="kb-code-block__actions">
+                    <span class="kb-code-block__lang font-mono">{sec.codeBlock.lang}</span>
+                    <button type="button" class="kb-copy-btn" data-copy-target>
+                      复制代码
+                    </button>
+                  </div>
+                </div>
+                <div class="kb-code-scroll">
+                  <pre><code>{sec.codeBlock.code}</code></pre>
+                </div>
+              </div>
+            )}
+
+            {sec.subsections && sec.subsections.length > 0 && (
+              <div class="kb-subsections">
+                {sec.subsections.map((sub) => (
+                  <div id={sub.id} class="kb-subsection">
+                    <h3 class="kb-section__h3 font-serif">{sub.title}</h3>
+                    {sub.body.map((p) => (
+                      <p class="kb-para">{p}</p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {sec.callout && (
+              <aside class:list={['scenic-callout', `kb-callout--${sec.callout.type}`]}>
+                <strong>{sec.callout.title}</strong>
+                <p>{sec.callout.text}</p>
+              </aside>
+            )}
+
+            {idx === 0 && article.layoutKind === 'network' && (
+              <div class="kb-diagram-wrap">
+                <TechnicalDiagram variant="routing-map" />
+              </div>
+            )}
+          </section>
+        ))}
+
+        {article.comparisonTable && (
+          <section id="sec-comparison" class="kb-section">
+            <h2 class="kb-section__h2 font-serif">{article.comparisonTable.caption}</h2>
+            <div class="kb-table-scroll" role="region" aria-label={article.comparisonTable.caption} tabindex="0">
+              <table class="kb-table">
+                <thead>
+                  <tr>
+                    {article.comparisonTable.headers.map((h) => (
+                      <th>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {article.comparisonTable.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, ci) => (
+                        <td class={ci === 0 ? 'kb-table__first' : ''}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {article.scenarios && article.scenarios.length > 0 && (
+          <section class="kb-section">
+            <h2 class="kb-section__h2 font-serif">典型适用场景</h2>
+            <div class="kb-scenario-grid">
+              {article.scenarios.map((sc) => (
+                <div class="scenic-card kb-scenario-card">
+                  <h3>{sc.title}</h3>
+                  <p>{sc.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {article.prosCons && (
+          <section id="sec-pros-cons" class="kb-section">
+            <h2 class="kb-section__h2 font-serif">核心优势与使用局限</h2>
+            <div class="kb-pros-cons">
+              <div class="kb-pc-box kb-pc-box--pro">
+                <h3>主要优势</h3>
+                <ul>
+                  {article.prosCons.pros.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="kb-pc-box kb-pc-box--con">
+                <h3>局限与注意事项</h3>
+                <ul>
+                  {article.prosCons.cons.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {relatedFaqs.length > 0 && (
+          <section id="sec-related-faq" class="kb-section kb-faq-section">
+            <div class="kb-faq-section__head">
+              <h2 class="kb-section__h2 font-serif" style="border: none; padding: 0; margin: 0;">
+                相关常见问题（FAQ）
+              </h2>
+              <a href="/faq/" class="btn-scenic btn-text">查看全部 80 条 FAQ →</a>
+            </div>
+            <div class="kb-faq-list">
+              {relatedFaqs.map((faq) => (
+                <details class="kb-faq-item">
+                  <summary class="kb-faq-item__q">
+                    <span class="kb-faq-num font-mono">Q{String(faq.number).padStart(2, '0')}</span>
+                    <span>{faq.question}</span>
+                  </summary>
+                  <div class="kb-faq-item__a">
+                    <p class="kb-faq-short">{faq.shortAnswer}</p>
+                    {faq.details[0] && <p class="kb-faq-detail">{faq.details[0]}</p>}
+                    <a href={`/faq/#${faq.id}`} class="kb-faq-link">
+                      在 FAQ 中心查看完整解答 →
+                    </a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {matchedBrands.length > 0 && (
+          <section class="kb-section">
+            <h2 class="kb-section__h2 font-serif">相关机场品牌档案参考</h2>
+            <p class="kb-disclosure-note">
+              商业披露：以下为本站统一品牌数据库中与本文主题相关的品牌档案，仅作资料索引，具体价格与实时线路表现请以官网核验与月付试错为准。
+            </p>
+            <div class="kb-brand-grid">
+              {matchedBrands.map((b) => (
+                <a href={`/airports/${b.slug}/`} class="scenic-card kb-brand-card">
+                  <div class="kb-brand-card__top">
+                    <strong>{b.name} ({b.englishName})</strong>
+                    <span class="badge-scenic badge-category">{b.category}</span>
+                  </div>
+                  <p>{b.monthlyPrice} · {b.routeTypes}</p>
+                  <span class="kb-brand-card__cta">查看品牌档案 →</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section class="kb-article-footer">
+          <h2 class="kb-section__h2 font-serif">延伸阅读</h2>
+          <div class="kb-related-grid">
+            {article.relatedArticleUrls.map((link) => (
+              <a href={link.href} class="scenic-card kb-related-card">
+                <span>{link.label}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+
+          <div class="scenic-callout kb-sources-box">
+            <strong>资料来源与编辑核验声明</strong>
+            <ul class="kb-sources-list">
+              {article.sources.map((src) => (
+                <li>{src}</li>
+              ))}
+            </ul>
+            <p class="kb-sources-meta">
+              作者：{article.author} · 最近更新：{article.updatedAt} · 搜索意图：{article.searchIntent}。本文严格区分客观技术原理、第三方公开资料与使用建议，不虚构任何未执行实测的数据。
+            </p>
+          </div>
+
+          <div class="kb-foot-bar">
+            <div class="kb-foot-links">
+              <a href={categoryMeta?.url || '/knowledge/'}>返回「{article.categoryName}」</a>
+              <span>·</span>
+              <a href="/knowledge/">知识库首页</a>
+              <span>·</span>
+              <a href="/faq/">FAQ 常见问题中心</a>
+            </div>
+            <button type="button" class="btn-scenic btn-outline" data-scroll-top>
+              返回顶部 ↑
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scenic-sidebar-col kb-desktop-sidebar">
+      <Sidebar mode="article" tocItems={tocItems} tocTitle="文章目录" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .kb-article {
+    overflow-x: clip;
+  }
+
+  .kb-article-head {
+    padding-top: 1.75rem;
+  }
+
+  .kb-article-head__panel {
+    padding: clamp(1.35rem, 3vw, 2.4rem);
+  }
+
+  .kb-article-head__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .kb-article-head__grid {
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2.25rem;
+    }
+  }
+
+  .kb-article-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .kb-meta-item {
+    color: var(--color-text-secondary);
+  }
+
+  .kb-article-head__title {
+    margin: 0 0 0.8rem;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    line-height: 1.28;
+    color: var(--color-text);
+  }
+
+  .kb-article-head__summary {
+    margin: 0 0 1.2rem;
+    font-size: 1.02rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+  }
+
+  .kb-entity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.7rem;
+    margin: 0;
+  }
+
+  .kb-entity-item {
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    padding: 0.65rem 0.85rem;
+  }
+
+  .kb-entity-item dt {
+    font-size: 0.74rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.18rem;
+  }
+
+  .kb-entity-item dd {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .kb-mobile-toc-wrap {
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 1080px) {
+    .kb-mobile-toc-wrap {
+      display: none;
+    }
+  }
+
+  .kb-article-prose {
+    padding: clamp(1.35rem, 3vw, 2.6rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .kb-section {
+    scroll-margin-top: calc(var(--header-height) + 1.25rem);
+  }
+
+  .kb-section__h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.26rem, 2.2vw, 1.48rem);
+    line-height: 1.35;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+
+  .kb-section__h3 {
+    margin: 1.35rem 0 0.65rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: var(--color-primary-dark);
+    scroll-margin-top: calc(var(--header-height) + 1.25rem);
+  }
+
+  .kb-para {
+    margin: 0 0 1.05rem;
+    font-size: 1.02rem;
+    line-height: 1.88;
+    color: var(--color-text);
+  }
+
+  .kb-para:last-child {
+    margin-bottom: 0;
+  }
+
+  .kb-subsections {
+    margin-top: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .kb-steps {
+    list-style: none;
+    margin: 1.2rem 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .kb-step-card {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: 0.95rem 1.1rem;
+  }
+
+  .kb-step-num {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    background: var(--color-primary-light);
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .kb-step-body strong {
+    display: block;
+    font-size: 0.96rem;
+    margin-bottom: 0.28rem;
+    color: var(--color-text);
+  }
+
+  .kb-step-body p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-code-block {
+    margin: 1.25rem 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    background: #1f2a26;
+    color: #e6efe9;
+  }
+
+  .kb-code-block__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+  }
+
+  .kb-code-block__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .kb-code-block__lang {
+    font-size: 0.72rem;
+    opacity: 0.78;
+    text-transform: uppercase;
+  }
+
+  .kb-copy-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-radius: 6px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+  }
+
+  .kb-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .kb-code-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .kb-code-scroll pre {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    white-space: pre;
+  }
+
+  .kb-callout--warning {
+    border-left-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .kb-callout--tip {
+    border-left-color: var(--color-primary);
+  }
+
+  .kb-diagram-wrap {
+    margin-top: 1.35rem;
+    overflow-x: auto;
+  }
+
+  .kb-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface-solid);
+  }
+
+  .kb-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .kb-table th {
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+    text-align: left;
+    font-weight: 700;
+    padding: 0.78rem 0.95rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .kb-table td {
+    padding: 0.75rem 0.95rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    vertical-align: top;
+  }
+
+  .kb-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .kb-table__first {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .kb-scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .kb-scenario-card {
+    padding: 1.1rem 1.2rem;
+  }
+
+  .kb-scenario-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.98rem;
+    color: var(--color-primary-dark);
+  }
+
+  .kb-scenario-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.68;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-pros-cons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .kb-pros-cons {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .kb-pc-box {
+    border-radius: var(--radius-medium);
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .kb-pc-box--pro {
+    background: rgba(220, 233, 224, 0.42);
+  }
+
+  .kb-pc-box--con {
+    background: rgba(196, 167, 125, 0.12);
+  }
+
+  .kb-pc-box h3 {
+    margin: 0 0 0.65rem;
+    font-size: 0.98rem;
+    color: var(--color-text);
+  }
+
+  .kb-pc-box ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-faq-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .kb-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .kb-faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface-solid);
+    overflow: hidden;
+  }
+
+  .kb-faq-item__q {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .kb-faq-item__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .kb-faq-num {
+    font-size: 0.74rem;
+    color: var(--color-primary-dark);
+    background: var(--color-primary-light);
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+
+  .kb-faq-item__a {
+    padding: 0 1.1rem 1rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-soft);
+  }
+
+  .kb-faq-short {
+    margin: 0.8rem 0 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.7;
+  }
+
+  .kb-faq-detail {
+    margin: 0 0 0.65rem;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    line-height: 1.72;
+  }
+
+  .kb-faq-link {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .kb-disclosure-note {
+    margin: 0 0 0.9rem;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .kb-brand-card {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .kb-brand-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .kb-brand-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-brand-card__cta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .kb-article-footer {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .kb-related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+  }
+
+  @media (min-width: 640px) {
+    .kb-related-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .kb-related-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.88rem 1.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .kb-sources-box {
+    margin-bottom: 1.35rem;
+  }
+
+  .kb-sources-list {
+    margin: 0.45rem 0 0.55rem;
+    padding-left: 1.15rem;
+    font-size: 0.85rem;
+    line-height: 1.68;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-sources-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+  .kb-foot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .kb-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--color-text-secondary);
+  }
+
+  .kb-foot-links a:hover {
+    color: var(--color-primary-dark);
+  }
+</style>
