@@ -1,0 +1,323 @@
+---
+import type { ClientGuide } from '../data/archiveData';
+
+export interface Props {
+  guide: ClientGuide;
+}
+
+const { guide } = Astro.props;
+---
+
+<article class="manual-page">
+  <!-- Operations Manual Header -->
+  <header class="manual-head archive-band archive-band--dark">
+    <div class="archive-container">
+      <div class="manual-head__top">
+        <span class="tag tag--yellow">TEMPLATE E // OPERATIONS MANUAL</span>
+        <span class="font-mono" style="color: var(--text-muted); font-size: 0.75rem;">
+          DOC ID: {guide.code}
+        </span>
+      </div>
+
+      <h1 class="manual-head__title">{guide.name} 操作与工程配置手册</h1>
+      <p class="manual-head__summary">{guide.summary}</p>
+
+      <div class="manual-spec-bar font-mono">
+        <div><span>PLATFORM</span><strong>{guide.platform}</strong></div>
+        <div><span>VERSION</span><strong>{guide.version}</strong></div>
+        <div><span>KERNEL</span><strong>{guide.kernel}</strong></div>
+        <div><span>LICENSE</span><strong>{guide.license}</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="archive-container manual-body">
+    <!-- Steps Sequence -->
+    <section class="manual-steps">
+      <h2 class="manual-sec-title">01 / 标准配置流程 (CONFIGURATION STEPS)</h2>
+      <div class="step-list">
+        {guide.steps.map((step) => (
+          <div class="step-card">
+            <div class="step-card__rail font-mono">{step.num}</div>
+            <div class="step-card__content">
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+              {step.code && (
+                <div class="code-block">
+                  <div class="code-block__head">
+                    <span>CONFIG SNIPPET // {step.lang?.toUpperCase() || 'TEXT'}</span>
+                    <button type="button" class="code-block__copy" data-copy-target>COPY CONFIG</button>
+                  </div>
+                  <pre><code>{step.code}</code></pre>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Visual Interface Reference Diagram (Original SVG Mockup) -->
+    <section class="manual-preview">
+      <h2 class="manual-sec-title">02 / 核心界面与路由状态示意 (INTERFACE SCHEMATIC)</h2>
+      <div class="ui-schematic">
+        <div class="ui-schematic__bar font-mono">
+          <span>CLIENT STATUS WINDOW // {guide.name.toUpperCase()}</span>
+          <span class="tag tag--yellow">TUN: ACTIVE</span>
+        </div>
+        <div class="ui-schematic__grid">
+          <div class="ui-schematic__nav font-mono">
+            <div class="is-on">● 代理 / PROXIES</div>
+            <div>○ 订阅 / PROFILES</div>
+            <div>○ 连接 / CONNECTIONS</div>
+            <div>○ 规则 / RULES</div>
+            <div>○ 设置 / SETTINGS</div>
+          </div>
+          <div class="ui-schematic__pane font-mono">
+            <div class="ui-node-row"><span>[AUTO-SELECT]</span><span>HKG-IEPL-02</span><span class="tag tag--yellow">19 ms</span></div>
+            <div class="ui-node-row"><span>[AI-STREAM]</span><span>SGP-IEPL-01</span><span>34 ms</span></div>
+            <div class="ui-node-row"><span>[DIRECT]</span><span>MATCH: GEOSITE-CN</span><span>0 ms</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warnings & Troubleshooting -->
+    <section class="manual-alerts">
+      <div class="manual-warning">
+        <h2 class="font-mono">⚠ CRITICAL WARNINGS // 操作注意事项</h2>
+        <ul>
+          {guide.warnings.map((w) => (
+            <li>{w}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="manual-fix">
+        <h2 class="font-mono">QUICK FIXES // 常见异常速查</h2>
+        <div class="table-scroll">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>异常现象</th>
+                <th>工程处理建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              {guide.troubleshooting.map((t) => (
+                <tr>
+                  <td><strong>{t.symptom}</strong></td>
+                  <td>{t.fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</article>
+
+<style>
+  .manual-head {
+    padding-block: 2.25rem 2.75rem;
+  }
+
+  .manual-head__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .manual-head__title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  }
+
+  .manual-head__summary {
+    margin: 0 0 1.75rem;
+    color: var(--text-muted);
+    max-width: 65ch;
+  }
+
+  .manual-spec-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    border: 1px solid var(--border-on-dark);
+  }
+
+  .manual-spec-bar div {
+    padding: 0.85rem 1rem;
+    border-right: 1px solid var(--border-on-dark);
+  }
+
+  .manual-spec-bar span {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .manual-spec-bar strong {
+    font-size: 0.9rem;
+    color: var(--accent-yellow);
+  }
+
+  .manual-body {
+    padding-block: 2.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .manual-sec-title {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .step-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: var(--border-heavy) solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  @media (min-width: 720px) {
+    .step-card {
+      grid-template-columns: 130px 1fr;
+    }
+  }
+
+  .step-card__rail {
+    background-color: var(--bg-dark);
+    color: var(--accent-yellow);
+    padding: 1.15rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .step-card__content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .step-card__content h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+
+  .step-card__content p {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .ui-schematic {
+    border: var(--border-heavy) solid var(--border-strong);
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+
+  .ui-schematic__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border-on-dark);
+    font-size: 0.75rem;
+  }
+
+  .ui-schematic__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 680px) {
+    .ui-schematic__grid {
+      grid-template-columns: 220px 1fr;
+    }
+  }
+
+  .ui-schematic__nav {
+    border-bottom: 1px solid var(--border-on-dark);
+    padding: 0.85rem;
+    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 680px) {
+    .ui-schematic__nav {
+      border-bottom: none;
+      border-right: 1px solid var(--border-on-dark);
+    }
+  }
+
+  .ui-schematic__nav .is-on {
+    color: var(--accent-yellow);
+    font-weight: 700;
+  }
+
+  .ui-schematic__pane {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .ui-node-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border-on-dark);
+  }
+
+  .manual-alerts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .manual-warning {
+    padding: 1.25rem;
+    border: var(--border-heavy) solid var(--accent-orange);
+    background-color: var(--bg-surface);
+  }
+
+  .manual-warning h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--accent-orange);
+  }
+
+  .manual-warning ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .manual-fix h2 {
+    margin: 0 0 0.85rem;
+    font-size: 0.9rem;
+  }
+</style>

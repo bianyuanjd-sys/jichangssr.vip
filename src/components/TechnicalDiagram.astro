@@ -1,0 +1,313 @@
+---
+export interface Props {
+  variant: 'hero-topology' | 'protocol-stack' | 'routing-map' | 'diagnostic-flow';
+}
+
+const { variant } = Astro.props;
+---
+
+{variant === 'hero-topology' && (
+  <div class="tech-diagram tech-diagram--hero" aria-label="全球代理网络拓扑示意图">
+    <div class="tech-diagram__bar">
+      <span>TOPOLOGY // LIVE SIGNAL MATRIX</span>
+      <span class="tech-diagram__coord">LAT 22.3193° N / LON 114.1694° E</span>
+    </div>
+
+    <svg viewBox="0 0 640 460" class="topology-svg" role="img" aria-label="节点连接与信号路由拓扑图">
+      <defs>
+        <pattern id="grid-bg" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(241,239,232,0.08)" stroke-width="1" />
+        </pattern>
+      </defs>
+
+      <rect width="640" height="460" fill="#20211F" />
+      <rect width="640" height="460" fill="url(#grid-bg)" />
+
+      <!-- Coordinate Crosshairs -->
+      <line x1="20" y1="230" x2="620" y2="230" stroke="rgba(241,239,232,0.14)" stroke-dasharray="4 4" />
+      <line x1="320" y1="20" x2="320" y2="440" stroke="rgba(241,239,232,0.14)" stroke-dasharray="4 4" />
+
+      <!-- Primary Signal Paths -->
+      <path d="M 92 230 L 245 125 L 430 105 L 540 165" fill="none" stroke="#E7FF43" stroke-width="2" />
+      <path d="M 92 230 L 245 230 L 430 230 L 540 285" fill="none" stroke="#F1EFE8" stroke-width="1.5" />
+      <path d="M 92 230 L 245 340 L 430 355 L 540 285" fill="none" stroke="#E45D36" stroke-width="1.8" stroke-dasharray="6 4" />
+      <path d="M 245 125 L 430 230" fill="none" stroke="rgba(231,255,67,0.45)" stroke-width="1" />
+      <path d="M 245 340 L 430 230" fill="none" stroke="rgba(241,239,232,0.35)" stroke-width="1" />
+
+      <!-- Animated Signal Pulses -->
+      <circle r="4" fill="#E7FF43" class="pulse-dot">
+        <animateMotion dur="3.6s" repeatCount="indefinite" path="M 92 230 L 245 125 L 430 105 L 540 165" />
+      </circle>
+      <circle r="3.5" fill="#E45D36" class="pulse-dot">
+        <animateMotion dur="4.2s" repeatCount="indefinite" path="M 92 230 L 245 340 L 430 355 L 540 285" />
+      </circle>
+
+      <!-- Node 01: Client Edge -->
+      <g transform="translate(42, 202)">
+        <rect width="100" height="56" fill="#191919" stroke="#E7FF43" stroke-width="2" />
+        <text x="10" y="20" fill="#E7FF43" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">NODE-01</text>
+        <text x="10" y="38" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">LOCAL CLIENT</text>
+        <text x="10" y="50" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="9">TUN / SOCKS5</text>
+      </g>
+
+      <!-- Node 02: IEPL Entry -->
+      <g transform="translate(195, 97)">
+        <rect width="105" height="56" fill="#2A2B28" stroke="#E7FF43" stroke-width="1.5" />
+        <text x="10" y="20" fill="#E7FF43" font-family="IBM Plex Mono, monospace" font-size="10">INGRESS // SZ</text>
+        <text x="10" y="38" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">IEPL 深圳入口</text>
+        <text x="10" y="50" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="9">RTT: 11.4 ms</text>
+      </g>
+
+      <!-- Node 03: BGP Transit -->
+      <g transform="translate(195, 202)">
+        <rect width="105" height="56" fill="#2A2B28" stroke="#F1EFE8" stroke-width="1.5" />
+        <text x="10" y="20" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="10">TRANSIT // SH</text>
+        <text x="10" y="38" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">CN2 GIA 中继</text>
+        <text x="10" y="50" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="9">RTT: 28.2 ms</text>
+      </g>
+
+      <!-- Node 04: Direct REALITY -->
+      <g transform="translate(195, 312)">
+        <rect width="105" height="56" fill="#2A2B28" stroke="#E45D36" stroke-width="1.5" />
+        <text x="10" y="20" fill="#E45D36" font-family="IBM Plex Mono, monospace" font-size="10">DIRECT // TLS</text>
+        <text x="10" y="38" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">VLESS REALITY</text>
+        <text x="10" y="50" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="9">uTLS / XTLS</text>
+      </g>
+
+      <!-- Node 05: HK-BGP -->
+      <g transform="translate(380, 77)">
+        <rect width="102" height="56" fill="#191919" stroke="#E7FF43" stroke-width="1.5" />
+        <text x="10" y="20" fill="#E7FF43" font-family="IBM Plex Mono, monospace" font-size="10">HKG-04</text>
+        <text x="10" y="38" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">HK BGP 落地</text>
+        <text x="10" y="50" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="9">LOSS: 0.00%</text>
+      </g>
+
+      <!-- Node 06: TYO-IIJ -->
+      <g transform="translate(380, 202)">
+        <rect width="102" height="56" fill="#191919" stroke="#F1EFE8" stroke-width="1.5" />
+        <text x="10" y="20" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="10">TYO-09</text>
+        <text x="10" y="38" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">JP IIJ / SoftBank</text>
+        <text x="10" y="50" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="9">RTT: 46.8 ms</text>
+      </g>
+
+      <!-- Node 07: SGP / LAX -->
+      <g transform="translate(380, 327)">
+        <rect width="116" height="56" fill="#191919" stroke="#E45D36" stroke-width="1.5" />
+        <text x="10" y="20" fill="#E45D36" font-family="IBM Plex Mono, monospace" font-size="10">SJC-12</text>
+        <text x="10" y="38" fill="#F1EFE8" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700">HYSTERIA2 QUIC</text>
+        <text x="10" y="50" fill="#A5A49D" font-family="IBM Plex Mono, monospace" font-size="9">BBR / BRUTAL</text>
+      </g>
+
+      <!-- Target Endpoints -->
+      <g transform="translate(532, 145)">
+        <rect width="84" height="40" fill="#E7FF43" />
+        <text x="8" y="18" fill="#191919" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">TARGET A</text>
+        <text x="8" y="32" fill="#191919" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">443 / HTTPS</text>
+      </g>
+
+      <g transform="translate(532, 265)">
+        <rect width="84" height="40" fill="#F1EFE8" />
+        <text x="8" y="18" fill="#191919" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">TARGET B</text>
+        <text x="8" y="32" fill="#191919" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">AI / STREAM</text>
+      </g>
+    </svg>
+
+    <div class="tech-diagram__foot">
+      <span>PROTOCOLS: VLESS / REALITY / HY2 / SS2022</span>
+      <span>ARCH: MULTI-HOP INGRESS</span>
+    </div>
+  </div>
+)}
+
+{variant === 'routing-map' && (
+  <div class="tech-diagram tech-diagram--light" aria-label="跨境网络线路对比图解">
+    <div class="tech-diagram__bar">
+      <span>ROUTING ARCHITECTURE // 4-TIER COMPARISON</span>
+      <span>UNIT: RTT (MS) &amp; JITTER</span>
+    </div>
+    <div class="routing-grid">
+      <div class="routing-row">
+        <div class="routing-row__label">
+          <span class="tag tag--yellow">01 / IEPL</span>
+          <strong>以太网国际专线</strong>
+        </div>
+        <div class="routing-row__path">
+          <span>用户终端</span>
+          <span class="routing-arrow">──[国内BGP]──▶</span>
+          <span class="routing-box">深圳/上海入口</span>
+          <span class="routing-arrow routing-arrow--hl">══[二层内网专线]══▶</span>
+          <span class="routing-box">香港/日本落地</span>
+        </div>
+        <div class="routing-row__metric font-mono">12–28 ms · 0% 丢包</div>
+      </div>
+
+      <div class="routing-row">
+        <div class="routing-row__label">
+          <span class="tag tag--dark">02 / IPLC</span>
+          <strong>国际私有租用线路</strong>
+        </div>
+        <div class="routing-row__path">
+          <span>用户终端</span>
+          <span class="routing-arrow">──[城域接入]──▶</span>
+          <span class="routing-box">点对点物理口</span>
+          <span class="routing-arrow routing-arrow--hl">══[物理专线直达]══▶</span>
+          <span class="routing-box">境外机房</span>
+        </div>
+        <div class="routing-row__metric font-mono">10–25 ms · 极低抖动</div>
+      </div>
+
+      <div class="routing-row">
+        <div class="routing-row__label">
+          <span class="tag">03 / CN2 GIA</span>
+          <strong>电信精品回国直连</strong>
+        </div>
+        <div class="routing-row__path">
+          <span>用户终端</span>
+          <span class="routing-arrow">──[AS4809]──▶</span>
+          <span class="routing-box">59.43 骨干节点</span>
+          <span class="routing-arrow">──[公网QoS保障]──▶</span>
+          <span class="routing-box">美西/亚太机房</span>
+        </div>
+        <div class="routing-row__metric font-mono">38–145 ms · 晚高峰稳定</div>
+      </div>
+
+      <div class="routing-row">
+        <div class="routing-row__label">
+          <span class="tag tag--orange">04 / BGP 163</span>
+          <strong>普通公网多线直连</strong>
+        </div>
+        <div class="routing-row__path">
+          <span>用户终端</span>
+          <span class="routing-arrow">──[AS4134]──▶</span>
+          <span class="routing-box">国际出口拥塞点</span>
+          <span class="routing-arrow">─ ─[公网路由]─ ─▶</span>
+          <span class="routing-box">海外直连节点</span>
+        </div>
+        <div class="routing-row__metric font-mono">60–240 ms · 晚高峰易波动</div>
+      </div>
+    </div>
+  </div>
+)}
+
+<style>
+  .tech-diagram {
+    border: var(--border-heavy) solid var(--border-strong);
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+
+  .tech-diagram--light {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .tech-diagram__bar,
+  .tech-diagram__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .tech-diagram--light .tech-diagram__bar {
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .tech-diagram__foot {
+    border-bottom: none;
+    border-top: 1px solid var(--border-on-dark);
+    color: var(--text-muted);
+  }
+
+  .tech-diagram__coord {
+    color: var(--accent-yellow);
+  }
+
+  .topology-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .routing-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .routing-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: center;
+  }
+
+  .routing-row:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 900px) {
+    .routing-row {
+      grid-template-columns: 200px 1fr 210px;
+    }
+  }
+
+  .routing-row__label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .routing-row__path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .routing-box {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-primary);
+    font-weight: 600;
+  }
+
+  .routing-arrow {
+    color: var(--text-secondary);
+  }
+
+  .routing-arrow--hl {
+    color: var(--accent-orange);
+    font-weight: 700;
+  }
+
+  .routing-row__metric {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  @media (min-width: 900px) {
+    .routing-row__metric {
+      text-align: right;
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      display: none;
+    }
+  }
+</style>

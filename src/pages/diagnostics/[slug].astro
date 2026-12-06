@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TroubleshootingLayout from '../../components/TroubleshootingLayout.astro';
+import { diagnostics } from '../../data/archiveData';
+
+export function getStaticPaths() {
+  return diagnostics.map((record) => ({
+    params: { slug: record.slug },
+    props: { record },
+  }));
+}
+
+const { record } = Astro.props;
+---
+
+<BaseLayout
+  title={`${record.title}｜故障诊断`}
+  description={record.symptom}
+  ogType="article"
+>
+  <TroubleshootingLayout record={record} />
+</BaseLayout>

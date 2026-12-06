@@ -1,0 +1,255 @@
+---
+import type { ArticleRecord } from '../data/archiveData';
+import TableOfContents from './TableOfContents.astro';
+
+export interface Props {
+  article: ArticleRecord;
+}
+
+const { article } = Astro.props;
+const tocItems = article.sections.map((s, idx) => ({
+  id: s.id,
+  label: s.title.replace(/^\d+\s*\/\s*/, ''),
+  code: String(idx + 1).padStart(2, '0'),
+}));
+---
+
+<article class="pub-article">
+  <!-- Technical Publication Header -->
+  <header class="pub-head archive-band">
+    <div class="archive-container pub-head__inner">
+      <div class="pub-head__meta font-mono">
+        <span class="tag tag--yellow">{article.code}</span>
+        <span class="tag tag--dark">{article.category}</span>
+        <span>UPDATED: {article.updatedAt}</span>
+        <span>{article.readTime}</span>
+      </div>
+      <h1 class="pub-head__title">{article.title}</h1>
+      <p class="pub-head__subtitle">{article.subtitle}</p>
+    </div>
+  </header>
+
+  <!-- 3-Column Publication Grid: Left TOC | Center Prose | Right Entities & Links -->
+  <div class="archive-container pub-grid">
+    <div class="pub-col-left">
+      <TableOfContents items={tocItems} title="CHAPTERS // 目录" />
+    </div>
+
+    <div class="pub-col-center">
+      {article.sections.map((sec) => (
+        <section id={sec.id} class="pub-section">
+          <h2 class="pub-section__title">{sec.title}</h2>
+          {sec.body.map((para) => (
+            <p class="pub-section__para">{para}</p>
+          ))}
+          {sec.callout && (
+            <aside class="pub-callout">
+              <span class="font-mono pub-callout__tag">ARCHIVE NOTE</span>
+              <p>{sec.callout}</p>
+            </aside>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <aside class="pub-col-right">
+      <div class="pub-panel">
+        <div class="pub-panel__head font-mono">ENTITIES // 关键技术参数</div>
+        <dl class="pub-entities">
+          {article.entities.map((e) => (
+            <div class="pub-entity">
+              <dt class="font-mono">{e.label}</dt>
+              <dd>{e.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="pub-panel">
+        <div class="pub-panel__head font-mono">FURTHER READING // 延伸档案</div>
+        <ul class="pub-links">
+          {article.relatedLinks.map((link) => (
+            <li>
+              <a href={link.href}>
+                <span>{link.label}</span>
+                <span class="font-mono">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<style>
+  .pub-head {
+    padding-block: 2.5rem 2.75rem;
+    background-color: var(--bg-surface);
+  }
+
+  .pub-head__inner {
+    max-width: 960px;
+  }
+
+  .pub-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+  }
+
+  .pub-head__title {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .pub-head__subtitle {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 62ch;
+  }
+
+  .pub-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: 2.5rem 4.5rem;
+  }
+
+  @media (min-width: 1100px) {
+    .pub-grid {
+      grid-template-columns: 240px minmax(0, 68ch) 270px;
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .pub-col-left,
+    .pub-col-right {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+  }
+
+  .pub-col-center {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+    min-width: 0;
+  }
+
+  .pub-section__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-strong);
+  }
+
+  .pub-section__para {
+    margin: 0 0 1.1rem;
+    font-size: var(--text-md);
+    line-height: 1.8;
+  }
+
+  .pub-callout {
+    margin-top: 1.25rem;
+    padding: 1rem 1.2rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-left: 5px solid var(--accent-yellow);
+    box-shadow: var(--shadow-hard);
+  }
+
+  .pub-callout__tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background-color: var(--bg-dark);
+    color: var(--accent-yellow);
+    padding: 0.12rem 0.45rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .pub-callout p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .pub-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pub-panel {
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .pub-panel__head {
+    padding: 0.65rem 0.9rem;
+    background-color: var(--bg-dark);
+    color: var(--accent-yellow);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .pub-entities {
+    margin: 0;
+    padding: 0;
+  }
+
+  .pub-entity {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pub-entity:last-child {
+    border-bottom: none;
+  }
+
+  .pub-entity dt {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+  }
+
+  .pub-entity dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .pub-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pub-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .pub-links li:last-child a {
+    border-bottom: none;
+  }
+
+  .pub-links a:hover {
+    background-color: var(--accent-yellow);
+  }
+</style>

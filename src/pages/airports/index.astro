@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandArchive from '../../components/BrandArchive.astro';
+import { brands } from '../../data/archiveData';
+
+const totalBrands = brands.length;
+const ieplCount = brands.filter((b) => b.category.includes('IEPL') || b.category.includes('IPLC')).length;
+---
+
+<BaseLayout
+  title="机场品牌目录｜数字档案索引"
+  description="机场SSR 品牌目录：按线路架构（IEPL/IPLC/BGP/REALITY）与协议栈检索机场服务档案、套餐倍率与实测状态。"
+>
+  <section class="dir-hero archive-band archive-band--dark">
+    <div class="archive-container dir-hero__inner">
+      <div class="dir-hero__left">
+        <div class="dir-hero__tags">
+          <span class="tag tag--yellow">TEMPLATE B // BRAND DIRECTORY</span>
+          <span class="font-mono" style="color: var(--text-muted); font-size: 0.75rem;">
+            INDEX CODE: ARC-DIR-2026
+          </span>
+        </div>
+        <h1 class="dir-hero__title">机场品牌数字档案总目录</h1>
+        <p class="dir-hero__desc">
+          摒弃传统“推荐榜单”与卡片墙。本目录以基础设施架构、真实倍率、入口冗余与实测延迟为索引维度，提供可核验的品牌档案检索。
+        </p>
+      </div>
+
+      <div class="dir-hero__stats">
+        <div class="dir-stat">
+          <span class="font-mono">TOTAL ARCHIVED</span>
+          <strong>{String(totalBrands).padStart(2, '0')}</strong>
+        </div>
+        <div class="dir-stat">
+          <span class="font-mono">DEDICATED IEPL/IPLC</span>
+          <strong>{String(ieplCount).padStart(2, '0')}</strong>
+        </div>
+        <div class="dir-stat">
+          <span class="font-mono">VERIFICATION</span>
+          <strong>2026.12</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alphabetical / Category Quick Index Strip -->
+  <section class="alpha-strip archive-band archive-band--surface">
+    <div class="archive-container alpha-strip__inner">
+      <span class="font-mono alpha-strip__label">QUICK JUMP //</span>
+      {brands.map((b) => (
+        <a href={`/airports/${b.slug}/`} class="alpha-strip__item">
+          <span class="font-mono">{b.code}</span>
+          <span>{b.name}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Interactive Brand Archive & Filter -->
+  <BrandArchive showDirectoryLink={false} />
+</BaseLayout>
+
+<style>
+  .dir-hero {
+    padding-block: 2.5rem;
+  }
+
+  .dir-hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: end;
+  }
+
+  @media (min-width: 900px) {
+    .dir-hero__inner {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  .dir-hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .dir-hero__title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .dir-hero__desc {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 58ch;
+  }
+
+  .dir-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border-on-dark);
+  }
+
+  .dir-stat {
+    padding: 1rem;
+    border-right: 1px solid var(--border-on-dark);
+  }
+
+  .dir-stat:last-child {
+    border-right: none;
+  }
+
+  .dir-stat span {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .dir-stat strong {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    color: var(--accent-yellow);
+  }
+
+  .alpha-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding-block: 0.85rem;
+  }
+
+  .alpha-strip__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .alpha-strip__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .alpha-strip__item:hover {
+    background-color: var(--accent-yellow);
+    border-color: var(--border-strong);
+  }
+
+  .alpha-strip__item span:first-child {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+const topics = [
+  {
+    code: '01',
+    en: 'AIRPORTS',
+    zh: '机场品牌',
+    spec: 'IEPL / IPLC / BGP 实测目录',
+    href: '/airports/',
+    accent: 'yellow',
+  },
+  {
+    code: '02',
+    en: 'PROTOCOLS',
+    zh: '协议档案',
+    spec: 'REALITY / HY2 / SS2022',
+    href: '/protocols/reality/',
+    accent: 'dark',
+  },
+  {
+    code: '03',
+    en: 'CLIENTS',
+    zh: '客户端',
+    spec: 'VERGE REV / SING-BOX / SURGE',
+    href: '/clients/clash-verge-rev/',
+    accent: 'plain',
+  },
+  {
+    code: '04',
+    en: 'NETWORK',
+    zh: '网络线路',
+    spec: 'AS4809 / 路由拓扑 / 延迟分析',
+    href: '/articles/iepl-iplc-routing-analysis/',
+    accent: 'orange',
+  },
+  {
+    code: '05',
+    en: 'GUIDES',
+    zh: '使用指南',
+    spec: '四档价格基准与分流规则',
+    href: '/pricing/2026-airport-tier-index/',
+    accent: 'plain',
+  },
+  {
+    code: '06',
+    en: 'DIAGNOSTICS',
+    zh: '故障诊断',
+    spec: 'DNS 泄漏 / TLS 握手排障',
+    href: '/diagnostics/dns-leak-and-latency/',
+    accent: 'dark',
+  },
+];
+---
+
+<section class="topic-index archive-band">
+  <div class="archive-container">
+    <div class="section-head">
+      <div class="section-head__left">
+        <span class="section-head__code">SEC-02</span>
+        <h2 class="section-head__title">专题横向索引系统</h2>
+      </div>
+      <span class="section-head__meta">HORIZONTAL ARCHIVE DIRECTORY // 06 DIVISIONS</span>
+    </div>
+
+    <div class="topic-strip" role="list">
+      {topics.map((t) => (
+        <a href={t.href} class:list={['topic-row', `topic-row--${t.accent}`]} role="listitem">
+          <span class="topic-row__code">{t.code}</span>
+          <span class="topic-row__en">{t.en}</span>
+          <span class="topic-row__zh">{t.zh}</span>
+          <span class="topic-row__spec font-mono">{t.spec}</span>
+          <span class="topic-row__arrow font-mono">ACCESS →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .topic-strip {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topic-row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid var(--border-strong);
+    transition: background-color var(--duration-fast) var(--ease-crisp),
+                padding-inline var(--duration-fast) var(--ease-crisp);
+  }
+
+  .topic-row:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 840px) {
+    .topic-row {
+      grid-template-columns: 4rem 180px 160px 1fr auto;
+    }
+  }
+
+  .topic-row__code {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border-strong);
+    text-align: center;
+    background-color: var(--bg-surface);
+  }
+
+  .topic-row--yellow .topic-row__code {
+    background-color: var(--accent-yellow);
+  }
+
+  .topic-row--dark .topic-row__code {
+    background-color: var(--bg-dark);
+    color: var(--accent-yellow);
+  }
+
+  .topic-row--orange .topic-row__code {
+    background-color: var(--accent-orange);
+    color: #FFFFFF;
+  }
+
+  .topic-row__en {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .topic-row__zh {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .topic-row__spec {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  @media (min-width: 840px) {
+    .topic-row__spec {
+      display: block;
+    }
+  }
+
+  .topic-row__arrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .topic-row:hover {
+    background-color: var(--accent-yellow);
+    padding-inline: 1.5rem;
+  }
+
+  .topic-row:hover .topic-row__spec {
+    color: var(--text-primary);
+  }
+</style>

@@ -1,0 +1,218 @@
+---
+import type { DiagnosticRecord } from '../data/archiveData';
+
+export interface Props {
+  record: DiagnosticRecord;
+}
+
+const { record } = Astro.props;
+---
+
+<article class="diag-page">
+  <header class="diag-head archive-band archive-band--dark">
+    <div class="archive-container">
+      <div class="diag-head__top font-mono">
+        <span class="tag tag--orange">TEMPLATE G // DIAGNOSTIC WORKBENCH</span>
+        <span class="tag tag--yellow">{record.code}</span>
+        <span>SEVERITY: {record.severity}</span>
+      </div>
+      <h1 class="diag-head__title">{record.title}</h1>
+
+      <!-- Linear Diagnostic Flow Indicator -->
+      <div class="diag-pipeline font-mono" aria-label="故障排查流程图">
+        <span class="is-active">01 问题现象</span>
+        <span>→</span>
+        <span>02 可能原因</span>
+        <span>→</span>
+        <span>03 检查方法</span>
+        <span>→</span>
+        <span>04 解决方案</span>
+        <span>→</span>
+        <span class="is-done">05 验证结果</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="archive-container diag-body">
+    <!-- 01 Symptom -->
+    <section class="diag-block diag-block--symptom">
+      <div class="diag-block__label font-mono">01 // SYMPTOM (问题现象)</div>
+      <p class="diag-symptom-text">{record.symptom}</p>
+    </section>
+
+    <!-- 02 Causes -->
+    <section class="diag-block">
+      <div class="diag-block__label font-mono">02 // ROOT CAUSES (可能原因)</div>
+      <ul class="diag-list">
+        {record.causes.map((c, idx) => (
+          <li>
+            <span class="font-mono diag-num">C0{idx + 1}</span>
+            <span>{c}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 03 Checks -->
+    <section class="diag-block">
+      <div class="diag-block__label font-mono">03 // INSPECTION COMMANDS (检查方法)</div>
+      <div class="diag-checks">
+        {record.checks.map((chk) => (
+          <div class="code-block">
+            <div class="code-block__head">
+              <span>{chk.step}</span>
+              <button type="button" class="code-block__copy" data-copy-target>COPY CMD</button>
+            </div>
+            <pre><code>{chk.cmd}</code></pre>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 04 Solutions -->
+    <section class="diag-block">
+      <div class="diag-block__label font-mono">04 // REMEDIATION (解决方案)</div>
+      <ol class="diag-solutions">
+        {record.solutions.map((s) => (
+          <li>{s}</li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 05 Verification -->
+    <section class="diag-block diag-block--verify">
+      <div class="diag-block__label font-mono">05 // VERIFICATION (验证结果)</div>
+      <p>{record.verification}</p>
+    </section>
+  </div>
+</article>
+
+<style>
+  .diag-head {
+    padding-block: 2.25rem 2.5rem;
+  }
+
+  .diag-head__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .diag-head__title {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  }
+
+  .diag-pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border-on-dark);
+    font-size: 0.78rem;
+  }
+
+  .diag-pipeline .is-active {
+    color: var(--accent-orange);
+    font-weight: 700;
+  }
+
+  .diag-pipeline .is-done {
+    color: var(--accent-yellow);
+    font-weight: 700;
+  }
+
+  .diag-body {
+    padding-block: 2.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    max-width: 980px;
+  }
+
+  .diag-block {
+    border: var(--border-heavy) solid var(--border-strong);
+    background-color: var(--bg-surface);
+    padding: 1.35rem;
+  }
+
+  .diag-block--symptom {
+    border-left: 6px solid var(--accent-orange);
+  }
+
+  .diag-block--verify {
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    border-left: 6px solid var(--accent-yellow);
+  }
+
+  .diag-block__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .diag-block--verify .diag-block__label {
+    color: var(--accent-yellow);
+  }
+
+  .diag-symptom-text {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .diag-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .diag-list li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .diag-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.35rem;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-strong);
+    text-align: center;
+  }
+
+  .diag-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .diag-solutions {
+    margin: 0;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    line-height: 1.7;
+  }
+
+  .diag-block--verify p {
+    margin: 0;
+    line-height: 1.7;
+  }
+</style>

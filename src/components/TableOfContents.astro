@@ -1,0 +1,116 @@
+---
+export interface TocItem {
+  id: string;
+  label: string;
+  code?: string;
+}
+
+export interface Props {
+  items: TocItem[];
+  title?: string;
+}
+
+const { items, title = 'INDEX // 章节目录' } = Astro.props;
+---
+
+<aside class="toc-panel" aria-label="文章章节目录">
+  <div class="toc-panel__head">
+    <span class="toc-panel__title">{title}</span>
+    <span class="toc-panel__count">{String(items.length).padStart(2, '0')}</span>
+  </div>
+  <nav class="toc-panel__nav">
+    {items.map((item, idx) => (
+      <a href={`#${item.id}`} class="toc-panel__link" data-toc-link={item.id}>
+        <span class="toc-panel__num">{item.code ?? String(idx + 1).padStart(2, '0')}</span>
+        <span class="toc-panel__label">{item.label}</span>
+      </a>
+    ))}
+  </nav>
+</aside>
+
+<style>
+  .toc-panel {
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .toc-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.9rem;
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .toc-panel__count {
+    color: var(--accent-yellow);
+  }
+
+  .toc-panel__nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .toc-panel__link {
+    display: grid;
+    grid-template-columns: 2.1rem 1fr;
+    gap: 0.45rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    transition: background-color var(--duration-fast) var(--ease-crisp);
+  }
+
+  .toc-panel__link:last-child {
+    border-bottom: none;
+  }
+
+  .toc-panel__link:hover,
+  .toc-panel__link.is-active {
+    background-color: var(--accent-yellow);
+    font-weight: 600;
+  }
+
+  .toc-panel__num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+
+  .toc-panel__link.is-active .toc-panel__num {
+    color: var(--text-primary);
+  }
+</style>
+
+<script>
+  const tocLinks = document.querySelectorAll('[data-toc-link]');
+  if (tocLinks.length > 0) {
+    const sections = Array.from(tocLinks)
+      .map((link) => {
+        const id = link.getAttribute('data-toc-link');
+        return id ? document.getElementById(id) : null;
+      })
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((l) => l.classList.remove('is-active'));
+            const active = document.querySelector(`[data-toc-link="${entry.target.id}"]`);
+            active?.classList.add('is-active');
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+</script>

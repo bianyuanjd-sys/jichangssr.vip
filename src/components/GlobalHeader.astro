@@ -1,0 +1,386 @@
+---
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { code: '01', label: '机场目录', href: '/airports/', match: '/airports' },
+  { code: '02', label: '协议档案', href: '/protocols/reality/', match: '/protocols' },
+  { code: '03', label: '客户端', href: '/clients/clash-verge-rev/', match: '/clients' },
+  { code: '04', label: '技术专题', href: '/articles/iepl-iplc-routing-analysis/', match: '/articles' },
+  { code: '05', label: '故障诊断', href: '/diagnostics/dns-leak-and-latency/', match: '/diagnostics' },
+  { code: '06', label: '价格研究', href: '/pricing/2026-airport-tier-index/', match: '/pricing' },
+];
+---
+
+<header class="g-header">
+  <div class="archive-container g-header__inner">
+    <a href="/" class="g-header__brand" aria-label="机场SSR 首页">
+      <span class="g-header__badge">SSR</span>
+      <span class="g-header__title-group">
+        <span class="g-header__name">机场SSR</span>
+        <span class="g-header__domain">JICHANGSSR.VIP // ARCHIVE</span>
+      </span>
+    </a>
+
+    <nav class="g-header__nav" aria-label="主导航">
+      {navItems.map((item) => {
+        const isActive = pathname.startsWith(item.match);
+        return (
+          <a
+            href={item.href}
+            class:list={['g-header__link', { 'is-active': isActive }]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span class="g-header__num">{item.code}</span>
+            <span>{item.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="g-header__actions">
+      <button
+        type="button"
+        class="g-header__search-btn"
+        data-open-search
+        aria-label="打开全站检索面板"
+      >
+        <span class="g-header__search-icon">⌕</span>
+        <span class="g-header__search-text">检索档案</span>
+        <kbd class="g-header__kbd">⌘K</kbd>
+      </button>
+
+      <button
+        type="button"
+        class="g-header__menu-btn"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="切换移动端菜单"
+      >
+        <span class="menu-btn__label">INDEX</span>
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="g-mobile-drawer" id="mobile-nav-drawer" hidden>
+    <div class="archive-container g-mobile-drawer__inner">
+      <div class="g-mobile-drawer__meta">
+        <span>ARCHIVE DIRECTORY // V2.0</span>
+        <span>STATUS: ONLINE</span>
+      </div>
+      <nav class="g-mobile-drawer__list" aria-label="移动端导航">
+        <a href="/" class:list={['g-mobile-drawer__item', { 'is-active': pathname === '/' }]}>
+          <span class="g-mobile-drawer__code">00</span>
+          <span class="g-mobile-drawer__label">首页主舞台 / HOME</span>
+          <span class="g-mobile-drawer__arrow">→</span>
+        </a>
+        {navItems.map((item) => {
+          const isActive = pathname.startsWith(item.match);
+          return (
+            <a href={item.href} class:list={['g-mobile-drawer__item', { 'is-active': isActive }]}>
+              <span class="g-mobile-drawer__code">{item.code}</span>
+              <span class="g-mobile-drawer__label">{item.label}</span>
+              <span class="g-mobile-drawer__arrow">→</span>
+            </a>
+          );
+        })}
+      </nav>
+      <div class="g-mobile-drawer__footer">
+        <button type="button" class="btn btn--primary" data-open-search style="width: 100%;">
+          检索全站档案 / SEARCH ARCHIVE
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .g-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background-color: var(--bg-primary);
+    border-bottom: var(--border-heavy) solid var(--border-strong);
+  }
+
+  .g-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    gap: 0.5rem;
+  }
+
+  .g-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .g-header__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: var(--bg-dark);
+    color: var(--accent-yellow);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border-strong);
+  }
+
+  .g-header__title-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .g-header__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .g-header__domain {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 440px) {
+    .g-header__domain {
+      display: none;
+    }
+  }
+
+  .g-header__nav {
+    display: none;
+    align-items: stretch;
+    height: 100%;
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 1060px) {
+    .g-header__nav {
+      display: flex;
+    }
+  }
+
+  .g-header__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-right: 1px solid var(--border-subtle);
+    transition: background-color var(--duration-fast) var(--ease-crisp);
+  }
+
+  .g-header__link:last-child {
+    border-right: none;
+  }
+
+  .g-header__link:hover {
+    background-color: var(--bg-surface);
+  }
+
+  .g-header__link.is-active {
+    background-color: var(--accent-yellow);
+    color: var(--text-primary);
+  }
+
+  .g-header__num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .g-header__link.is-active .g-header__num {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .g-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .g-header__search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: box-shadow var(--duration-fast) var(--ease-crisp),
+                transform var(--duration-fast) var(--ease-crisp);
+  }
+
+  .g-header__search-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--border-strong);
+  }
+
+  .g-header__search-text {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .g-header__search-text {
+      display: inline;
+    }
+  }
+
+  .g-header__kbd {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.1rem 0.32rem;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 768px) {
+    .g-header__kbd {
+      display: inline-block;
+    }
+  }
+
+  .g-header__menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.48rem 0.75rem;
+    background-color: var(--bg-dark);
+    color: var(--accent-yellow);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  @media (min-width: 1060px) {
+    .g-header__menu-btn {
+      display: none;
+    }
+  }
+
+  .menu-btn__bars {
+    position: relative;
+    width: 14px;
+    height: 10px;
+    border-top: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+  }
+
+  /* Mobile Drawer */
+  .g-mobile-drawer {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    z-index: var(--z-overlay);
+    overflow-y: auto;
+    border-top: 1px solid var(--border-on-dark);
+  }
+
+  .g-mobile-drawer__inner {
+    padding-block: 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .g-mobile-drawer__meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .g-mobile-drawer__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-on-dark);
+  }
+
+  .g-mobile-drawer__item {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    align-items: center;
+    padding: 1.05rem 0.5rem;
+    border-bottom: 1px solid var(--border-on-dark);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .g-mobile-drawer__item.is-active {
+    background-color: var(--accent-yellow);
+    color: var(--text-primary);
+    padding-inline: 0.85rem;
+  }
+
+  .g-mobile-drawer__code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-yellow);
+  }
+
+  .g-mobile-drawer__item.is-active .g-mobile-drawer__code {
+    color: var(--text-primary);
+  }
+
+  .g-mobile-drawer__arrow {
+    font-family: var(--font-mono);
+  }
+</style>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = !drawer.hasAttribute('hidden');
+      if (isOpen) {
+        drawer.setAttribute('hidden', '');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      } else {
+        drawer.removeAttribute('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    drawer.querySelectorAll('a, [data-open-search]').forEach((el) => {
+      el.addEventListener('click', () => {
+        drawer.setAttribute('hidden', '');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+</script>

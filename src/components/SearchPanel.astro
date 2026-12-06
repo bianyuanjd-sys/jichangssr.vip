@@ -1,0 +1,256 @@
+---
+import { searchIndex } from '../data/archiveData';
+---
+
+<div class="search-modal" id="archive-search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-modal__backdrop" data-close-search></div>
+  <div class="search-modal__dialog">
+    <div class="search-modal__head">
+      <div class="search-modal__title-row">
+        <span class="tag tag--yellow">ARCHIVE SEARCH</span>
+        <span id="search-modal-title" class="font-mono" style="font-size: 0.8rem;">全站档案实时检索</span>
+      </div>
+      <button type="button" class="search-modal__close" data-close-search aria-label="关闭搜索">ESC ✕</button>
+    </div>
+
+    <div class="search-modal__input-wrap">
+      <span class="search-modal__prompt">QUERY &gt;</span>
+      <input
+        type="search"
+        id="archive-search-input"
+        class="search-modal__input"
+        placeholder="输入机场品牌、协议 (REALITY / Hysteria2)、客户端或故障关键词..."
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="search-modal__results" id="archive-search-results"></div>
+  </div>
+</div>
+
+<script define:vars={{ searchIndex }}>
+  const modal = document.getElementById('archive-search-modal');
+  const input = document.getElementById('archive-search-input');
+  const resultsEl = document.getElementById('archive-search-results');
+
+  function renderResults(query) {
+    if (!resultsEl) return;
+    const q = (query || '').trim().toLowerCase();
+    const filtered = q
+      ? searchIndex.filter((item) =>
+          `${item.title} ${item.category} ${item.tags.join(' ')} ${item.summary}`.toLowerCase().includes(q)
+        )
+      : searchIndex.slice(0, 8);
+
+    if (filtered.length === 0) {
+      resultsEl.innerHTML = `<div class="search-empty">未找到匹配 "${q}" 的档案记录。请尝试其他关键词（如 REALITY、IEPL、Clash）。</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = filtered
+      .map(
+        (item) => `
+        <a href="${item.href}" class="search-result-item">
+          <span class="search-result-item__cat">${item.category}</span>
+          <span class="search-result-item__body">
+            <strong>${item.title}</strong>
+            <small>${item.summary}</small>
+          </span>
+          <span class="search-result-item__arrow">→</span>
+        </a>
+      `
+      )
+      .join('');
+  }
+
+  function openSearch() {
+    if (!modal || !input) return;
+    modal.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    renderResults('');
+    setTimeout(() => input.focus(), 40);
+  }
+
+  function closeSearch() {
+    if (!modal) return;
+    modal.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-search]').forEach((btn) => {
+    btn.addEventListener('click', openSearch);
+  });
+
+  document.querySelectorAll('[data-close-search]').forEach((btn) => {
+    btn.addEventListener('click', closeSearch);
+  });
+
+  input?.addEventListener('input', (e) => {
+    renderResults(e.target.value);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal?.hasAttribute('hidden')) openSearch();
+      else closeSearch();
+    } else if (e.key === 'Escape' && modal && !modal.hasAttribute('hidden')) {
+      closeSearch();
+    }
+  });
+</script>
+
+<style is:global>
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 8vh 1rem 2rem;
+  }
+
+  .search-modal[hidden] {
+    display: none;
+  }
+
+  .search-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(25, 25, 25, 0.72);
+  }
+
+  .search-modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    background-color: var(--bg-primary);
+    border: var(--border-heavy) solid var(--border-strong);
+    box-shadow: var(--shadow-hard-lg);
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+  }
+
+  .search-modal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .search-modal__title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .search-modal__close {
+    background: transparent;
+    border: 1px solid var(--border-on-dark);
+    color: var(--text-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .search-modal__input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--bg-surface);
+    border-bottom: var(--border-heavy) solid var(--border-strong);
+  }
+
+  .search-modal__prompt {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--accent-orange);
+    flex-shrink: 0;
+  }
+
+  .search-modal__input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+  }
+
+  .search-modal__results {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-result-item {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 120ms ease;
+  }
+
+  .search-result-item:hover {
+    background-color: var(--accent-yellow);
+  }
+
+  .search-result-item__cat {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.45rem;
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    text-align: center;
+  }
+
+  .search-result-item__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .search-result-item__body strong {
+    font-size: 0.95rem;
+  }
+
+  .search-result-item__body small {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-result-item__arrow {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .search-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .search-result-item {
+      grid-template-columns: 1fr auto;
+    }
+    .search-result-item__cat {
+      display: none;
+    }
+  }
+</style>

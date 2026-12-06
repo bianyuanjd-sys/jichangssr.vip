@@ -1,0 +1,330 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/HomeHero.astro';
+import TopicIndex from '../components/TopicIndex.astro';
+import BrandArchive from '../components/BrandArchive.astro';
+import EditorialContentGrid from '../components/EditorialContentGrid.astro';
+import TechnicalDiagram from '../components/TechnicalDiagram.astro';
+import { protocolMatrix, clientPlatforms, articles, diagnostics } from '../data/archiveData';
+---
+
+<BaseLayout
+  title="机场SSR｜jichangssr.vip — 新粗野主义数字网络档案馆"
+  description="从机场服务到代理协议，从客户端配置到网络线路，探索每一个网络连接背后的技术与选择。"
+>
+  <!-- 1. 第一屏：品牌主舞台 -->
+  <HomeHero />
+
+  <!-- 2. 第二屏：专题导航系统 -->
+  <TopicIndex />
+
+  <!-- 3. 第三屏：机场品牌索引 -->
+  <BrandArchive />
+
+  <!-- 4. 第四屏：精选技术专题 -->
+  <EditorialContentGrid />
+
+  <!-- 5. 第五屏：协议技术地图 -->
+  <section class="protocol-map archive-band archive-band--dark">
+    <div class="archive-container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="section-head__code">SEC-05</span>
+          <h2 class="section-head__title">协议技术演化地图</h2>
+        </div>
+        <a href="/protocols/reality/" class="section-head__meta">OPEN PROTOCOL ARCHIVE →</a>
+      </div>
+
+      <div class="protocol-matrix">
+        {protocolMatrix.map((p, idx) => (
+          <a href={`/protocols/${p.slug}/`} class="proto-node">
+            <div class="proto-node__top font-mono">
+              <span>{String(idx + 1).padStart(2, '0')}</span>
+              <span>{p.year}</span>
+            </div>
+            <h3 class="proto-node__name">{p.name}</h3>
+            <p class="proto-node__layer font-mono">{p.layer}</p>
+            <div class="proto-node__foot">
+              <span class:list={['tag', p.status === '当前旗舰' ? 'tag--yellow' : 'tag--dark']}>
+                {p.status}
+              </span>
+              <span class="font-mono">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 第六屏：客户端档案 (软件索引式设计) -->
+  <section class="client-index archive-band archive-band--surface">
+    <div class="archive-container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="section-head__code">SEC-06</span>
+          <h2 class="section-head__title">全平台客户端软件索引</h2>
+        </div>
+        <a href="/clients/clash-verge-rev/" class="section-head__meta">CLIENT MANUALS →</a>
+      </div>
+
+      <div class="client-table">
+        {clientPlatforms.map((row, i) => (
+          <a href={row.href} class="client-table__row">
+            <span class="client-table__num font-mono">OS-0{i + 1}</span>
+            <strong class="client-table__os">{row.os}</strong>
+            <div class="client-table__apps">
+              {row.items.map((app) => (
+                <span class="tag">{app}</span>
+              ))}
+            </div>
+            <span class="client-table__cta font-mono">配置手册 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 第七屏：网络线路研究 -->
+  <section class="network-research archive-band">
+    <div class="archive-container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="section-head__code">SEC-07</span>
+          <h2 class="section-head__title">跨境网络线路工程图解</h2>
+        </div>
+        <a href="/articles/iepl-iplc-routing-analysis/" class="section-head__meta">ROUTING RESEARCH →</a>
+      </div>
+
+      <div class="network-research__wrap">
+        <TechnicalDiagram variant="routing-map" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 第八屏：最新文章与编辑精选 -->
+  <section class="latest-picks archive-band">
+    <div class="archive-container">
+      <div class="section-head">
+        <div class="section-head__left">
+          <span class="section-head__code">SEC-08</span>
+          <h2 class="section-head__title">最新档案与编辑精选</h2>
+        </div>
+        <span class="section-head__meta">CHRONOLOGICAL ARCHIVE LOG</span>
+      </div>
+
+      <div class="picks-grid">
+        <a href={`/articles/${articles[0].slug}/`} class="pick-item pick-item--wide">
+          <div class="pick-item__meta font-mono">
+            <span class="tag tag--yellow">{articles[0].category}</span>
+            <span>{articles[0].updatedAt}</span>
+          </div>
+          <h3>{articles[0].title}</h3>
+          <p>{articles[0].subtitle}</p>
+        </a>
+
+        <a href={`/articles/${articles[1].slug}/`} class="pick-item">
+          <div class="pick-item__meta font-mono">
+            <span class="tag">{articles[1].category}</span>
+            <span>{articles[1].updatedAt}</span>
+          </div>
+          <h3>{articles[1].title}</h3>
+          <p>{articles[1].subtitle}</p>
+        </a>
+
+        <a href={`/diagnostics/${diagnostics[1].slug}/`} class="pick-item pick-item--dark">
+          <div class="pick-item__meta font-mono">
+            <span class="tag tag--orange">{diagnostics[1].code}</span>
+            <span>DIAGNOSTIC</span>
+          </div>
+          <h3>{diagnostics[1].title}</h3>
+          <p>{diagnostics[1].symptom}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Sec 05: Protocol Matrix */
+  .protocol-map {
+    padding-bottom: 3rem;
+  }
+
+  .protocol-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    border-left: 1px solid var(--border-on-dark);
+    border-top: 1px solid var(--border-on-dark);
+    margin-top: 1.75rem;
+  }
+
+  .proto-node {
+    padding: 1.25rem;
+    border-right: 1px solid var(--border-on-dark);
+    border-bottom: 1px solid var(--border-on-dark);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    transition: background-color var(--duration-fast) var(--ease-crisp);
+  }
+
+  .proto-node:hover {
+    background-color: var(--bg-dark-elevated);
+  }
+
+  .proto-node__top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .proto-node__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .proto-node__layer {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .proto-node__foot {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Sec 06: Client Index */
+  .client-index {
+    padding-bottom: 2.5rem;
+  }
+
+  .client-table {
+    margin-top: 1.5rem;
+    border: var(--border-heavy) solid var(--border-strong);
+  }
+
+  .client-table__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border-strong);
+    align-items: center;
+    transition: background-color var(--duration-fast) var(--ease-crisp);
+  }
+
+  .client-table__row:last-child {
+    border-bottom: none;
+  }
+
+  .client-table__row:hover {
+    background-color: var(--accent-yellow);
+  }
+
+  @media (min-width: 780px) {
+    .client-table__row {
+      grid-template-columns: 90px 180px 1fr 120px;
+    }
+  }
+
+  .client-table__num {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .client-table__os {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+
+  .client-table__apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .client-table__cta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  /* Sec 07: Network Research */
+  .network-research {
+    padding-bottom: 2.75rem;
+  }
+
+  .network-research__wrap {
+    margin-top: 1.75rem;
+  }
+
+  /* Sec 08: Latest Picks */
+  .latest-picks {
+    padding-bottom: 3rem;
+  }
+
+  .picks-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .picks-grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+
+  .pick-item {
+    border: var(--border-heavy) solid var(--border-strong);
+    background-color: var(--bg-surface);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform var(--duration-fast) var(--ease-crisp),
+                box-shadow var(--duration-fast) var(--ease-crisp);
+  }
+
+  .pick-item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard);
+  }
+
+  .pick-item--dark {
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+
+  .pick-item__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+  }
+
+  .pick-item h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  .pick-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .pick-item--dark p {
+    color: var(--text-muted);
+  }
+</style>

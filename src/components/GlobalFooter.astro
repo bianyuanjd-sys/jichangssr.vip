@@ -1,0 +1,204 @@
+<footer class="g-footer archive-band--dark">
+  <div class="archive-container g-footer__grid">
+    <div class="g-footer__identity">
+      <div class="g-footer__mark">
+        <span class="g-footer__badge">ARCHIVE // 2.0</span>
+        <span class="g-footer__domain">HTTPS://JICHANGSSR.VIP</span>
+      </div>
+      <h2 class="g-footer__title">机场SSR · 数字网络技术档案馆</h2>
+      <p class="g-footer__desc">
+        独立中文网络技术与代理服务研究档案库。记录机场品牌基础设施、代理协议演进、客户端工程配置与跨境链路实测数据。
+      </p>
+      <div class="g-footer__specs">
+        <span>DESIGN: NEO-BRUTALIST ARCHIVE</span>
+        <span>ENGINE: ASTRO STATIC</span>
+      </div>
+    </div>
+
+    <div class="g-footer__columns">
+      <div class="g-footer__col">
+        <h3 class="g-footer__col-title">01 / 品牌与价格档案</h3>
+        <ul>
+          <li><a href="/airports/">机场品牌总目录</a></li>
+          <li><a href="/airports/xunlei-cloud-node/">品牌详情：云帆高速档案</a></li>
+          <li><a href="/airports/aurora-iepl-lab/">品牌详情：极光专线实验室</a></li>
+          <li><a href="/pricing/2026-airport-tier-index/">2026 四档套餐价格基准研究</a></li>
+        </ul>
+      </div>
+
+      <div class="g-footer__col">
+        <h3 class="g-footer__col-title">02 / 协议与线路研究</h3>
+        <ul>
+          <li><a href="/protocols/reality/">VLESS + REALITY 协议档案</a></li>
+          <li><a href="/protocols/hysteria2/">Hysteria2 (QUIC) 协议档案</a></li>
+          <li><a href="/articles/iepl-iplc-routing-analysis/">IEPL / IPLC / BGP 线路结构解析</a></li>
+          <li><a href="/articles/proxy-protocol-evolution/">代理协议加密与抗审查演进史</a></li>
+        </ul>
+      </div>
+
+      <div class="g-footer__col">
+        <h3 class="g-footer__col-title">03 / 客户端与故障诊断</h3>
+        <ul>
+          <li><a href="/clients/clash-verge-rev/">Clash Verge Rev 操作手册</a></li>
+          <li><a href="/clients/sing-box-core/">sing-box 核心配置指南</a></li>
+          <li><a href="/diagnostics/dns-leak-and-latency/">DNS 泄漏与高延迟诊断流程</a></li>
+          <li><a href="/diagnostics/tls-handshake-timeout/">TLS 握手超时排查树</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-footer__bottom">
+    <div class="archive-container g-footer__bottom-inner">
+      <span class="font-mono">© 2026 JICHANGSSR.VIP — 机场SSR ARCHIVE. ALL TECHNICAL RECORDS VERIFIED.</span>
+      <button type="button" class="g-footer__top-btn" data-scroll-top>
+        TOP ↑ 返回顶部
+      </button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .g-footer {
+    border-top: var(--border-heavy) solid var(--border-strong);
+  }
+
+  .g-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 3.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .g-footer__grid {
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 4rem;
+    }
+  }
+
+  .g-footer__mark {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .g-footer__badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    background-color: var(--accent-yellow);
+    color: var(--text-primary);
+  }
+
+  .g-footer__domain {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .g-footer__title {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .g-footer__desc {
+    margin: 0 0 1.5rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    max-width: 44ch;
+  }
+
+  .g-footer__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-on-dark);
+  }
+
+  .g-footer__columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .g-footer__columns {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .g-footer__col-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-yellow);
+    letter-spacing: 0.06em;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .g-footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .g-footer__col a {
+    font-size: 0.9rem;
+    color: var(--text-on-dark);
+    transition: color var(--duration-fast) var(--ease-crisp);
+  }
+
+  .g-footer__col a:hover {
+    color: var(--accent-yellow);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .g-footer__bottom {
+    border-top: 1px solid var(--border-on-dark);
+    padding-block: 1.15rem;
+  }
+
+  .g-footer__bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .g-footer__top-btn {
+    padding: 0.4rem 0.85rem;
+    background-color: transparent;
+    border: 1px solid var(--border-on-dark);
+    color: var(--accent-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color var(--duration-fast) var(--ease-crisp),
+                color var(--duration-fast) var(--ease-crisp);
+  }
+
+  .g-footer__top-btn:hover {
+    background-color: var(--accent-yellow);
+    color: var(--text-primary);
+  }
+</style>

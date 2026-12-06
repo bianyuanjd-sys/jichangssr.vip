@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProtocolLayout from '../../components/ProtocolLayout.astro';
+import { protocols } from '../../data/archiveData';
+
+export function getStaticPaths() {
+  return protocols.map((protocol) => ({
+    params: { slug: protocol.slug },
+    props: { protocol },
+  }));
+}
+
+const { protocol } = Astro.props;
+---
+
+<BaseLayout
+  title={`${protocol.name} 协议技术档案`}
+  description={protocol.summary}
+  ogType="article"
+>
+  <ProtocolLayout protocol={protocol} />
+</BaseLayout>

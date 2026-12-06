@@ -1,0 +1,118 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  showReadingProgress?: boolean;
+  ogType?: 'website' | 'article';
+}
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+import GlobalHeader from '../components/GlobalHeader.astro';
+import GlobalFooter from '../components/GlobalFooter.astro';
+import SearchPanel from '../components/SearchPanel.astro';
+
+const {
+  title,
+  description = '机场SSR (jichangssr.vip) — 新粗野主义数字网络档案馆。聚焦机场服务评测、代理协议原理、全平台客户端配置、网络线路研究与故障诊断。',
+  canonical,
+  showReadingProgress = false,
+  ogType = 'website',
+} = Astro.props;
+
+const siteUrl = 'https://jichangssr.vip';
+const currentUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const fullTitle = title.includes('机场SSR') ? title : `${title}｜机场SSR · jichangssr.vip`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={currentUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="机场SSR｜jichangssr.vip" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={currentUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts: Space Grotesk, Inter, IBM Plex Mono, Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">跳至正文内容</a>
+
+    <GlobalHeader />
+
+    {showReadingProgress && (
+      <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress__bar" id="reading-progress-bar"></div>
+      </div>
+    )}
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <GlobalFooter />
+    <SearchPanel />
+
+    <script>
+      // 1. Copy-to-clipboard for code/config blocks
+      document.addEventListener('click', async (e) => {
+        const btn = (e.target as HTMLElement)?.closest('[data-copy-target]') as HTMLButtonElement | null;
+        if (!btn) return;
+        const block = btn.closest('.code-block');
+        const codeEl = block?.querySelector('pre');
+        if (!codeEl) return;
+        try {
+          await navigator.clipboard.writeText(codeEl.textContent || '');
+          const orig = btn.textContent;
+          btn.textContent = 'COPIED ✓';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1600);
+        } catch {
+          btn.textContent = 'FAILED';
+        }
+      });
+
+      // 2. Reading progress bar
+      const progressBar = document.getElementById('reading-progress-bar');
+      if (progressBar) {
+        const updateProgress = () => {
+          const doc = document.documentElement;
+          const scrollable = doc.scrollHeight - doc.clientHeight;
+          const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+          progressBar.style.width = `${pct.toFixed(1)}%`;
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
+
+      // 3. Back to top
+      document.querySelectorAll('[data-scroll-top]').forEach((el) => {
+        el.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    </script>
+  </body>
+</html>

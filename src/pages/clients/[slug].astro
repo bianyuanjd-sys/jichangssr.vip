@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClientGuideLayout from '../../components/ClientGuideLayout.astro';
+import { clientGuides } from '../../data/archiveData';
+
+export function getStaticPaths() {
+  return clientGuides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+---
+
+<BaseLayout
+  title={`${guide.name} 客户端配置手册`}
+  description={guide.summary}
+  ogType="article"
+>
+  <ClientGuideLayout guide={guide} />
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandRecord from '../../components/BrandRecord.astro';
+import { brands } from '../../data/archiveData';
+
+export function getStaticPaths() {
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+---
+
+<BaseLayout
+  title={`${brand.name} (${brand.englishName}) 评测档案`}
+  description={brand.summary}
+  ogType="article"
+>
+  <BrandRecord brand={brand} />
+</BaseLayout>

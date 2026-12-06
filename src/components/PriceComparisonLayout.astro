@@ -1,0 +1,192 @@
+---
+import { pricingTiers } from '../data/archiveData';
+---
+
+<article class="pricing-report">
+  <header class="pricing-head archive-band">
+    <div class="archive-container">
+      <div class="pricing-head__meta font-mono">
+        <span class="tag tag--yellow">TEMPLATE H // DATA RESEARCH REPORT</span>
+        <span>STATIC 4-TIER BENCHMARK · NO ALGORITHMIC BIAS</span>
+      </div>
+      <h1 class="pricing-head__title">2026 机场四档套餐价格与倍率基准研究报告</h1>
+      <p class="pricing-head__desc">
+        本报告基于客观采样数据建立四档静态价格坐标系，仅呈现价格区间、流量配额、倍率规则、计费周期与数据来源，不提供智能化或诱导性推荐。
+      </p>
+    </div>
+  </header>
+
+  <div class="archive-container pricing-body">
+    <!-- Static 4-Tier Matrix -->
+    <section class="pricing-tiers">
+      {pricingTiers.map((item) => (
+        <div class="tier-panel">
+          <div class="tier-panel__head font-mono">{item.tier}</div>
+          <div class="tier-panel__price font-mono">{item.priceRange}</div>
+          <dl class="tier-panel__specs">
+            <div>
+              <dt class="font-mono">月度流量配额</dt>
+              <dd class="font-mono">{item.traffic}</dd>
+            </div>
+            <div>
+              <dt class="font-mono">计费倍率</dt>
+              <dd class="font-mono">{item.multiplier}</dd>
+            </div>
+            <div>
+              <dt class="font-mono">计费周期</dt>
+              <dd>{item.cycle}</dd>
+            </div>
+            <div>
+              <dt class="font-mono">典型线路</dt>
+              <dd>{item.routeType}</dd>
+            </div>
+            <div>
+              <dt class="font-mono">适用场景</dt>
+              <dd>{item.scenario}</dd>
+            </div>
+            <div>
+              <dt class="font-mono">数据来源</dt>
+              <dd class="tier-source">{item.source}</dd>
+            </div>
+          </dl>
+        </div>
+      ))}
+    </section>
+
+    <!-- Comparative Data Table -->
+    <section class="pricing-table-sec">
+      <h2 class="pricing-sec-title font-mono">DATA MATRIX // 横向数据对比表</h2>
+      <div class="table-scroll">
+        <table class="archive-table">
+          <thead>
+            <tr>
+              <th>档位分类</th>
+              <th>月付价格区间</th>
+              <th>流量配额</th>
+              <th>倍率基准</th>
+              <th>计费周期</th>
+              <th>适用场景</th>
+              <th>采样来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pricingTiers.map((t) => (
+              <tr>
+                <td><strong>{t.tier}</strong></td>
+                <td class="font-mono"><strong>{t.priceRange}</strong></td>
+                <td class="font-mono">{t.traffic}</td>
+                <td class="font-mono">{t.multiplier}</td>
+                <td>{t.cycle}</td>
+                <td>{t.scenario}</td>
+                <td>{t.source}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</article>
+
+<style>
+  .pricing-head {
+    padding-block: 2.5rem;
+    background-color: var(--bg-surface);
+  }
+
+  .pricing-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .pricing-head__title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.5vw, 2.85rem);
+  }
+
+  .pricing-head__desc {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+
+  .pricing-body {
+    padding-block: 2.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .pricing-tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .tier-panel {
+    border: var(--border-heavy) solid var(--border-strong);
+    background-color: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tier-panel__head {
+    padding: 0.7rem 1rem;
+    background-color: var(--bg-dark);
+    color: var(--accent-yellow);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .tier-panel__price {
+    padding: 1.15rem 1rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-primary);
+  }
+
+  .tier-panel__specs {
+    margin: 0;
+    padding: 0;
+  }
+
+  .tier-panel__specs div {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tier-panel__specs div:last-child {
+    border-bottom: none;
+  }
+
+  .tier-panel__specs dt {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.2rem;
+  }
+
+  .tier-panel__specs dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .tier-source {
+    font-size: 0.8rem !important;
+    color: var(--text-secondary);
+  }
+
+  .pricing-sec-title {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-strong);
+  }
+</style>

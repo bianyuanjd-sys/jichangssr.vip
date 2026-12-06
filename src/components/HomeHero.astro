@@ -1,0 +1,174 @@
+---
+import TechnicalDiagram from './TechnicalDiagram.astro';
+---
+
+<section class="home-hero archive-band">
+  <div class="archive-container home-hero__grid">
+    <div class="home-hero__left">
+      <div class="home-hero__eyebrow">
+        <span class="tag tag--dark">ARCHIVE VOL. 02</span>
+        <span class="font-mono home-hero__coords">INDEX // JICHANGSSR.VIP</span>
+      </div>
+
+      <h1 class="home-hero__display" aria-label="AIRPORT SSR ARCHIVE">
+        <span>AIRPORT</span>
+        <span class="home-hero__display-accent">SSR</span>
+        <span>ARCHIVE</span>
+      </h1>
+
+      <div class="home-hero__zh-block">
+        <h2 class="home-hero__zh-title">机场SSR · 网络技术档案</h2>
+        <p class="home-hero__subtitle">
+          从机场服务到代理协议，从客户端配置到网络线路，探索每一个网络连接背后的技术与选择。
+        </p>
+      </div>
+
+      <div class="home-hero__actions">
+        <a href="/airports/" class="btn btn--primary">
+          <span>探索机场品牌</span>
+          <span class="font-mono">→</span>
+        </a>
+        <a href="/articles/iepl-iplc-routing-analysis/" class="btn btn--dark">
+          <span>浏览技术知识</span>
+          <span class="font-mono">↗</span>
+        </a>
+      </div>
+
+      <div class="home-hero__telemetry">
+        <div>
+          <span class="telemetry__label">ARCHIVED BRANDS</span>
+          <strong class="telemetry__val">04+ VERIFIED</strong>
+        </div>
+        <div>
+          <span class="telemetry__label">PROTOCOL SPECS</span>
+          <strong class="telemetry__val">08 CORE STACKS</strong>
+        </div>
+        <div>
+          <span class="telemetry__label">TEMPLATES</span>
+          <strong class="telemetry__val">08 DEDICATED</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-hero__right">
+      <TechnicalDiagram variant="hero-topology" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    padding-block: clamp(1.75rem, 4vw, 3.25rem);
+    background-image:
+      linear-gradient(to right, rgba(40, 40, 40, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(40, 40, 40, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .home-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .home-hero__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.75rem;
+    }
+  }
+
+  .home-hero__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .home-hero__coords {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+  }
+
+  .home-hero__display {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  .home-hero__display-accent {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--accent-yellow);
+    border: 2px solid var(--border-strong);
+    padding: 0.05em 0.18em;
+    margin-block: 0.1em;
+    box-shadow: var(--shadow-hard);
+  }
+
+  .home-hero__zh-block {
+    margin-top: 1.75rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--border-strong);
+  }
+
+  .home-hero__zh-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+  }
+
+  .home-hero__subtitle {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 48ch;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.75rem;
+  }
+
+  .home-hero__telemetry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  @media (max-width: 520px) {
+    .home-hero__telemetry {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  .telemetry__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+  }
+
+  .telemetry__val {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+</style>

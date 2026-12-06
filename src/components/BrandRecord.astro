@@ -1,0 +1,498 @@
+---
+import type { BrandRecordData } from '../data/archiveData';
+import TableOfContents from './TableOfContents.astro';
+
+export interface Props {
+  brand: BrandRecordData;
+}
+
+const { brand } = Astro.props;
+
+const tocItems = [
+  { id: 'overview', label: '品牌概况 / Overview', code: '01' },
+  { id: 'plans', label: '套餐与倍率 / Plans', code: '02' },
+  { id: 'nodes', label: '节点与路由 / Nodes', code: '03' },
+  { id: 'stack', label: '协议与客户端 / Stack', code: '04' },
+  { id: 'benchmarks', label: '实测记录 / Benchmarks', code: '05' },
+  { id: 'verdict', label: '优缺点与适用人群', code: '06' },
+  { id: 'faq', label: '常见问题 / FAQ', code: '07' },
+];
+---
+
+<article class="brand-report">
+  <!-- Report Identity Header -->
+  <header class="report-head archive-band archive-band--dark">
+    <div class="archive-container">
+      <div class="report-head__crumb font-mono">
+        <a href="/">ARCHIVE</a> / <a href="/airports/">AIRPORTS</a> / <span>{brand.code}</span>
+      </div>
+
+      <div class="report-head__main">
+        <div>
+          <div class="report-head__badges">
+            <span class="tag tag--yellow">{brand.code}</span>
+            <span class="tag tag--dark">{brand.category}</span>
+            <span class="tag tag--orange">{brand.lineStatus}</span>
+          </div>
+          <h1 class="report-head__title">{brand.name}</h1>
+          <p class="report-head__en font-mono">{brand.englishName} · 独立技术评测档案</p>
+        </div>
+
+        <div class="report-head__meta-box font-mono">
+          <div><span>UPDATED</span><strong>{brand.updatedAt}</strong></div>
+          <div><span>STATUS</span><strong>{brand.reviewStatus}</strong></div>
+          <div><span>AVG RTT</span><strong>{brand.latencyAvg}</strong></div>
+          <div><span>PEAK</span><strong>{brand.peakSpeed}</strong></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Report Body + Right Sticky TOC -->
+  <div class="archive-container report-layout">
+    <div class="report-content">
+      <section id="overview" class="report-sec">
+        <div class="report-sec__head">
+          <span class="font-mono">01 // OVERVIEW</span>
+          <h2>品牌概况与基础设施</h2>
+        </div>
+        <p class="report-lead">{brand.summary}</p>
+        {brand.overview.map((p) => (
+          <p class="report-prose">{p}</p>
+        ))}
+      </section>
+
+      <section id="plans" class="report-sec">
+        <div class="report-sec__head">
+          <span class="font-mono">02 // PLANS &amp; QUOTA</span>
+          <h2>套餐结构与流量倍率</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>月付基准</th>
+                <th>月度流量</th>
+                <th>节点倍率</th>
+                <th>并发设备</th>
+                <th>备注说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brand.plans.map((plan) => (
+                <tr>
+                  <td><strong>{plan.name}</strong></td>
+                  <td class="font-mono">{plan.priceMonthly}</td>
+                  <td class="font-mono">{plan.traffic}</td>
+                  <td class="font-mono">{plan.multiplier}</td>
+                  <td class="font-mono">{plan.devices}</td>
+                  <td>{plan.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="nodes" class="report-sec">
+        <div class="report-sec__head">
+          <span class="font-mono">03 // NODE TOPOLOGY</span>
+          <h2>节点分布与线路路由</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>区域分组</th>
+                <th>传输路径</th>
+                <th>倍率</th>
+                <th>流媒体与 AI 解锁</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brand.nodes.map((node) => (
+                <tr>
+                  <td><strong>{node.region}</strong></td>
+                  <td class="font-mono">{node.route}</td>
+                  <td class="font-mono">{node.multiplier}</td>
+                  <td>{node.unlock}</td>
+                  <td><span class="tag tag--yellow">{node.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="stack" class="report-sec">
+        <div class="report-sec__head">
+          <span class="font-mono">04 // PROTOCOLS &amp; CLIENTS</span>
+          <h2>支持协议与兼容客户端</h2>
+        </div>
+        <div class="stack-split">
+          <div class="stack-panel">
+            <h3 class="font-mono">PROTOCOLS // 协议栈</h3>
+            <div class="stack-tags">
+              {brand.protocols.map((p) => (
+                <span class="tag tag--dark">{p}</span>
+              ))}
+            </div>
+          </div>
+          <div class="stack-panel">
+            <h3 class="font-mono">CLIENTS // 推荐客户端</h3>
+            <div class="stack-tags">
+              {brand.clients.map((c) => (
+                <span class="tag">{c}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmarks" class="report-sec">
+        <div class="report-sec__head">
+          <span class="font-mono">05 // TELEMETRY LOGS</span>
+          <h2>实测记录（晚高峰抽样）</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>采样时间</th>
+                <th>宽带环境</th>
+                <th>测试节点</th>
+                <th>下行峰值</th>
+                <th>平均延迟</th>
+                <th>丢包率</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brand.benchmarks.map((bm) => (
+                <tr>
+                  <td class="font-mono">{bm.time}</td>
+                  <td>{bm.isp}</td>
+                  <td class="font-mono">{bm.node}</td>
+                  <td class="font-mono"><strong>{bm.speed}</strong></td>
+                  <td class="font-mono">{bm.rtt}</td>
+                  <td class="font-mono">{bm.loss}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="verdict" class="report-sec">
+        <div class="report-sec__head">
+          <span class="font-mono">06 // ASSESSMENT</span>
+          <h2>优缺点与适用人群</h2>
+        </div>
+        <div class="verdict-grid">
+          <div class="verdict-box verdict-box--pro">
+            <h3>[+] 核心优势</h3>
+            <ul>
+              {brand.pros.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="verdict-box verdict-box--con">
+            <h3>[-] 局限与不足</h3>
+            <ul>
+              {brand.cons.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="audience-strip">
+          <span class="font-mono">TARGET AUDIENCE // 适用人群：</span>
+          <ul>
+            {brand.audience.map((a) => (
+              <li>{a}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="faq" class="report-sec">
+        <div class="report-sec__head">
+          <span class="font-mono">07 // FAQ</span>
+          <h2>档案常见问题</h2>
+        </div>
+        <div class="faq-list">
+          {brand.faqs.map((f) => (
+            <div class="faq-item">
+              <h3>Q: {f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <div class="report-sidebar">
+      <TableOfContents items={tocItems} title="REPORT INDEX" />
+      <div class="report-back">
+        <a href="/airports/" class="btn btn--ghost" style="width: 100%;">← 返回品牌总目录</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .report-head {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .report-head__crumb {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .report-head__crumb a:hover {
+    color: var(--accent-yellow);
+  }
+
+  .report-head__main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: end;
+  }
+
+  @media (min-width: 920px) {
+    .report-head__main {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  .report-head__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .report-head__title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .report-head__en {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .report-head__meta-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid var(--border-on-dark);
+  }
+
+  .report-head__meta-box div {
+    padding: 0.85rem 1rem;
+    border-right: 1px solid var(--border-on-dark);
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .report-head__meta-box span {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .report-head__meta-box strong {
+    font-size: 0.95rem;
+    color: var(--accent-yellow);
+  }
+
+  .report-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 2.5rem 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .report-layout {
+      grid-template-columns: 1fr 290px;
+      align-items: start;
+    }
+
+    .report-sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+  }
+
+  .report-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    min-width: 0;
+  }
+
+  .report-sec__head {
+    border-bottom: 2px solid var(--border-strong);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .report-sec__head span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--accent-orange);
+    font-weight: 700;
+  }
+
+  .report-sec__head h2 {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+  }
+
+  .report-lead {
+    font-size: 1.08rem;
+    font-weight: 600;
+    padding: 1rem 1.2rem;
+    background-color: var(--bg-surface);
+    border-left: 4px solid var(--accent-yellow);
+    border-top: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    margin: 0 0 1rem;
+  }
+
+  .report-prose {
+    margin: 0 0 0.9rem;
+    line-height: 1.75;
+  }
+
+  .stack-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 680px) {
+    .stack-split {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .stack-panel {
+    padding: 1.15rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .stack-panel h3 {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 720px) {
+    .verdict-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .verdict-box {
+    padding: 1.25rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .verdict-box--pro {
+    border-top: 4px solid var(--bg-dark);
+  }
+
+  .verdict-box--con {
+    border-top: 4px solid var(--accent-orange);
+  }
+
+  .verdict-box h3 {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+
+  .verdict-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+  }
+
+  .audience-strip {
+    margin-top: 1.25rem;
+    padding: 1rem 1.2rem;
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+
+  .audience-strip span {
+    font-size: 0.75rem;
+    color: var(--accent-yellow);
+    font-weight: 700;
+  }
+
+  .audience-strip ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .faq-item {
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-item h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+  }
+
+  .faq-item p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .report-back {
+    margin-top: 1rem;
+  }
+</style>

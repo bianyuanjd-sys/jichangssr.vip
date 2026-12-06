@@ -1,0 +1,291 @@
+---
+import { brands } from '../data/archiveData';
+import BrandFilter from './BrandFilter.astro';
+
+export interface Props {
+  showDirectoryLink?: boolean;
+}
+
+const { showDirectoryLink = true } = Astro.props;
+
+const categories = Array.from(new Set(brands.map((b) => b.category)));
+const protocols = Array.from(new Set(brands.flatMap((b) => b.protocols)));
+---
+
+<section class="brand-archive archive-band">
+  <div class="archive-container">
+    <div class="section-head">
+      <div class="section-head__left">
+        <span class="section-head__code">SEC-03</span>
+        <h2 class="section-head__title">机场品牌数字档案目录</h2>
+      </div>
+      {showDirectoryLink ? (
+        <a href="/airports/" class="section-head__meta">VIEW FULL DIRECTORY →</a>
+      ) : (
+        <span class="section-head__meta">ARCHIVE INDEX // ACTIVE FILTERING</span>
+      )}
+    </div>
+
+    <div class="brand-archive__layout">
+      <div class="brand-archive__sidebar">
+        <BrandFilter categories={categories} protocols={protocols} />
+      </div>
+
+      <div class="brand-archive__list" id="brand-archive-list">
+        <div class="brand-list-header font-mono">
+          <span>ID / 品牌档案</span>
+          <span>套餐与倍率摘要</span>
+          <span>线路 / 评测状态</span>
+          <span>入口</span>
+        </div>
+
+        {brands.map((b) => (
+          <article
+            class="brand-row"
+            data-brand-row
+            data-category={b.category}
+            data-protocols={b.protocols.join('|')}
+            data-search={`${b.name} ${b.englishName} ${b.category} ${b.protocols.join(' ')} ${b.regions.join(' ')}`.toLowerCase()}
+          >
+            <div class="brand-row__identity">
+              <div class="brand-row__code-line">
+                <span class="tag tag--dark">{b.code}</span>
+                <span class="tag">{b.category}</span>
+              </div>
+              <h3 class="brand-row__name">
+                <a href={`/airports/${b.slug}/`}>{b.name}</a>
+              </h3>
+              <span class="brand-row__en font-mono">{b.englishName}</span>
+            </div>
+
+            <div class="brand-row__plan">
+              <p class="brand-row__summary">{b.planSummary}</p>
+              <div class="brand-row__metrics font-mono">
+                <span>AVG RTT: {b.latencyAvg}</span>
+                <span>PEAK: {b.peakSpeed}</span>
+              </div>
+            </div>
+
+            <div class="brand-row__status">
+              <span class="tag tag--yellow">{b.lineStatus}</span>
+              <span class="tag">{b.reviewStatus}</span>
+              <span class="brand-row__date font-mono">UPD {b.updatedAt}</span>
+            </div>
+
+            <div class="brand-row__action">
+              <a href={`/airports/${b.slug}/`} class="btn btn--primary brand-row__btn">
+                查阅档案 →
+              </a>
+            </div>
+          </article>
+        ))}
+
+        <div class="brand-empty" id="brand-empty-state" hidden>
+          没有符合当前筛选条件的品牌档案，请重置筛选器。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const rows = Array.from(document.querySelectorAll('[data-brand-row]')) as HTMLElement[];
+  const searchInput = document.getElementById('brand-quick-search') as HTMLInputElement | null;
+  const resetBtn = document.getElementById('brand-filter-reset');
+  const countEl = document.getElementById('brand-filter-count');
+  const emptyEl = document.getElementById('brand-empty-state');
+
+  let activeCat = 'ALL';
+  let activeProto = 'ALL';
+
+  function applyFilters() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    rows.forEach((row) => {
+      const cat = row.dataset.category || '';
+      const protos = row.dataset.protocols || '';
+      const search = row.dataset.search || '';
+
+      const matchCat = activeCat === 'ALL' || cat === activeCat;
+      const matchProto = activeProto === 'ALL' || protos.split('|').includes(activeProto);
+      const matchQuery = !q || search.includes(q);
+
+      if (matchCat && matchProto && matchQuery) {
+        row.style.display = '';
+        visible++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    if (countEl) {
+      countEl.textContent = `MATCHED: ${visible} / ${rows.length} RECORDS`;
+    }
+    if (emptyEl) {
+      emptyEl.toggleAttribute('hidden', visible > 0);
+    }
+  }
+
+  document.querySelectorAll('[data-filter-group]').forEach((group) => {
+    const groupName = group.getAttribute('data-filter-group');
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.filter-chip') as HTMLButtonElement | null;
+      if (!btn) return;
+      group.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const val = btn.dataset.filterVal || 'ALL';
+      if (groupName === 'category') activeCat = val;
+      if (groupName === 'protocol') activeProto = val;
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  resetBtn?.addEventListener('click', () => {
+    activeCat = 'ALL';
+    activeProto = 'ALL';
+    if (searchInput) searchInput.value = '';
+    document.querySelectorAll('[data-filter-group]').forEach((group) => {
+      group.querySelectorAll('.filter-chip').forEach((c, idx) => {
+        c.classList.toggle('is-active', idx === 0);
+      });
+    });
+    applyFilters();
+  });
+</script>
+
+<style>
+  .brand-archive {
+    padding-bottom: 2.5rem;
+  }
+
+  .brand-archive__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-top: 1.75rem;
+  }
+
+  @media (min-width: 980px) {
+    .brand-archive__layout {
+      grid-template-columns: 300px 1fr;
+      align-items: start;
+    }
+
+    .brand-archive__sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+  }
+
+  .brand-archive__list {
+    border: var(--border-heavy) solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+
+  .brand-list-header {
+    display: none;
+  }
+
+  @media (min-width: 820px) {
+    .brand-list-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1.3fr 1fr 140px;
+      gap: 1rem;
+      padding: 0.65rem 1.15rem;
+      background-color: var(--bg-dark);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  .brand-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.2rem 1.15rem;
+    border-bottom: 1px solid var(--border-strong);
+    align-items: center;
+    transition: background-color var(--duration-fast) var(--ease-crisp);
+  }
+
+  .brand-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .brand-row:hover {
+    background-color: rgba(231, 255, 67, 0.14);
+  }
+
+  @media (min-width: 820px) {
+    .brand-row {
+      grid-template-columns: 1.2fr 1.3fr 1fr 140px;
+    }
+  }
+
+  .brand-row__code-line {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .brand-row__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .brand-row__name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .brand-row__en {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+
+  .brand-row__summary {
+    margin: 0 0 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .brand-row__metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+  }
+
+  .brand-row__status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .brand-row__date {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .brand-row__btn {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.8rem;
+    width: 100%;
+  }
+
+  .brand-empty {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+</style>

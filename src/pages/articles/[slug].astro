@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TechnicalArticleLayout from '../../components/TechnicalArticleLayout.astro';
+import { articles } from '../../data/archiveData';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.subtitle}
+  showReadingProgress={true}
+  ogType="article"
+>
+  <TechnicalArticleLayout article={article} />
+</BaseLayout>
