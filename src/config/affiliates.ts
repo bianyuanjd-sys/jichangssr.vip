@@ -72,7 +72,7 @@ export const affiliateRegistry: Record<string, AffiliateEntry> = {
     brandName: '可信云',
     commercialPriority: 6,
     isFeaturedPrimary: false,
-    promoUrl: 'https://shadow_vps.kosingaff.com/#/register?code=UvY3PsfK',
+    promoUrl: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx',
     status: 'CONFIRMED',
     disclosureLabel: '收录品牌 #06 · 官方合作',
   },
